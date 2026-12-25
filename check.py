@@ -35,14 +35,14 @@ def look(name, code):
 
 
 look("style.css", css)
-if "Verdana" not in css:
-    bad.append("style.css: пропал шрифт Verdana")
+if "Arial" not in css:
+    bad.append("style.css: пропал шрифт Arial")
 for name, page in pages.items():
     if name not in FREE_DESIGN:
         look(name, " ".join(re.findall(r"<style>(.*?)</style>|style=\"([^\"]*)\"", page, re.S) and
                             [a or b for a, b in re.findall(r"<style>(.*?)</style>|style=\"([^\"]*)\"", page, re.S)]))
-        if re.search(r"<(img|svg|canvas)\b|fonts\.googleapis|tailwind|bootstrap", page, re.I):
-            bad.append(f"{name}: картинки, иконки или чужие стили")
+        if re.search(r"<(svg|canvas)\b|<img (?!src=\"(\.\./)?icons/)|fonts\.googleapis|tailwind|bootstrap", page, re.I):
+            bad.append(f"{name}: чужие картинки или стили")
     text = unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)))
     if re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", text):
         bad.append(f"{name}: эмодзи или значки")

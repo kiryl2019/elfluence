@@ -14,12 +14,6 @@ MENU = [("ЧИТАТЬ", [("news", "Новости"), ("articles", "Статьи
         ("ВЫБРАТЬ", [("tools", "Инструменты"), ("models", "Модели и цены")]),
         ("РАЗОБРАТЬСЯ", [("basics", "База"), ("practice", "Практика"), ("history", "Хроника")])]
 NAMES = {k: t for _, group in MENU for k, t in group}
-MARK = """     /\\
-    /  \\
-   /____\\
-  /\\ __ /\\
- /  \\\\/ /  \\
-/____\\_/____\\"""
 WEEK = "понедельник вторник среда четверг пятница суббота воскресенье".split()
 RU2 = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 ABOUT = {
@@ -103,22 +97,35 @@ def posts(folder):
     return sorted(out, key=lambda p: (p["date"], p["slug"]), reverse=True)
 
 
-def menu(r, here=""):
-    on = ' class="on"'
+def icon(r, key, size):
+    return f'<img src="{r}icons/{key}.svg" width="{size}" height="{size}" alt="">'
+
+
+def links(r, here=""):
+    """Строки ссылок по группам: Читать, Выбрать, Разобраться."""
     out = []
     for title, group in MENU:
-        rows = "".join(f'<a href="{r}{k}/"{on if k == here else ""}>{t} <i>{count[k]}</i></a>' for k, t in group)
-        out.append(f"<b>{title}</b>{rows}")
-    return f'<nav class="menu">{"".join(out)}</nav>'
+        row = " - ".join(f"<b>{t}</b>" if k == here else f'<a href="{r}{k}/">{t}</a>' for k, t in group)
+        out.append(f"<b>{title.capitalize()}:</b> {row}")
+    return out
+
+
+def today():
+    return f"{WEEK[upd.weekday()]}, {upd.day} {RU2[upd.month - 1]} {upd.year}"
+
+
+def foot(r):
+    return f'<div class="foot">{"<br>".join(links(r))}<br><a href="{r}">elfluence.com</a></div>'
 
 
 def frame(r, here, main):
-    right = f"{upd.day} {RU2[upd.month - 1]} {upd.year}<br>{WEEK[upd.weekday()]}"
-    return f'''<div class="head"><pre aria-hidden="true">{MARK}</pre>
-<div class="name"><a href="{r}">ELFLUENCE</a><br>всё про искусственный интеллект</div>
-<div class="today">{right}</div></div>
-<div class="page">{menu(r, here)}
-<div class="main">{main}</div></div>'''
+    side = "".join(f'<li{" class=" + chr(34) + "on" + chr(34) if k == here else ""}>{icon(r, k, 24)}<a href="{r}{k}/">{t}</a> <small>({count[k]})</small></li>'
+                   for _, group in MENU for k, t in group)
+    return f'''<div class="wrap"><div class="small-head"><a class="logo" href="{r}">Elfluence</a>
+<div class="where">{icon(r, here, 48)}<b>{NAMES[here]}</b></div><div class="when"><a href="{r}">Главная</a><br>{today()}</div></div>
+<div class="cols"><div class="main">{main}</div>
+<div class="side"><div class="box"><h2>Разделы</h2><ul class="nav">{side}</ul></div></div></div>
+{foot(r)}</div>'''
 
 
 def write(path, title, desc, body, r):
@@ -235,33 +242,61 @@ for i in dark:
 section("dark-side", log(item_row(i) for i in dark))
 
 # Хроника
-section("history", log(row(h["y"], f'{e(h["x"])} <small>{ext(h["u"], "источник")}</small>') for h in hist))
+section("history", log(row(h["y"], anchor=f'y{h["y"]}', html=f'{e(h["x"])} <small>{ext(h["u"], "источник")}</small>') for h in hist))
 search += [{"t": str(h["y"]), "x": h["x"], "s": "Хроника", "u": "history/"} for h in hist]
 
 # Главная
 main = next((i for i in items if i.get("top")), items[0])
-feed = log(row(day(i["d"]), f'<a href="{i["page"]}#{nid(i)}">{e(i["t"])}</a> <small>{e(i["src"])}</small>')
-           for i in [i for i in items if i is not main][:10])
 
 
-def cell(key, url, title, text):
-    return f'<td><h2><a href="{key}/">{NAMES[key]}</a></h2><a href="{url}">{e(title)}</a><p>{e(text)}</p></td>'
+def short(posts_, folder):
+    return [(p["short"], f'{folder}/{p["slug"]}.html') for p in posts_]
 
 
-def post_cell(key):
-    p = blog[key][0]
-    return cell(key, f'{key}/{p["slug"]}.html', p["title"], p["lead"])
+subs = {k: short(blog[k], k) for k in blog}
+subs["news"] = [(f"{RU[int(m[5:]) - 1].capitalize()} {m[:4]}", f"news/{m}.html") for m in months[:2]] + ([("Итоги недели", f'news/week-{weeks[0]["slug"]}.html')] if weeks else [])
+subs["dark-side"] = [(i["short"], "dark-side/#" + nid(i)) for i in dark]
+subs["tools"] = [("Код", "tools/#code"), ("Картинки и звук", "tools/#media"), ("Заметки", "tools/#notes"), ("Чат-боты", "tools/#chat")]
+subs["models"] = [("Калькулятор", "models/#calc"), ("Можно скачать", "models/#open")]
+subs["history"] = [("ELIZA", "history/#y1966"), ("Deep Blue", "history/#y1997"), ("ChatGPT", "history/#y2022")]
 
 
-home = f'''<form id="f"><label for="q">Найти на сайте:</label> <input id="q" type="search"> <button>Найти</button> <span id="n" role="status"></span></form>
+def big(key):
+    return f'<a href="{key}/">{icon("", key, 48)}<br>{NAMES[key]}</a>'
+
+
+def cat(key):
+    row = ", ".join(f'<a href="{u}">{e(t)}</a>' for t, u in subs[key][:3]) + ("..." if len(subs[key]) > 3 else "")
+    return f'<div class="cat-item">{icon("", key, 32)}<div><a href="{key}/"><b>{NAMES[key]}</b></a> <small>({count[key]})</small><br><span>{row}</span></div></div>'
+
+
+order = ["news", "tools", "articles", "models", "reviews", "basics", "dark-side", "practice", "history"]
+feed = "".join(f'<li><a href="{i["page"]}#{nid(i)}">{e(i["t"])}</a></li>' for i in [i for i in items if i is not main][:7])
+cheap = "".join(f"<tr><td>{n}</td><td>${i:g}</td><td>${o:g}</td></tr>" for n, c, i, o, u in
+                [m for m in models["prices"] if m[0] in ("Claude Opus 5.6", "GPT-6.3 Astra", "Gemini Helium", "DeepSeek V4.1 Flash", "Mistral 5 Nano")])
+art, rev, fact = blog["articles"][0], blog["reviews"][0], blog["basics"][upd.toordinal() % len(blog["basics"])]
+home = f'''<div class="wrap">
+<div class="mast"><div class="icons">{big("news")}{big("articles")}{big("reviews")}</div>
+<div class="center"><h1><a class="logo" href="./">Elfluence</a></h1><span>всё про искусственный интеллект</span></div>
+<div class="icons">{big("tools")}{big("models")}{big("basics")}</div></div>
+<div class="promo"><b>Главное:</b> <a href="{main["page"]}#{nid(main)}">{e(main["t"])}</a></div>
+<form id="f"><input id="q" type="search" aria-label="Поиск"> <button>Найти</button> <span id="n" role="status"></span>
+<div class="hint">{today()}. На сайте {sum(count.values())} записей.</div></form>
 <ul id="found" hidden></ul>
 <div id="front">
-<div class="story"><h1><a href="{main["page"]}#{nid(main)}">{e(main["t"])}</a></h1><p>{e(main["x"])} <small>{e(main["src"])}, {day(main["d"])}</small></p></div>
-<h2 class="bar">Лента <a href="news/">все новости</a></h2>
-{feed}
-<table class="four"><tr>{post_cell("articles")}{post_cell("reviews")}</tr>
-<tr>{post_cell("practice")}{cell("dark-side", "dark-side/#" + nid(dark[0]), dark[0]["t"], dark[0]["x"].split(". ")[0] + ".")}</tr></table>
-</div>'''
-write("index.html", "Elfluence: всё про искусственный интеллект", "Новости ИИ, разборы программ, цены на модели и простые объяснения.", frame("", "", home), "")
+<div class="rows">{"<br>".join(links(""))}</div>
+<div class="cols"><div class="main">
+<div class="cats">{"".join(cat(k) for k in order)}</div>
+<div class="box wide"><h2>Свежее на сайте</h2>
+<div class="pick">{icon("", "articles", 48)}<div><a href="articles/{art["slug"]}.html"><b>{e(art["title"])}</b></a><br>{e(art["lead"])}</div></div>
+<div class="pick">{icon("", "reviews", 48)}<div><a href="reviews/{rev["slug"]}.html"><b>{e(rev["title"])}</b></a><br>{e(rev["lead"])}</div></div></div>
+<div class="box blue"><h2>А вы знали?</h2><div class="pick">{icon("", "basics", 48)}<div><b>{e(fact["title"])}.</b> {e(fact["lead"])} <a href="basics/{fact["slug"]}.html">Подробнее</a></div></div></div>
+</div>
+<div class="side">
+<div class="box"><h2>В новостях</h2><ul>{feed}</ul><p class="more"><a href="news/">все новости...</a></p></div>
+<div class="box blue"><h2>Цены моделей</h2><table class="mini"><tr><th>за 1 млн токенов</th><th>вход</th><th>выход</th></tr>{cheap}</table><p class="more"><a href="models/">все цены...</a></p></div>
+</div></div></div>
+{foot("")}</div>'''
+write("index.html", "Elfluence: всё про искусственный интеллект", "Новости ИИ, разборы программ, цены на модели и простые объяснения.", home, "")
 (ROOT / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("Страниц:", len(pages), "записей:", sum(count.values()))
