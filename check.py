@@ -46,6 +46,8 @@ for name, page in pages.items():
     text = unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)))
     if re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", text):
         bad.append(f"{name}: эмодзи или значки")
+    if re.search(r"lib\.ru|мошков", page, re.I):
+        bad.append(f"{name}: упоминание lib.ru, владелец просил убрать")
     if "\u2014" in text:
         bad.append(f"{name}: длинное тире")
     bad += [f"{name}: штамп «{w}»" for w in CLICHES if w in text.lower()]
