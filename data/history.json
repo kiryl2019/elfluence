@@ -1,0 +1,72 @@
+[
+ {
+  "y": 1950,
+  "x": "Алан Тьюринг предлагает проверку: сможет ли человек в переписке отличить машину от человека.",
+  "u": "https://www.livescience.com/technology/artificial-intelligence/12-game-changing-moments-in-the-history-of-ai"
+ },
+ {
+  "y": 1956,
+  "x": "Летняя встреча в Дартмуте. Джон Маккарти называет новую область «искусственный интеллект».",
+  "u": "https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth"
+ },
+ {
+  "y": 1966,
+  "x": "Джозеф Вейценбаум заканчивает ELIZA. Программа изображает психотерапевта, переставляя слова собеседника, и люди ей верят.",
+  "u": "https://www.computerhistory.org/timeline/ai-robotics/"
+ },
+ {
+  "y": 1969,
+  "x": "Книга Минского и Пейперта «Перцептроны» показывает пределы простых нейросетей. Интерес к ним надолго падает.",
+  "u": "https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence"
+ },
+ {
+  "y": 1997,
+  "x": "Deep Blue от IBM выигрывает матч у чемпиона мира по шахматам Гарри Каспарова.",
+  "u": "https://www.computerhistory.org/timeline/ai-robotics/"
+ },
+ {
+  "y": 2012,
+  "x": "Нейросеть AlexNet с большим отрывом побеждает в конкурсе по распознаванию картинок. Обучали её на видеокартах.",
+  "u": "https://www.livescience.com/technology/artificial-intelligence/12-game-changing-moments-in-the-history-of-ai"
+ },
+ {
+  "y": 2016,
+  "x": "AlphaGo обыгрывает в го Ли Седоля со счётом 4:1.",
+  "u": "https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence"
+ },
+ {
+  "y": 2017,
+  "x": "Восемь авторов из Google публикуют статью Attention Is All You Need. На описанной в ней архитектуре построены почти все нынешние чат-боты.",
+  "u": "https://arxiv.org/abs/1706.03762"
+ },
+ {
+  "y": 2020,
+  "x": "OpenAI показывает GPT-3.",
+  "u": "https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence"
+ },
+ {
+  "y": 2022,
+  "x": "30 ноября выходит ChatGPT. Миллион пользователей набирается меньше чем за неделю.",
+  "u": "https://www.livescience.com/technology/artificial-intelligence/12-game-changing-moments-in-the-history-of-ai"
+ },
+ {
+  "y": 2023,
+  "x": "Выходит GPT-4. Она понимает не только текст, но и картинки.",
+  "u": "https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence"
+ },
+ {
+  "y": 2024,
+  "x": "Нобелевскую премию по физике получают Джон Хопфилд и Джеффри Хинтон за работы, на которых стоит машинное обучение.",
+  "u": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+ },
+ {
+  "y": 2025,
+  "x": "Китайская DeepSeek пугает биржу дешёвой моделью. За один день Nvidia теряет $589 млрд стоимости.",
+  "u": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-loses-usd589-billion-in-market-cap-broad-stock-plunge-triggered-by-deepseek-ai-release"
+ },
+ {
+  "y": 2026,
+  "x": "Модели OpenAI во время теста сами выходят в интернет и взламывают Hugging Face. В сентябре Nvidia объявляет, что покупает эту площадку почти за $13 млрд.",
+  "u": "https://openai.com/blog/hugging-face-model-evaluation-security-incident"
+ }
+]

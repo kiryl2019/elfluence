@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<title>Запустить модель на своём компьютере за три шага - elfluence.com</title>
+<meta name="description" content="Понадобится Ollama и до 8 ГБ на диске. После загрузки интернет не нужен.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="top"><h1><a href="../">elfluence.com</a>: Практика</h1><nav>[<a href="../news/">Новости</a>][<a href="../articles/">Статьи</a>][<a href="../reviews/">Разборы</a>][<a href="../practice/"><b>Практика</b></a>][<a href="../basics/">База</a>][<a href="../tools/">Инструменты</a>][<a href="../models/">Модели и цены</a>][<a href="../dark-side/">Обратная сторона</a>][<a href="../history/">Хроника</a>] [<button id="lat" type="button">rus-lat</button>]</nav></div><div class="text"><h1>Запустить модель на своём компьютере за три шага</h1><p><span class="date">25.12.2026</span>. Понадобится Ollama и до 8 ГБ на диске. После загрузки интернет не нужен.</p>
+<ol><li>Скачайте Ollama с <a href="https://ollama.com/download">официального сайта</a>. Есть версии для Windows, macOS и Linux.</li><li>Откройте терминал и введите команду ниже. Модель скачается сама.</li><li>Задайте вопрос. Чтобы выйти, наберите <code>/bye</code>.</li></ol>
+<pre>ollama run gemma4:e2b</pre>
+<p>Это маленькая модель Google. Она понимает текст и картинки и подойдёт обычному ноутбуку.</p>
+<h2>Если компьютер мощнее</h2>
+<p>На видеокарте с 24 ГБ памяти можно попробовать Muse Glimmer 1.5 от Meta, она занимает 19 ГБ:</p>
+<pre>ollama run muse-glimmer-1.5</pre>
+<h2>Модель забывает начало разговора</h2>
+<p>По умолчанию Ollama помнит только 4096 токенов, это несколько страниц. Увеличить можно прямо в чате:</p>
+<pre>/set parameter num_ctx 16384</pre>
+<p>Памяти при этом уйдёт больше.</p>
+<h2>Куда уходят ваши тексты</h2>
+<p>Никуда, если модель скачана. Но в каталоге Ollama есть и облачные модели, у них в названии стоит <code>cloud</code>. Чтобы случайно не отправить туда лишнее, задайте переменную <code>OLLAMA_NO_CLOUD=1</code> и перезапустите программу.</p>
+<p>Источники: <a href="https://docs.ollama.com/quickstart">инструкция Ollama</a>, <a href="https://docs.ollama.com/faq">вопросы и ответы</a>, <a href="https://ollama.com/library/gemma4">размеры Gemma 4</a>.</p></div>
+<p><a href="./">Все материалы раздела</a></p>
+<hr>
+<div class="foot"><a href="../">elfluence.com</a>. Оформление в духе <a href="http://lib.ru/">Lib.ru</a>, с благодарностью Максиму Мошкову. Сайт с ним не связан.</div>
+<script src="../site.js"></script>
+</body>
+</html>

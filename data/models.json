@@ -1,0 +1,140 @@
+{
+ "checked": "2026-12-25",
+ "prices": [
+  [
+   "Claude Opus 5.6",
+   "Anthropic",
+   4,
+   20,
+   "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  ],
+  [
+   "Claude Sonnet 5.6",
+   "Anthropic",
+   2,
+   10,
+   "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  ],
+  [
+   "GPT-6.3 Astra",
+   "OpenAI",
+   8,
+   40,
+   "https://developers.openai.com/api/docs/pricing"
+  ],
+  [
+   "GPT-6.2 Sol",
+   "OpenAI",
+   2,
+   10,
+   "https://developers.openai.com/api/docs/pricing"
+  ],
+  [
+   "GPT-6.1 Terra",
+   "OpenAI",
+   1,
+   5,
+   "https://developers.openai.com/api/docs/pricing"
+  ],
+  [
+   "GPT-6 Luna",
+   "OpenAI",
+   0.1,
+   0.5,
+   "https://developers.openai.com/api/docs/pricing"
+  ],
+  [
+   "Gemini Carbon",
+   "Google",
+   4,
+   20,
+   "https://aistudio.google.com/docs/pricing"
+  ],
+  [
+   "Gemini Neon",
+   "Google",
+   3,
+   15,
+   "https://aistudio.google.com/docs/pricing"
+  ],
+  [
+   "Gemini Helium",
+   "Google",
+   1.5,
+   7.5,
+   "https://aistudio.google.com/docs/pricing"
+  ],
+  [
+   "Gemini 3.5 Flash-Lite",
+   "Google",
+   0.3,
+   2.5,
+   "https://aistudio.google.com/docs/pricing"
+  ],
+  [
+   "DeepSeek V4 Pro",
+   "DeepSeek",
+   1.32,
+   3.96,
+   "https://api-docs.deepseek.com/quick_start/pricing"
+  ],
+  [
+   "DeepSeek V4.1 Flash",
+   "DeepSeek",
+   0.3,
+   1.2,
+   "https://api-docs.deepseek.com/quick_start/pricing"
+  ],
+  [
+   "Mistral 5 Flash",
+   "Mistral",
+   0.21,
+   0.6,
+   "https://mistral.ai/news/mistral-5/"
+  ],
+  [
+   "Mistral 5 Nano",
+   "Mistral",
+   0.105,
+   0.3,
+   "https://mistral.ai/news/mistral-5/"
+  ]
+ ],
+ "open": [
+  [
+   "GLM-5.4",
+   "Z.ai",
+   "754 млрд",
+   "своя",
+   "https://huggingface.co/zai-org/GLM-5.4"
+  ],
+  [
+   "Mistral 5 Flash",
+   "Mistral",
+   "422 млрд, активны 24",
+   "MIT с оговорками",
+   "https://mistral.ai/news/mistral-5/"
+  ],
+  [
+   "Hy4.1 flash",
+   "Tencent",
+   "220 млрд, активны 12",
+   "Tencent Hy",
+   "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+  ],
+  [
+   "Mistral 5 Nano",
+   "Mistral",
+   "95 млрд, активны 7",
+   "MIT с оговорками",
+   "https://mistral.ai/news/mistral-5/"
+  ],
+  [
+   "Muse Glimmer 1.5",
+   "Meta",
+   "30 млрд",
+   "Apache 2.0",
+   "https://research.meta.ai/blog/muse-glimmer-1-5"
+  ]
+ ]
+}

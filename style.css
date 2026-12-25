@@ -1,0 +1,30 @@
+:root{color-scheme:only light}
+body{margin:8px;background:#fff;color:#000;font:16px "Times New Roman",Times,"Liberation Serif",serif}
+a{color:#00e}a:visited{color:#551a8b}a:active{color:red}
+.top,tt,.calc,pre,code{font-family:"Courier New",Courier,"Liberation Mono",monospace}
+.top{text-align:center;font-size:15px}
+.top a{padding:3px 0;display:inline-block}
+h1{font-size:27px;margin:8px 0 14px}h1 small{display:block;font-size:13px}
+form{margin:0 0 12px}
+input,button{font:16px Arial,sans-serif}
+.new,.date{color:#d00000}.new{font-weight:bold}
+table{border:2px outset #999;border-spacing:0}td,th{border:1px inset #999;padding:3px 6px}
+table.box{float:right;width:290px;margin:4px 0 12px 16px;font-size:15px;background:#fff}
+.box th{background:#00f;color:#fff;text-align:left}.box td{padding:4px 3px}.box p{margin:0 0 2px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin-bottom:5px}
+.list li>a{font-size:18px;font-weight:bold}
+.idx{font-size:19px;font-weight:bold}.idx li{padding:1px 0;margin:0}
+tt{font-size:13px;font-weight:normal;white-space:pre}tt i{font-style:normal;color:#d00000}
+.idx .g{color:#007000}.idx .b{color:#8b2a2a}
+h2{font-size:28px;margin:26px 0 14px 96px}
+h3{font-size:19px;margin:20px 0 4px}
+.text{max-width:46em}.text p{margin:0 0 10px}
+.text h2{font-size:21px;margin:20px 0 6px}
+pre{font-size:14px;margin:8px 0 12px;padding:6px;border:1px solid #999;overflow-x:auto}
+code{font-size:14px;overflow-wrap:anywhere}
+.calc input{width:7em}.calc label{display:inline-block;margin:0 18px 8px 0;font-size:15px}
+.num td{text-align:right}.num td:first-child,.num th:first-child{text-align:left}
+#lat{font:inherit;font-weight:bold;background:none;border:0;padding:3px;text-decoration:underline;cursor:pointer}
+[hidden]{display:none}
+hr{clear:both}
+@media(max-width:640px){h1{font-size:21px}h2{margin-left:0;font-size:24px}table.box{float:none;width:100%;margin:10px 0}.idx{font-size:17px}table{font-size:13px}td,th{padding:3px}}

@@ -1,38 +1,214 @@
-{"checked":"2026-12-25",
-"sections":[["chat","ПОГОВОРИТЬ И НАЙТИ"],["code","ПИСАТЬ КОД"],["local","ЗАПУСТИТЬ У СЕБЯ"],["media","КАРТИНКИ, ЗВУК, МУЗЫКА"],["auto","АВТОМАТИЗАЦИЯ И API"],["bench","СРАВНИТЬ МОДЕЛИ"]],
-"items":[
-{"s":"chat","t":"ChatGPT","u":"https://chatgpt.com/","x":"Чат-бот OpenAI","p":"есть бесплатный тариф"},
-{"s":"chat","t":"Claude","u":"https://claude.com/pricing","x":"Чат-бот Anthropic","p":"бесплатно, Pro $20/мес"},
-{"s":"chat","t":"Gemini","u":"https://gemini.google/subscriptions/","x":"Чат-бот Google","p":"бесплатно, Plus $4.99/мес"},
-{"s":"chat","t":"Kimi","u":"https://www.kimi.ai/","x":"Чат-бот китайской Moonshot AI","p":"сайт и приложения"},
-{"s":"chat","t":"Perplexity","u":"https://www.perplexity.ai/","x":"Поиск, который отвечает со ссылками","p":"есть бесплатный тариф"},
-{"s":"code","t":"Claude Code","u":"https://code.claude.com/docs/en/overview","x":"Агент-программист Anthropic","p":"в подписке Claude от $20/мес"},
-{"s":"code","t":"Codex","u":"https://github.com/openai/codex","x":"Агент OpenAI для терминала","p":"открытый код, Apache 2.0"},
-{"s":"code","t":"GitHub Copilot","u":"https://docs.github.com/en/copilot/get-started/plans","x":"Помощник в редакторе и на GitHub","p":"бесплатно, Pro $10/мес"},
-{"s":"code","t":"opencode","u":"https://github.com/anomalyco/opencode","x":"Агент для терминала","p":"открытый код, MIT"},
-{"s":"code","t":"Cline","u":"https://github.com/cline/cline","x":"Агент для редактора и командной строки","p":"открытый код, Apache 2.0"},
-{"s":"local","t":"Ollama","u":"https://github.com/ollama/ollama","x":"Самый простой запуск открытых моделей одной командой","p":"открытый код, MIT"},
-{"s":"local","t":"LM Studio","u":"https://lmstudio.ai/","x":"Локальные модели в обычной программе с окнами","p":"цены на сайте"},
-{"s":"local","t":"llama.cpp","u":"https://github.com/ggml-org/llama.cpp","x":"Движок на C/C++ для запуска моделей","p":"открытый код, MIT"},
-{"s":"local","t":"vLLM","u":"https://github.com/vllm-project/vllm","x":"Быстрая раздача моделей с сервера","p":"открытый код, Apache 2.0"},
-{"s":"local","t":"Open WebUI","u":"https://github.com/open-webui/open-webui","x":"Свой чат в браузере поверх Ollama или API","p":"исходники открыты, своя лицензия"},
-{"s":"local","t":"Transformers","u":"https://github.com/huggingface/transformers","x":"Библиотека Hugging Face для Python","p":"открытый код, Apache 2.0"},
-{"s":"media","t":"Midjourney","u":"https://www.midjourney.com/","x":"Генерация картинок и видео","p":"по подписке"},
-{"s":"media","t":"ComfyUI","u":"https://github.com/Comfy-Org/ComfyUI","x":"Генерация картинок у себя, схемами из блоков","p":"открытый код, GPL 3.0"},
-{"s":"media","t":"ElevenLabs","u":"https://elevenlabs.io/pricing","x":"Озвучка текста и клонирование голоса","p":"бесплатно, Starter $6/мес"},
-{"s":"media","t":"Suno","u":"https://suno.com/pricing","x":"Песни по описанию","p":"бесплатно 50 кредитов в день"},
-{"s":"media","t":"whisper.cpp","u":"https://github.com/ggml-org/whisper.cpp","x":"Расшифровка речи у себя на компьютере","p":"открытый код, MIT"},
-{"s":"auto","t":"n8n","u":"https://github.com/n8n-io/n8n","x":"Автоматизация без кода с ИИ-блоками","p":"исходники открыты, своя лицензия"},
-{"s":"auto","t":"Dify","u":"https://github.com/langgenius/dify","x":"Конструктор ИИ-приложений и агентов","p":"исходники открыты, своя лицензия"},
-{"s":"auto","t":"OpenRouter","u":"https://openrouter.ai/","x":"Сотни моделей через один API-ключ","p":"есть бесплатные модели"},
-{"s":"bench","t":"Arena","u":"https://arena.ai/leaderboard","x":"Рейтинги моделей по работе живых пользователей","p":"рейтинг открыт"},
-{"s":"bench","t":"Artificial Analysis","u":"https://artificialanalysis.ai/","x":"Качество, цена и скорость моделей в одной таблице","p":"сравнение открыто"}
-],
-"prices":[
-["Claude Opus 5.6",4,20,"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
-["Claude Sonnet 5.6",2,10,"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
-["GPT-6.3 Astra",8,40,"https://openai.com/index/introducing-gpt-6-3-astra/"],
-["Gemini Helium",1.5,7.5,"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"],
-["Mistral 5 Flash",0.21,0.6,"https://mistral.ai/news/mistral-5/"],
-["Mistral 5 Nano",0.105,0.3,"https://mistral.ai/news/mistral-5/"]
-]}
+{
+ "checked": "2026-12-25",
+ "sections": [
+  [
+   "chat",
+   "ПОГОВОРИТЬ И НАЙТИ"
+  ],
+  [
+   "code",
+   "ПИСАТЬ КОД"
+  ],
+  [
+   "local",
+   "ЗАПУСТИТЬ У СЕБЯ"
+  ],
+  [
+   "media",
+   "КАРТИНКИ, ЗВУК, МУЗЫКА"
+  ],
+  [
+   "auto",
+   "АВТОМАТИЗАЦИЯ И API"
+  ],
+  [
+   "bench",
+   "СРАВНИТЬ МОДЕЛИ"
+  ]
+ ],
+ "items": [
+  {
+   "s": "chat",
+   "t": "ChatGPT",
+   "u": "https://chatgpt.com/",
+   "x": "Чат-бот OpenAI",
+   "p": "есть бесплатный тариф"
+  },
+  {
+   "s": "chat",
+   "t": "Claude",
+   "u": "https://claude.com/pricing",
+   "x": "Чат-бот Anthropic",
+   "p": "бесплатно, Pro $20/мес"
+  },
+  {
+   "s": "chat",
+   "t": "Gemini",
+   "u": "https://gemini.google/subscriptions/",
+   "x": "Чат-бот Google",
+   "p": "бесплатно, Plus $4.99/мес"
+  },
+  {
+   "s": "chat",
+   "t": "Kimi",
+   "u": "https://www.kimi.ai/",
+   "x": "Чат-бот китайской Moonshot AI",
+   "p": "сайт и приложения"
+  },
+  {
+   "s": "chat",
+   "t": "Perplexity",
+   "u": "https://www.perplexity.ai/",
+   "x": "Поиск, который отвечает со ссылками",
+   "p": "есть бесплатный тариф"
+  },
+  {
+   "s": "code",
+   "t": "Claude Code",
+   "u": "https://code.claude.com/docs/en/overview",
+   "x": "Агент-программист Anthropic",
+   "p": "в подписке Claude от $20/мес"
+  },
+  {
+   "s": "code",
+   "t": "Codex",
+   "u": "https://github.com/openai/codex",
+   "x": "Агент OpenAI для терминала",
+   "p": "открытый код, Apache 2.0"
+  },
+  {
+   "s": "code",
+   "t": "GitHub Copilot",
+   "u": "https://docs.github.com/en/copilot/get-started/plans",
+   "x": "Помощник в редакторе и на GitHub",
+   "p": "бесплатно, Pro $10/мес"
+  },
+  {
+   "s": "code",
+   "t": "opencode",
+   "u": "https://github.com/anomalyco/opencode",
+   "x": "Агент для терминала",
+   "p": "открытый код, MIT",
+   "r": "reviews/opencode.html"
+  },
+  {
+   "s": "code",
+   "t": "Cline",
+   "u": "https://github.com/cline/cline",
+   "x": "Агент для редактора и командной строки",
+   "p": "открытый код, Apache 2.0"
+  },
+  {
+   "s": "local",
+   "t": "Ollama",
+   "u": "https://github.com/ollama/ollama",
+   "x": "Самый простой запуск открытых моделей одной командой",
+   "p": "открытый код, MIT"
+  },
+  {
+   "s": "local",
+   "t": "LM Studio",
+   "u": "https://lmstudio.ai/",
+   "x": "Локальные модели в обычной программе с окнами",
+   "p": "цены на сайте"
+  },
+  {
+   "s": "local",
+   "t": "llama.cpp",
+   "u": "https://github.com/ggml-org/llama.cpp",
+   "x": "Движок на C/C++ для запуска моделей",
+   "p": "открытый код, MIT"
+  },
+  {
+   "s": "local",
+   "t": "vLLM",
+   "u": "https://github.com/vllm-project/vllm",
+   "x": "Быстрая раздача моделей с сервера",
+   "p": "открытый код, Apache 2.0"
+  },
+  {
+   "s": "local",
+   "t": "Open WebUI",
+   "u": "https://github.com/open-webui/open-webui",
+   "x": "Свой чат в браузере поверх Ollama или API",
+   "p": "исходники открыты, своя лицензия"
+  },
+  {
+   "s": "local",
+   "t": "Transformers",
+   "u": "https://github.com/huggingface/transformers",
+   "x": "Библиотека Hugging Face для Python",
+   "p": "открытый код, Apache 2.0"
+  },
+  {
+   "s": "media",
+   "t": "Midjourney",
+   "u": "https://www.midjourney.com/",
+   "x": "Генерация картинок и видео",
+   "p": "по подписке"
+  },
+  {
+   "s": "media",
+   "t": "ComfyUI",
+   "u": "https://github.com/Comfy-Org/ComfyUI",
+   "x": "Генерация картинок у себя, схемами из блоков",
+   "p": "открытый код, GPL 3.0"
+  },
+  {
+   "s": "media",
+   "t": "ElevenLabs",
+   "u": "https://elevenlabs.io/pricing",
+   "x": "Озвучка текста и клонирование голоса",
+   "p": "бесплатно, Starter $6/мес"
+  },
+  {
+   "s": "media",
+   "t": "Suno",
+   "u": "https://suno.com/pricing",
+   "x": "Песни по описанию",
+   "p": "бесплатно 50 кредитов в день"
+  },
+  {
+   "s": "media",
+   "t": "whisper.cpp",
+   "u": "https://github.com/ggml-org/whisper.cpp",
+   "x": "Расшифровка речи у себя на компьютере",
+   "p": "открытый код, MIT"
+  },
+  {
+   "s": "auto",
+   "t": "n8n",
+   "u": "https://github.com/n8n-io/n8n",
+   "x": "Автоматизация без кода с ИИ-блоками",
+   "p": "исходники открыты, своя лицензия"
+  },
+  {
+   "s": "auto",
+   "t": "Dify",
+   "u": "https://github.com/langgenius/dify",
+   "x": "Конструктор ИИ-приложений и агентов",
+   "p": "исходники открыты, своя лицензия"
+  },
+  {
+   "s": "auto",
+   "t": "OpenRouter",
+   "u": "https://openrouter.ai/",
+   "x": "Сотни моделей через один API-ключ",
+   "p": "есть бесплатные модели"
+  },
+  {
+   "s": "bench",
+   "t": "Arena",
+   "u": "https://arena.ai/leaderboard",
+   "x": "Рейтинги моделей по работе живых пользователей",
+   "p": "рейтинг открыт"
+  },
+  {
+   "s": "bench",
+   "t": "Artificial Analysis",
+   "u": "https://artificialanalysis.ai/",
+   "x": "Качество, цена и скорость моделей в одной таблице",
+   "p": "сравнение открыто"
+  }
+ ]
+}

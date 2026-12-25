@@ -1,43 +1,78 @@
 #!/usr/bin/env python3
 """Проверка перед публикацией. Запуск: python3 build.py && python3 check.py
-Ищет шаблонный дизайн, штампы в тексте и ошибки в данных. Код 1: публиковать нельзя."""
+Ищет шаблонный дизайн, штампы, битые ссылки и ошибки в данных. Код 1: публиковать нельзя.
+Страницам из FREE_DESIGN разрешён сложный дизайн (решение владельца). Главной там быть не может."""
 import json
 import re
 import sys
 from collections import Counter
-from datetime import date
 from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-page = (ROOT / "index.html").read_text(encoding="utf-8")
-news = json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))
-css = " ".join(re.findall(r"<style>(.*?)</style>", page, re.S))
-text = unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)))
+FREE_DESIGN = set()  # например, "models/index.html"
 bad = []
+assert "index.html" not in FREE_DESIGN
 
-for pat, why in {
+LOOK = {
     r"gradient\(": "градиент", r"border-radius": "скруглённые углы", r"box-shadow|text-shadow": "тени",
     r"backdrop-filter|blur\(": "размытие", r"@keyframes|animation|transition": "анимация",
     r"display:\s*grid": "сетка карточек", r"system-ui|\bInter\b|Roboto": "шрифт из шаблонов",
-}.items():
-    if re.search(pat, css, re.I):
-        bad.append("Дизайн: " + why)
-if re.search(r"<(img|svg|canvas)\b|fonts\.googleapis|tailwind|bootstrap", page, re.I):
-    bad.append("Дизайн: картинки, иконки или чужие стили")
+}
+CLICHES = ("в современном мире", "в эпоху", "стоит отметить", "важно отметить", "революцион", "не просто",
+           "открывает новые", "новый уровень", "меняет правила", "погруз", "бесшовн", "играет ключевую",
+           "таким образом", "передов", "инновацион", "как языковая модель", "давайте разберёмся", "подведём итог")
+
+css = (ROOT / "style.css").read_text(encoding="utf-8")
+pages = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in ROOT.rglob("*.html") if p.name != "layout.html"}
+ids = {k: set(re.findall(r'id="([^"]+)"', v)) for k, v in pages.items()}
+
+
+def look(name, code):
+    for pat, why in LOOK.items():
+        if re.search(pat, code, re.I):
+            bad.append(f"{name}: дизайн, {why}")
+
+
+look("style.css", css)
 if "Times New Roman" not in css:
-    bad.append("Дизайн: пропал Times New Roman")
+    bad.append("style.css: пропал Times New Roman")
+for name, page in pages.items():
+    if name not in FREE_DESIGN:
+        look(name, " ".join(re.findall(r"<style>(.*?)</style>|style=\"([^\"]*)\"", page, re.S) and
+                            [a or b for a, b in re.findall(r"<style>(.*?)</style>|style=\"([^\"]*)\"", page, re.S)]))
+        if re.search(r"<(img|svg|canvas)\b|fonts\.googleapis|tailwind|bootstrap", page, re.I):
+            bad.append(f"{name}: картинки, иконки или чужие стили")
+    text = unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)))
+    if re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", text):
+        bad.append(f"{name}: эмодзи или значки")
+    if "\u2014" in text:
+        bad.append(f"{name}: длинное тире")
+    bad += [f"{name}: штамп «{w}»" for w in CLICHES if w in text.lower()]
+    if page.count("G-NT5B2L8DL7") != 1:
+        bad.append(f"{name}: тег Google должен стоять один раз")
+    if re.search(r"@[A-Z]+@", page):
+        bad.append(f"{name}: шаблон собран не полностью")
+    if len(re.findall(r"<h1\b", page)) < 1:
+        bad.append(f"{name}: нет заголовка")
+    for url in re.findall(r'(?:href|src)="([^"]*)"', page):
+        if re.match(r"https?://", url):
+            continue
+        path, _, frag = url.partition("#")
+        target = (ROOT / name).parent / path if path else ROOT / name
+        if target.is_dir():
+            target /= "index.html"
+        rel = str(target.resolve().relative_to(ROOT))
+        if not target.exists() or (frag and frag not in ids.get(rel, ())):
+            bad.append(f"{name}: битая ссылка {url}")
 
-if re.search("[\U0001F000-\U0001FAFF\u2600-\u27BF]", text):
-    bad.append("Текст: эмодзи или значки")
-if "\u2014" in text:
-    bad.append("Текст: длинное тире")
-for w in ("в современном мире", "в эпоху", "стоит отметить", "важно отметить", "революцион", "не просто",
-          "открывает новые", "новый уровень", "меняет правила", "погруз", "бесшовн", "играет ключевую",
-          "таким образом", "передов", "инновацион", "как языковая модель"):
-    if w in text.lower():
-        bad.append("Текст: штамп «" + w + "»")
+for s in json.loads((ROOT / "search.json").read_text(encoding="utf-8")):
+    path, _, frag = s["u"].partition("#")
+    rel = path + "index.html" if path.endswith("/") else path
+    if rel not in pages or (frag and frag not in ids[rel]):
+        bad.append("search.json: битая ссылка " + s["u"])
 
+news = json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))
 items = news["items"]
 for i in items:
     if not all(i.get(k) for k in ("s", "d", "t", "x", "src", "u")) or not i["u"].startswith("https://"):
@@ -51,11 +86,6 @@ last = sorted(items, key=lambda i: i["d"], reverse=True)[:12]
 word, n = Counter(re.findall(r"выпустил\w*|показал\w*|представил\w*|открыл\w*", " ".join(i["t"] for i in last)) or ["-"]).most_common(1)[0]
 if n > 4:
     bad.append(f"Новости: однообразные заголовки, «{word}» {n} раз")
-if page.count("G-NT5B2L8DL7") != 1:
-    bad.append("Тег Google должен стоять один раз")
-if re.search(r"@[A-Z]+@", page):
-    bad.append("Шаблон собран не полностью")
-date.fromisoformat(news["updated"])
 
-print("\n".join(bad) if bad else "Проверка пройдена")
+print("\n".join(bad) if bad else f"Проверка пройдена, страниц: {len(pages)}")
 sys.exit(bool(bad))

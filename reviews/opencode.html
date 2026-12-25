@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<title>opencode: бесплатный агент для кода, который ни о чём не спрашивает - elfluence.com</title>
+<meta name="description" content="Открытый агент для терминала. Работает с любой моделью, но перед первым запуском его лучше приструнить.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="top"><h1><a href="../">elfluence.com</a>: Разборы</h1><nav>[<a href="../news/">Новости</a>][<a href="../articles/">Статьи</a>][<a href="../reviews/"><b>Разборы</b></a>][<a href="../practice/">Практика</a>][<a href="../basics/">База</a>][<a href="../tools/">Инструменты</a>][<a href="../models/">Модели и цены</a>][<a href="../dark-side/">Обратная сторона</a>][<a href="../history/">Хроника</a>] [<button id="lat" type="button">rus-lat</button>]</nav></div><div class="text"><h1>opencode: бесплатный агент для кода, который ни о чём не спрашивает</h1><p><span class="date">25.12.2026</span>. Открытый агент для терминала. Работает с любой моделью, но перед первым запуском его лучше приструнить.</p><p><b>Вывод.</b> Брать, если есть ключ к модели. Сначала включить подтверждения.</p>
+<h2>Что это</h2>
+<p>Программа для терминала, которая читает ваш проект, правит файлы и запускает команды. Модель вы подключаете сами: Claude, GPT, DeepSeek или ту, что работает на вашем компьютере. Код открыт, лицензия MIT.</p>
+<h2>Кому подойдёт</h2>
+<p>Тем, кто уже живёт в терминале и не хочет зависеть от одной компании. Если привыкли к редактору с кнопками, проще начать с <a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Copilot</a>.</p>
+<h2>Что проверено</h2>
+<p>Поставлена версия 2.6.7 на Linux через npm:</p>
+<pre>npm i -g @opencode/cli@latest</pre>
+<p>Установка заняла 14 секунд, на диске программа занимает 1,1 ГБ. Это много для утилиты командной строки. Команда <code>opencode models</code> сразу показывает список моделей, даже без ключа. В старом пакете <code>opencode-ai</code> лежит предыдущая ветка 1.19, его ставить не нужно.</p>
+<p>На настоящей задаче с подключённой моделью агента здесь не гоняли, так что о качестве кода судить не будем.</p>
+<h2>Сколько стоит</h2>
+<p>Сама программа бесплатна, платите вы за модель. Есть подписка Go за $10 в месяц и несколько бесплатных моделей. С бесплатными осторожнее: часть из них хранит запросы и учится на них, это написано в <a href="https://opencode.ai/docs/zen/">документации</a>.</p>
+<h2>Главная претензия</h2>
+<p>По умолчанию opencode не спрашивает разрешения ни на правку файлов, ни на команды, в том числе за пределами проекта. Предупреждает он только перед чтением файлов <code>.env</code>, где обычно лежат пароли. Подтверждения включаются в файле <code>opencode.jsonc</code>:</p>
+<pre>{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;edit&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; }
+  ]
+}</pre>
+<p>Ещё есть режим plan: в нём агент изучает проект и предлагает план, а файлы проекта не трогает.</p>
+<h2>За и против</h2>
+<ul><li>За: любая модель, открытый код, Windows, macOS и Linux.</li><li>За: можно работать целиком на своём компьютере, если модель тоже там.</li><li>Против: слишком доверчивые настройки.</li><li>Против: больше гигабайта на диске.</li></ul>
+<p>Источники: <a href="https://github.com/anomalyco/opencode">репозиторий</a>, <a href="https://opencode.ai/docs/permissions/">разрешения</a>, <a href="https://opencode.ai/docs/go/">цены Go</a>. Проверено 25 декабря 2026 года.</p></div>
+<p><a href="./">Все материалы раздела</a></p>
+<hr>
+<div class="foot"><a href="../">elfluence.com</a>. Оформление в духе <a href="http://lib.ru/">Lib.ru</a>, с благодарностью Максиму Мошкову. Сайт с ним не связан.</div>
+<script src="../site.js"></script>
+</body>
+</html>
