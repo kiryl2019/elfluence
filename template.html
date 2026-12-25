@@ -10,29 +10,29 @@
 </script>
 <meta charset="utf-8">
 <title>elfluence.com: Библиотека искусственного интеллекта</title>
-<meta name="description" content="Новости ИИ-индустрии и полезные инструменты. Без картинок, со ссылками на источники.">
+<meta name="description" content="Новости ИИ, программы и сервисы, цены на API.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:only light}
-body{margin:8px;background:#fff;color:#000;font:16px/1.35 "Times New Roman",Times,"Liberation Serif",serif}
+body{margin:8px;background:#fff;color:#000;font:16px "Times New Roman",Times,"Liberation Serif",serif}
 a{color:#00e}a:visited{color:#551a8b}a:active{color:red}
 .top,tt,.calc{font-family:"Courier New",Courier,"Liberation Mono",monospace}
-.top{text-align:center;font-size:15px;line-height:1.5}
-h1{font-size:27px;line-height:1.2;margin:8px 0 14px}h1 small{display:block;font-size:13px}
+.top{text-align:center;font-size:15px}
+h1{font-size:27px;margin:8px 0 14px}h1 small{display:block;font-size:13px}
 form{margin:0 0 12px}
 input,button{font:16px Arial,sans-serif}
 .top nav a{padding:4px 0;display:inline-block}
 .new{color:#d00000;font-weight:bold}
 table.box{float:right;width:290px;margin:4px 0 12px 16px;border:2px outset #999;border-spacing:0;font-size:15px;background:#fff}
 .box th{background:#00f;color:#fff;text-align:left;padding:3px;border:1px inset #999}
-.box td{padding:4px 3px;border:1px inset #999}.box p{margin:0 0 5px}
+.box td{padding:4px 3px;border:1px inset #999}.box p{margin:0 0 2px}
 ul{margin:6px 0;padding-left:22px}
 .idx{font-size:19px;font-weight:bold}.idx li{padding:1px 0}
 tt{font-size:13px;font-weight:normal;white-space:pre}tt i{font-style:normal;color:#d00000}
 .idx .g{color:#007000}.idx .b{color:#8b2a2a}
 h2{font-size:28px;margin:34px 0 16px 96px}
 h3{font-size:19px;margin:22px 0 4px}
-section li{margin-bottom:9px;max-width:820px}section li>a{font-size:18px;font-weight:bold}
+#news~section li{margin-bottom:5px}section li>a{font-size:18px;font-weight:bold}
 .calc{font-size:15px}.calc input{width:7em}.calc label{display:inline-block;margin:0 18px 8px 0}
 .calc table{border:2px outset #999;border-spacing:0}.calc td,.calc th{border:1px inset #999;padding:4px 8px;text-align:right}.calc td:first-child,.calc th:first-child{text-align:left}
 #lat{font:inherit;font-weight:bold;background:none;border:0;padding:4px;text-decoration:underline;cursor:pointer}
@@ -43,13 +43,13 @@ hr{clear:both}
 </head>
 <body>
 <div class="top">
-<h1><a href="#top">elfluence.com</a>: Библиотека искусственного интеллекта<small>Новости и инструменты ИИ-индустрии. У каждой новости есть источник.</small></h1>
+<h1><a href="#top">elfluence.com</a>: Библиотека искусственного интеллекта<small>Новости, программы и цены. Обновляется каждую ночь.</small></h1>
 <form id="f"><label for="q"><b>Поиск</b>:</label><input id="q" type="search" size="12"><button>search</button> <span id="n" role="status"></span></form>
 <nav>[<a href="#news"><b>НОВОСТИ</b></a>][<a href="#tools"><b>ИНСТРУМЕНТЫ</b></a>][<a href="#calc">Калькулятор</a>][<a href="#about">О сайте</a>] [<button id="lat" type="button">rus-lat</button>]</nav>
 </div>
 <div id="front">
-<p><b>@DATE@. @SIZE@Kb.</b> Что случилось в мире ИИ и чем там пользоваться. Нейросети и чипы, сделки и законы, программы и сервисы. Без картинок, без рекламы, грузится мгновенно.<br>
-<span class="new">[NEW:]</span> <a href="#calc">Калькулятор</a>: сколько стоит ваша задача у разных моделей.</p>
+<p><b>@DATE@. @SIZE@Kb.</b> Что нового у OpenAI, Anthropic, Google, китайских компаний и остальных, плюс список программ, которые стоит попробовать. Картинок нет.<br>
+<span class="new">[NEW:]</span> <a href="#calc">Калькулятор</a> цен на API.</p>
 <table class="box"><tr><th>Новинки</th></tr><tr><td>@BOX@</td></tr></table>
 <ul class="idx">@INDEX@</ul>
 </div>
@@ -68,7 +68,7 @@ hr{clear:both}
 <p>Цены за 1 млн токенов из анонсов компаний, без скидок за кэш и пакеты.</p>
 </section>
 <hr>
-<div id="about"><b>О сайте.</b> elfluence.com собирает новости ИИ и полезные инструменты. Пересказы короткие, подробности по ссылке у источника. Оформление в духе <a href="http://lib.ru/">Lib.ru</a>, с благодарностью Максиму Мошкову. Сайт с ним не связан.</div>
+<div id="about"><b>О сайте.</b> Здесь новости ИИ в коротком пересказе и список программ. Подробности по ссылкам. Оформление в духе <a href="http://lib.ru/">Lib.ru</a>, с благодарностью Максиму Мошкову. Сайт с ним не связан.</div>
 <script>
 {
 const $=i=>document.getElementById(i);
