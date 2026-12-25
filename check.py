@@ -35,8 +35,8 @@ def look(name, code):
 
 
 look("style.css", css)
-if "Times New Roman" not in css:
-    bad.append("style.css: пропал Times New Roman")
+if "Verdana" not in css:
+    bad.append("style.css: пропал шрифт Verdana")
 for name, page in pages.items():
     if name not in FREE_DESIGN:
         look(name, " ".join(re.findall(r"<style>(.*?)</style>|style=\"([^\"]*)\"", page, re.S) and
