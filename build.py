@@ -170,7 +170,7 @@ def frame(r, here, title, path, lead, main, fig="", cls=""):
 
 
 def write(path, title, desc, body, r, kind="website"):
-    tpl = (ROOT / "layout.html").read_text(encoding="utf-8")
+    tpl = (ROOT / "layout.html").read_text(encoding="utf-8").replace("<body", "<body class=home" if path == "index.html" else "<body")
     clean = path.removesuffix("index.html")
     up = r + ("../" if EN else "")
     for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": body, "R": r, "A": up, "KIND": kind, "URL": SITE + PRE + clean, "SITE": SITE,
