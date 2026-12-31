@@ -176,6 +176,8 @@ def write(path, title, desc, body, r, kind="website"):
     for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": body, "R": r, "A": up, "KIND": kind, "URL": SITE + PRE + clean, "SITE": SITE,
                  "LANG": L("ru", "en"), "RU": SITE + clean, "EN": SITE + "en/" + clean, "OTHER": (up + clean) if EN else r + "en/" + clean}.items():
         tpl = tpl.replace(f"@{k}@", v)
+    if "<canvas" in body:
+        tpl = tpl.replace("</body>", f'<script src="{up}proyavka.js"></script>\n</body>')
     # ссылка на корень с главной не должна быть пустой
     tpl = tpl.replace('href=""', 'href="./"')
     out = ROOT / PRE / path
@@ -240,15 +242,12 @@ count = {"news": len(items), "tools": len(tools["items"]), "models": len(models[
 
 
 
-def figure_id(i):
-    return "0"
-
-
 def figure(i, r):
-    return ""
+    """Предмет новости из треугольников, имя в поле f (vybor.py). Рисует proyavka.js."""
+    return f'<canvas class="fig" data-f="{i.get("f", "kristall-0")}" aria-hidden="true"></canvas>'
 
 
-stage = ""
+stage = f'''<canvas class="cv" aria-hidden="true"></canvas><div class="ctl in"><label>{L("Шум", "Noise")} <input type="range" min="0" max="100" value="0"></label></div>'''
 
 
 # Новости: лента, архив по месяцам, итоги недели
@@ -354,7 +353,7 @@ inner("about/index.html", "about", L("Как мы работаем", "How we wor
 
 
 issue = issues[0]
-hero = "".join(f'''<article class="n" data-f="{figure_id(i)}"><h2><a href="{i["page"]}">{e(i["t"])}</a></h2><p>{e(i["x"])}</p>{why(i)}
+hero = "".join(f'''<article class="n" data-f="{i.get("f", "kristall-0")}"><h2><a href="{i["page"]}">{e(i["t"])}</a></h2><p>{e(i["x"])}</p>{why(i)}
 <p class="m">{human(i["d"], False)}, {ext(i["u"], i["src"])}</p></article>''' for i in issue["major"])
 later = issue["rest"] + [i for i in items if i["n"] != issue["n"]][:4]
 more = "".join(f'''<article><h3><a href="{i["page"]}">{e(i["t"])}</a></h3><p>{e(i["x"])}</p><p class="m">{human(i["d"], False)}, {ext(i["u"], i["src"])}</p></article>''' for i in later)

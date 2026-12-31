@@ -7,6 +7,8 @@ import json
 import re
 import sys
 import xml.dom.minidom
+
+import vybor
 from collections import Counter
 from html import unescape
 from pathlib import Path
@@ -104,6 +106,7 @@ for n in {i["n"] for i in items}:
     if len({i.get("w") for i in day if "w" in i}) != sum("w" in i for i in day) or any(len(i.get("w", "")) > 200 for i in day):
         bad.append(f"Выпуск {n}: строка «почему важно» повторяется или длиннее 200 знаков")
 last = sorted(items, key=lambda i: i["d"], reverse=True)[:12]
+bad += ["Фигура: " + b for b in vybor.oshibki(items)]
 word, n = Counter(re.findall(r"выпустил\w*|показал\w*|представил\w*|открыл\w*", " ".join(i["t"] for i in last)) or ["-"]).most_common(1)[0]
 if n > 4:
     bad.append(f"Новости: однообразные заголовки, «{word}» {n} раз")
