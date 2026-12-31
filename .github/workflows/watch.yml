@@ -1,0 +1,47 @@
+name: Сторож новостей
+on:
+  schedule:
+    - cron: "17 6 * * *" # 10:17 по Дубаю
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Пробная тревога
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          set -euo pipefail
+          updated=$(gh api "repos/$REPO/contents/data/news.json?ref=main" -H "Accept: application/vnd.github.raw" | jq -r .updated)
+          date -d "$updated" >/dev/null
+          today=$(TZ=Asia/Dubai date +%F)
+          echo "Последний выпуск: $updated, сегодня $today"
+          title="Новости на сайте не обновились"
+          note="Последний выпуск на elfluence.com за $updated, сегодня $today. Проверьте, что подписка Claude включена. Когда новости выйдут, эта запись закроется сама."
+          if [ "$TRIAL" = "true" ]; then
+            title="Пробная тревога сторожа"
+            note="Это проверка: сторож работает, с новостями всё в порядке. Запись закроется сама при следующей проверке."
+          fi
+          open=$(gh issue list -R "$REPO" --state open --limit 200 --json number,title)
+          find() { jq -r --arg t "$1" '.[] | select(.title == $t) | .number' <<<"$open" | head -n 1; }
+          if [ "$TRIAL" = "true" ] || [[ "$updated" < "$today" ]]; then
+            if [ -n "$(find "$title")" ]; then echo "Запись уже открыта"; exit 0; fi
+            gh issue create -R "$REPO" --title "$title" --body "$note" --assignee "$OWNER"
+          else
+            for t in "Новости на сайте не обновились" "Пробная тревога сторожа"; do
+              n=$(find "$t")
+              if [ -n "$n" ]; then gh issue close "$n" -R "$REPO" --comment "Новости снова выходят, последний выпуск за $updated."; fi
+            done
+          fi

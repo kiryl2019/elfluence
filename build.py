@@ -323,10 +323,11 @@ for key, title in tools["sections"]:
     rows = []
     for i in (i for i in tools["items"] if i["s"] == key):
         review = f'<br><small><a href="../{i["r"]}">{L("читать разбор", "read the review")}</a></small>' if "r" in i else ""
-        rows.append(f'<tr><td>{ext(i["u"], i["t"])}{review}</td><td>{e(i["x"])}</td><td>{e(i["p"])}</td></tr>')
+        seen = f'<br><small>{L("проверено", "checked")} {human(i["checked"], False)}</small>' if "checked" in i else ""
+        rows.append(f'<tr><td>{ext(i["u"], i["t"])}{review}</td><td>{e(i["x"])}</td><td>{e(i["p"])}{seen}</td></tr>')
         search.append({"t": i["t"], "x": i["x"], "s": NAMES["tools"], "u": "tools/#" + key})
     html.append(f'<h2 class="hj" id="{key}">{title if EN else title[0] + title[1:].lower().replace(" api", " API").replace(" ии", " ИИ")}</h2><table class="cat">{"".join(rows)}</table>')
-section("tools", "".join(html))
+section("tools", f'<p>{L("Цены проверены", "Prices checked")} {human(tools["checked"])}{L(". Если проверяли позже, дата стоит рядом с ценой.", ". A later check is dated next to the price.")}</p>' + "".join(html))
 
 # Модели и цены
 rows = "".join(f'<tr data-i="{i}" data-o="{o}"><td>{ext(u, n)} <small>{c}</small></td><td>{i}</td><td>{o}</td><td></td></tr>'

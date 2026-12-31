@@ -111,5 +111,8 @@ word, n = Counter(re.findall(r"выпустил\w*|показал\w*|предс�
 if n > 4:
     bad.append(f"Новости: однообразные заголовки, «{word}» {n} раз")
 
+for i in json.loads((ROOT / "data/tools.json").read_text(encoding="utf-8"))["items"]:
+    if not re.fullmatch(r"20\d\d-\d\d-\d\d", i.get("checked", "2026-12-25")):
+        bad.append(f"tools.json: дата проверки {i['t']}")
 print("\n".join(bad) if bad else f"Проверка пройдена, страниц: {len(pages)}")
 sys.exit(bool(bad))
