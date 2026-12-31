@@ -344,7 +344,7 @@ home = f'''<div class="wrap">
 <div class="center"><h1>{logo("")}</h1><span>всё про искусственный интеллект</span></div>
 <div class="icons">{big("tools")}{big("models")}{big("basics")}</div></div>
 <form id="f"><label for="q"><b>Поиск</b></label> <input id="q" type="search"> <button>Найти</button> <span id="n" role="status"></span>
-<div class="hint">Например: <a href="models/">цены</a>, <a href="basics/agent.html">агент</a>, <a href="reviews/opencode.html">opencode</a>. Всего {sum(count.values())} записей, обновлено {day(news["updated"])}</div></form>
+<div class="hint">Например: <a href="models/">цены</a>, <a href="basics/agent.html">агент</a>, <a href="reviews/opencode.html">opencode</a>. Всего {plural(sum(count.values()), "запись", "записи", "записей")}, обновлено {day(news["updated"])}</div></form>
 <ul id="found" hidden></ul>
 <div id="front">
 <div class="rows">{"<br>".join(links(""))}</div>
