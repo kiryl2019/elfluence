@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Язык: сначала выбор читателя, потом настройки браузера. Поисковых роботов не переводим.
+  try{var c=localStorage.lang}catch(e){}
+  c=c||(/^ru/i.test((navigator.languages||[])[0]||navigator.language)?'ru':'en');
+  if(c!=='en'&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('../../practice/model-na-svoem-kompyutere.html'.replace(/^$/,'./')+location.search+location.hash);
+</script>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<title>Run a model on your own computer in three steps - elfluence.com</title>
+<meta name="description" content="You need Ollama and up to 8 GB of disk space. After the download you don&#x27;t need the internet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://elfluence.com/en/practice/model-na-svoem-kompyutere.html">
+<link rel="alternate" hreflang="ru" href="https://elfluence.com/practice/model-na-svoem-kompyutere.html">
+<link rel="alternate" hreflang="en" href="https://elfluence.com/en/practice/model-na-svoem-kompyutere.html">
+<link rel="alternate" hreflang="x-default" href="https://elfluence.com/en/practice/model-na-svoem-kompyutere.html">
+<meta property="og:title" content="Run a model on your own computer in three steps - elfluence.com">
+<meta property="og:description" content="You need Ollama and up to 8 GB of disk space. After the download you don&#x27;t need the internet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://elfluence.com/en/practice/model-na-svoem-kompyutere.html">
+<meta property="og:image" content="https://elfluence.com/og.png">
+<link rel="alternate" type="application/rss+xml" title="Elfluence" href="../rss.xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/handjet-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body data-r="../">
+<header class="hd in"><b class="wm"><a href="../">Elfluence</a></b>
+<nav aria-label="Sections"><a href="../news/">News</a><a href="../articles/">Articles</a><a href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models and Prices</a><a href="../basics/">Basics</a><a aria-current=page href="../practice/">How-to</a><a href="../history/">Timeline</a></nav><button id="so" type="button">Search</button><a class="lg" href="../../practice/model-na-svoem-kompyutere.html" hreflang="ru" lang="ru">Русский</a>
+<details class="mn"><summary>Sections</summary><div><a href="../news/">News</a><a href="../articles/">Articles</a><a href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models and Prices</a><a href="../basics/">Basics</a><a aria-current=page href="../practice/">How-to</a><a href="../history/">Timeline</a></div></details></header><div class="band in "><div><p class="path"><a href="./">How-to</a>, December 25, 2026</p><h1>Run a model on your own computer in three steps</h1><p class="lead">You need Ollama and up to 8 GB of disk space. After the download you don't need the internet.</p></div><svg class="pyr" viewBox="0 0 600 520" aria-hidden="true"><path data-k="news" d="M300 10L392 168L208 168Z"/><path data-k="articles" d="M200 183L292 342L108 342Z"/><path data-k="reviews" d="M300 337L392 178L208 178Z"/><path data-k="dark-side" d="M400 183L492 342L308 342Z"/><path data-k="tools" d="M100 356L192 515L8 515Z"/><path data-k="models" d="M200 510L292 351L108 351Z"/><path data-k="basics" d="M300 356L392 515L208 515Z"/><path data-k="practice" class=on d="M400 510L492 351L308 351Z"/><path data-k="history" d="M500 356L592 515L408 515Z"/></svg></div>
+<main class="pg in "><div class="text"><ol><li>Download Ollama from the <a href="https://ollama.com/download">official website</a>. There are versions for Windows, macOS and Linux.</li><li>Open a terminal and type the command below. The model downloads by itself.</li><li>Ask a question. To exit, type <code>/bye</code>.</li></ol>
+<pre>ollama run gemma4:e2b</pre>
+<p>This is a small model from Google. It understands text and images and suits an ordinary laptop.</p>
+<h2>If your computer is more powerful</h2>
+<p>On a graphics card with 24 GB of memory you can try Meta's Muse Glimmer 1.5, which takes up 19 GB:</p>
+<pre>ollama run muse-glimmer-1.5</pre>
+<h2>The model forgets the start of the conversation</h2>
+<p>By default Ollama remembers only 4,096 tokens, which is a few pages. You can raise that right in the chat:</p>
+<pre>/set parameter num_ctx 16384</pre>
+<p>This uses more memory.</p>
+<h2>Where your texts go</h2>
+<p>Nowhere, if the model is downloaded. But the Ollama catalog also has cloud models, with <code>cloud</code> in their names. To avoid sending something there by accident, set the variable <code>OLLAMA_NO_CLOUD=1</code> and restart the program.</p>
+<p>Sources: <a href="https://docs.ollama.com/quickstart">Ollama quickstart</a>, <a href="https://docs.ollama.com/faq">FAQ</a>, <a href="https://ollama.com/library/gemma4">Gemma 4 sizes</a>.</p><p class="ai">Written by AI. <a href="../about/">How we work</a></p></div></main><footer class="nine in low"><ul><li data-k="news"><a href="../news/"><span>News</span><span>29</span></a></li><li data-k="articles"><a href="../articles/"><span>Articles</span><span>1</span></a></li><li data-k="reviews"><a href="../reviews/"><span>Reviews</span><span>1</span></a></li><li data-k="dark-side"><a href="../dark-side/"><span>The Flip Side</span><span>6</span></a></li><li data-k="tools"><a href="../tools/"><span>Tools</span><span>31</span></a></li><li data-k="models"><a href="../models/"><span>Models and Prices</span><span>14</span></a></li><li data-k="basics"><a href="../basics/"><span>Basics</span><span>5</span></a></li><li data-k="practice"><a href="../practice/"><span>How-to</span><span>2</span></a></li><li data-k="history"><a href="../history/"><span>Timeline</span><span>14</span></a></li></ul>
+<p><a href="../">Home</a> <a href="../about/">How we work</a> <a href="../rss.xml">RSS</a></p></footer>
+<dialog id="sd"><form id="f" method="dialog"><label for="q">What to find</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>Close</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

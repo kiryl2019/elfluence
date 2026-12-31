@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>
+  // Язык: сначала выбор читателя, потом настройки браузера. Поисковых роботов не переводим.
+  try{var c=localStorage.lang}catch(e){}
+  c=c||(/^ru/i.test((navigator.languages||[])[0]||navigator.language)?'ru':'en');
+  if(c!=='ru'&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('../en/models/'.replace(/^$/,'./')+location.search+location.hash);
+</script>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
 <script>
@@ -13,6 +19,9 @@
 <meta name="description" content="Цены за миллион токенов с сайтов компаний.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://elfluence.com/models/">
+<link rel="alternate" hreflang="ru" href="https://elfluence.com/models/">
+<link rel="alternate" hreflang="en" href="https://elfluence.com/en/models/">
+<link rel="alternate" hreflang="x-default" href="https://elfluence.com/en/models/">
 <meta property="og:title" content="Модели и цены - elfluence.com">
 <meta property="og:description" content="Цены за миллион токенов с сайтов компаний.">
 <meta property="og:type" content="website">
@@ -22,22 +31,23 @@
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/handjet-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-<div class="wrap"><div class="small-head"><a class="logo" href="../"><img src="../icons/logo-ny.svg" alt="Elfluence"></a>
-<div class="where"><img src="../icons/models.svg" width="56" height="56" alt=""><b>Модели и цены</b></div><div class="when"><a href="../">Главная</a><br>четверг, 31 декабря 2026</div></div>
-<div class="cols"><div class="main"><h1 class="bar">Модели и цены</h1><p class="about">Цены за миллион токенов с сайтов компаний.</p>
-<div class="calc" id="calc"><p>Сколько миллионов токенов за месяц:</p>
+<body data-r="../">
+<header class="hd in"><b class="wm"><a href="../">Elfluence</a></b>
+<nav aria-label="Разделы"><a href="../news/">Новости</a><a href="../articles/">Статьи</a><a href="../reviews/">Разборы</a><a href="../dark-side/">Обратная сторона</a><a href="../tools/">Инструменты</a><a aria-current=page href="../models/">Модели и цены</a><a href="../basics/">База</a><a href="../practice/">Практика</a><a href="../history/">Хроника</a></nav><button id="so" type="button">Найти</button><a class="lg" href="../en/models/" hreflang="en" lang="en">English</a>
+<details class="mn"><summary>Разделы</summary><div><a href="../news/">Новости</a><a href="../articles/">Статьи</a><a href="../reviews/">Разборы</a><a href="../dark-side/">Обратная сторона</a><a href="../tools/">Инструменты</a><a aria-current=page href="../models/">Модели и цены</a><a href="../basics/">База</a><a href="../practice/">Практика</a><a href="../history/">Хроника</a></div></details></header><div class="band in "><div><h1>Модели и цены</h1><p class="lead">Цены за миллион токенов с сайтов компаний.</p></div><svg class="pyr" viewBox="0 0 600 520" aria-hidden="true"><path data-k="news" d="M300 10L392 168L208 168Z"/><path data-k="articles" d="M200 183L292 342L108 342Z"/><path data-k="reviews" d="M300 337L392 178L208 178Z"/><path data-k="dark-side" d="M400 183L492 342L308 342Z"/><path data-k="tools" d="M100 356L192 515L8 515Z"/><path data-k="models" class=on d="M200 510L292 351L108 351Z"/><path data-k="basics" d="M300 356L392 515L208 515Z"/><path data-k="practice" d="M400 510L492 351L308 351Z"/><path data-k="history" d="M500 356L592 515L408 515Z"/></svg></div>
+<main class="pg in "><div class="calc" id="calc"><p>Сколько миллионов токенов за месяц:</p>
 <label for="ci">отправите <input id="ci" type="number" min="0" step="any" value="10"></label>
 <label for="co">получите <input id="co" type="number" min="0" step="any" value="2"></label></div>
 <table class="grid num"><thead><tr><th>Модель</th><th>вход, $</th><th>выход, $</th><th>за месяц, $</th></tr></thead><tbody id="ct"><tr data-i="4" data-o="20"><td><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus 5.6</a> <small>Anthropic</small></td><td>4</td><td>20</td><td></td></tr><tr data-i="2" data-o="10"><td><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Sonnet 5.6</a> <small>Anthropic</small></td><td>2</td><td>10</td><td></td></tr><tr data-i="8" data-o="40"><td><a href="https://developers.openai.com/api/docs/pricing">GPT-6.3 Astra</a> <small>OpenAI</small></td><td>8</td><td>40</td><td></td></tr><tr data-i="2" data-o="10"><td><a href="https://developers.openai.com/api/docs/pricing">GPT-6.2 Sol</a> <small>OpenAI</small></td><td>2</td><td>10</td><td></td></tr><tr data-i="1" data-o="5"><td><a href="https://developers.openai.com/api/docs/pricing">GPT-6.1 Terra</a> <small>OpenAI</small></td><td>1</td><td>5</td><td></td></tr><tr data-i="0.1" data-o="0.5"><td><a href="https://developers.openai.com/api/docs/pricing">GPT-6 Luna</a> <small>OpenAI</small></td><td>0.1</td><td>0.5</td><td></td></tr><tr data-i="4" data-o="20"><td><a href="https://aistudio.google.com/docs/pricing">Gemini Carbon</a> <small>Google</small></td><td>4</td><td>20</td><td></td></tr><tr data-i="3" data-o="15"><td><a href="https://aistudio.google.com/docs/pricing">Gemini Neon</a> <small>Google</small></td><td>3</td><td>15</td><td></td></tr><tr data-i="1.5" data-o="7.5"><td><a href="https://aistudio.google.com/docs/pricing">Gemini Helium</a> <small>Google</small></td><td>1.5</td><td>7.5</td><td></td></tr><tr data-i="0.3" data-o="2.5"><td><a href="https://aistudio.google.com/docs/pricing">Gemini 3.5 Flash-Lite</a> <small>Google</small></td><td>0.3</td><td>2.5</td><td></td></tr><tr data-i="1.32" data-o="3.96"><td><a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek V4 Pro</a> <small>DeepSeek</small></td><td>1.32</td><td>3.96</td><td></td></tr><tr data-i="0.3" data-o="1.2"><td><a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek V4.1 Flash</a> <small>DeepSeek</small></td><td>0.3</td><td>1.2</td><td></td></tr><tr data-i="0.21" data-o="0.6"><td><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Flash</a> <small>Mistral</small></td><td>0.21</td><td>0.6</td><td></td></tr><tr data-i="0.105" data-o="0.3"><td><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano</a> <small>Mistral</small></td><td>0.105</td><td>0.3</td><td></td></tr></tbody></table>
-<p>Без скидок за кэш и пакеты. У DeepSeek указана цена в часы пик, в остальное время вдвое меньше. Сверено 25.12.2026.</p>
-<h2 class="bar" id="open">Можно скачать</h2>
+<p>Без скидок за кэш и пакеты. У DeepSeek указана цена в часы пик, в остальное время вдвое меньше. Сверено 25 декабря 2026.</p>
+<h2 class="hj" id="open">Можно скачать</h2>
 <table class="grid"><thead><tr><th>Модель</th><th>Параметров</th><th>Лицензия</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/zai-org/GLM-5.4">GLM-5.4</a> <small>Z.ai</small></td><td>754 млрд</td><td>своя</td></tr><tr><td><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Flash</a> <small>Mistral</small></td><td>422 млрд, активны 24</td><td>MIT с оговорками</td></tr><tr><td><a href="https://github.com/Tencent-Hunyuan/Hy4.1-flash">Hy4.1 flash</a> <small>Tencent</small></td><td>220 млрд, активны 12</td><td>Tencent Hy</td></tr><tr><td><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano</a> <small>Mistral</small></td><td>95 млрд, активны 7</td><td>MIT с оговорками</td></tr><tr><td><a href="https://research.meta.ai/blog/muse-glimmer-1-5">Muse Glimmer 1.5</a> <small>Meta</small></td><td>30 млрд</td><td>Apache 2.0</td></tr></tbody></table>
-<p>Что такое <a href="../basics/token.html">токен</a> и <a href="../basics/otkrytye-vesa.html">открытые веса</a>.</p></div>
-<div class="side"><div class="box"><h2>Разделы</h2><ul class="nav"><li><img src="../icons/news.svg" width="28" height="28" alt=""><a href="../news/">Новости</a> <small>(29)</small></li><li><img src="../icons/articles.svg" width="28" height="28" alt=""><a href="../articles/">Статьи</a> <small>(1)</small></li><li><img src="../icons/reviews.svg" width="28" height="28" alt=""><a href="../reviews/">Разборы</a> <small>(1)</small></li><li><img src="../icons/dark-side.svg" width="28" height="28" alt=""><a href="../dark-side/">Обратная сторона</a> <small>(6)</small></li><li><img src="../icons/tools.svg" width="28" height="28" alt=""><a href="../tools/">Инструменты</a> <small>(31)</small></li><li class="on"><img src="../icons/models.svg" width="28" height="28" alt=""><a href="../models/">Модели и цены</a> <small>(14)</small></li><li><img src="../icons/basics.svg" width="28" height="28" alt=""><a href="../basics/">База</a> <small>(5)</small></li><li><img src="../icons/practice.svg" width="28" height="28" alt=""><a href="../practice/">Практика</a> <small>(2)</small></li><li><img src="../icons/history.svg" width="28" height="28" alt=""><a href="../history/">Хроника</a> <small>(14)</small></li></ul></div></div></div>
-<div class="foot"><b>Читать:</b> <a href="../news/">Новости</a> - <a href="../articles/">Статьи</a> - <a href="../reviews/">Разборы</a> - <a href="../dark-side/">Обратная сторона</a><br><b>Выбрать:</b> <a href="../tools/">Инструменты</a> - <a href="../models/">Модели и цены</a><br><b>Разобраться:</b> <a href="../basics/">База</a> - <a href="../practice/">Практика</a> - <a href="../history/">Хроника</a><br><a href="../">elfluence.com</a> - <a href="../about/">Как мы работаем</a> - <a href="../rss.xml">RSS</a></div></div>
+<p>Что такое <a href="../basics/token.html">токен</a> и <a href="../basics/otkrytye-vesa.html">открытые веса</a>.</p></main><footer class="nine in low"><ul><li data-k="news"><a href="../news/"><span>Новости</span><span>29</span></a></li><li data-k="articles"><a href="../articles/"><span>Статьи</span><span>1</span></a></li><li data-k="reviews"><a href="../reviews/"><span>Разборы</span><span>1</span></a></li><li data-k="dark-side"><a href="../dark-side/"><span>Обратная сторона</span><span>6</span></a></li><li data-k="tools"><a href="../tools/"><span>Инструменты</span><span>31</span></a></li><li data-k="models"><a href="../models/"><span>Модели и цены</span><span>14</span></a></li><li data-k="basics"><a href="../basics/"><span>База</span><span>5</span></a></li><li data-k="practice"><a href="../practice/"><span>Практика</span><span>2</span></a></li><li data-k="history"><a href="../history/"><span>Хроника</span><span>14</span></a></li></ul>
+<p><a href="../">Главная</a> <a href="../about/">Как мы работаем</a> <a href="../rss.xml">RSS</a></p></footer>
+<dialog id="sd"><form id="f" method="dialog"><label for="q">Что найти</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>Закрыть</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>
 <script src="../site.js"></script>
 </body>
 </html>

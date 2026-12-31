@@ -1,6 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="@LANG@">
 <head>
+<script>
+  // Язык: сначала выбор читателя, потом настройки браузера. Поисковых роботов не переводим.
+  try{var c=localStorage.lang}catch(e){}
+  c=c||(/^ru/i.test((navigator.languages||[])[0]||navigator.language)?'ru':'en');
+  if(c!=='@LANG@'&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('@OTHER@'.replace(/^$/,'./')+location.search+location.hash);
+</script>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
 <script>
@@ -13,19 +19,23 @@
 <meta name="description" content="@DESC@">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="@URL@">
+<link rel="alternate" hreflang="ru" href="@RU@">
+<link rel="alternate" hreflang="en" href="@EN@">
+<link rel="alternate" hreflang="x-default" href="@EN@">
 <meta property="og:title" content="@TITLE@">
 <meta property="og:description" content="@DESC@">
 <meta property="og:type" content="@KIND@">
 <meta property="og:url" content="@URL@">
 <meta property="og:image" content="@SITE@og.png">
 <link rel="alternate" type="application/rss+xml" title="Elfluence" href="@R@rss.xml">
-<link rel="icon" href="@R@favicon.ico" sizes="32x32">
-<link rel="icon" href="@R@favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="@R@apple-touch-icon.png">
-<link rel="stylesheet" href="@R@style.css">
+<link rel="icon" href="@A@favicon.ico" sizes="32x32">
+<link rel="icon" href="@A@favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="@A@apple-touch-icon.png">
+<link rel="preload" href="@A@fonts/handjet-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="@A@style.css">
 </head>
-<body>
+<body data-r="@R@">
 @BODY@
-<script src="@R@site.js"></script>
+<script src="@A@site.js"></script>
 </body>
 </html>
