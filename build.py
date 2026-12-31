@@ -158,8 +158,8 @@ def foot(r, home=False):
 <dialog id="sd"><form id="f" method="dialog"><label for="q">{L("Что найти", "Search")}</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>{L("Закрыть", "Close")}</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>'''
 
 
-def ai(r, what=L("Текст написан ИИ.", "Written by AI.")):
-    return f'<p class="ai">{what} <a href="{r}about/">{L("Как мы работаем", "How we work")}</a></p>'
+def ai(what=L("Текст написан ИИ.", "Written by AI.")):
+    return f'<p class="ai">{what}</p>'
 
 
 def frame(r, here, title, path, lead, main, fig="", cls=""):
@@ -234,7 +234,7 @@ def post_row(p):
 def post_page(folder, key, p, prefix=""):
     path = f'{folder}/{prefix}{p["slug"]}.html'
     verdict = f'<p class="verdict"><b>{L("Вывод.", "Verdict.")}</b> {e(p["verdict"])}</p>' if "verdict" in p else ""
-    body = f'<div class="text">{verdict}{markdown(p["body"], "../")}{ai("../")}</div>'
+    body = f'<div class="text">{verdict}{markdown(p["body"], "../")}{ai()}</div>'
     inner(path, key, p["title"], p["lead"], body, crumb=f'<a href="./">{NAMES[key]}</a>, {human(p["date"])}', lead=e(p["lead"]), kind="article")
     search.append({"t": p["title"], "x": p["lead"] + " " + re.sub(r"[`*#\[\]]|\(\S+\)", "", p["body"]), "s": NAMES[key], "u": path})
 
@@ -286,7 +286,7 @@ for k, s in enumerate(issues):
         body += f'<h2><a href="{i["slug"]}.html">{e(i["t"])}</a></h2><p>{e(i["x"])} <small>{ext(i["u"], i["src"])}</small></p>{why(i)}'
     if s["rest"]:
         body += '<h2 class="hj">'+L("Коротко", "In brief")+'</h2>' + "".join(f'<h3><a href="{i["slug"]}.html">{e(i["t"])}</a></h3><p>{e(i["x"])} <small>{ext(i["u"], i["src"])}</small></p>' for i in s["rest"])
-    body += '<p class="end"><b>' + L("На сегодня всё.", "That's all for today.") + '</b> ' + (f'<a href="issue-{prev["n"]}.html">{L("Прошлый выпуск,", "Previous issue,")} {prev["name"]}</a>' if prev else "") + f'</p>{ai("../", L("Новости отобрал и пересказал ИИ.", "News selected and summarized by AI."))}'
+    body += '<p class="end"><b>' + L("На сегодня всё.", "That's all for today.") + '</b> ' + (f'<a href="issue-{prev["n"]}.html">{L("Прошлый выпуск,", "Previous issue,")} {prev["name"]}</a>' if prev else "") + f'</p>{ai(L("Новости отобрал и пересказал ИИ.", "News selected and summarized by AI."))}'
     inner(f'news/issue-{s["n"]}.html', "news", L("Новости ИИ, выпуск за ", "AI news, ") + s["name"], s["major"][0]["t"] + ". " + s["info"] + ".", f'<div class="text">{body}</div>',
           L("Выпуск за ", "") + s["name"] + L("", " issue"), f'<a href="./">{NAMES["news"]}</a>', s["info"], "article", figure(s["major"][0], "../"))
 
@@ -294,7 +294,7 @@ for i in items:
     near = [j for j in items if j["s"] == i["s"] and j is not i][:4]
     also = "".join(f'<li><a href="{j["slug"]}.html">{e(j["t"])}</a> <small>{human(j["d"], False)}</small></li>' for j in near)
     inner(f'news/{i["slug"]}.html', "news", i["t"], i["x"],
-          f'<div class="text"><p>{e(i["x"])}</p>{why(i)}<p><b>{L("Источник:", "Source:")}</b> {ext(i["u"], i["src"])}, {human(i["d"])}</p>{ai("../", L("Новость пересказал ИИ.", "Summarized by AI."))}'
+          f'<div class="text"><p>{e(i["x"])}</p>{why(i)}<p><b>{L("Источник:", "Source:")}</b> {ext(i["u"], i["src"])}, {human(i["d"])}</p>{ai(L("Новость пересказал ИИ.", "Summarized by AI."))}'
           + (f'<h2>{L("Ещё по теме", "More on this topic")}</h2><ul class="also">{also}</ul>' if also else "") + '</div>',
           crumb=f'<a href="./">{NAMES["news"]}</a>, <a href="issue-{i["n"]}.html">{L("выпуск за ", "")}{human(i["n"], False)}{L("", " issue")}</a>, {kinds[i["s"]].lower()}', kind="article", fig=figure(i, "../"))
     i["page"] = f'news/{i["slug"]}.html'
