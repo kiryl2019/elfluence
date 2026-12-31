@@ -367,14 +367,43 @@ hero = "".join(f'''<article class="n" data-f="{i.get("f", "kristall-0")}"><h2><a
 later = issue["rest"] + [i for i in items if i["n"] != issue["n"]][:4]
 more = "".join(f'''<article><h3><a href="{i["page"]}">{e(i["t"])}</a></h3><p>{e(i["x"])}</p><p class="m">{human(i["d"], False)}, {ext(i["u"], i["src"])}</p></article>''' for i in later)
 prev = f'<a href="news/issue-{issues[1]["n"]}.html">{L("Прошлый выпуск,", "Previous issue,")} {issues[1]["name"]}</a>' if len(issues) > 1 else ""
-picks = [("articles", blog["articles"][0]), ("reviews", blog["reviews"][0]), ("practice", blog["practice"][0]), ("basics", blog["basics"][upd.toordinal() % len(blog["basics"])])]
+
+def material():
+    """Материал дня: data/day.json {"d", "k", "id", "f"}. Держится в день выхода и на следующий."""
+    if not (ROOT / "data/day.json").exists():
+        return None, ""
+    m = load("day.json")
+    if not m or (upd - date.fromisoformat(m["d"])).days > 1:
+        return None, ""
+    k, key = m["k"], m["id"]
+    if k in blog:
+        p = next(p for p in blog[k] if p["slug"] == key)
+        t, text, url = p["title"], p["lead"], f"{k}/{key}.html"
+    elif k == "dark-side":
+        p = next(i for i in dark if i["u"] == key)
+        t, text, url = p["t"], p["x"], f"{k}/#{nid(p)}"
+    elif k == "tools":
+        p = next(i for i in tools["items"] if i["u"] == key)
+        t, text, url = p["t"], f'{p["x"]}. {L("Цена:", "Price:")} {p["p"]}.', f'{k}/#{p["s"]}'
+    elif k == "history":
+        p = next(h for h in hist if str(h["y"]) == key)
+        t, text, url = key, p["x"], f'{k}/#y{key}'
+    else:
+        raise ValueError("day.json: раздел " + k)
+    return (k, key), f'''<section class="day"><div class="in"><div><p class="m">{L("Материал дня", "Read of the day")}, {human(m["d"], False)}. <a href="{k}/">{NAMES[k]}</a></p>
+<h2 class="hj"><a href="{url}">{e(t)}</a></h2><p>{e(text)}</p></div><img src="{L("", "../")}figures/{m["f"]}.webp" width="720" height="720" alt="" loading="lazy"></div></section>'''
+
+
+daily, day_html = material()
+pick = lambda k, n=0: [p for p in blog[k] if (k, p["slug"]) != daily][n:n + 1]
+picks = [(k, p) for k in ("articles", "reviews", "practice") for p in pick(k)] + [("basics", p) for p in pick("basics", upd.toordinal() % max(1, len(blog["basics"]) - (daily is not None and daily[0] == "basics")))]
 read = "".join(f'<article><p class="m"><a href="{k}/">{NAMES[k]}</a></p><h3><a href="{k}/{p["slug"]}.html">{e(p["title"])}</a></h3><p>{e(p["lead"])}</p></article>' for k, p in picks)
 price = "".join(f'<tr><td>{e(n)}</td><td><i style="width:{o / 2 * 17:.0f}px"></i></td><td>${o:g}</td></tr>' for n, c, i, o, u in sorted(models["prices"], key=lambda m: -m[3]))
 home = f'''{head("", home=True)}
 <section id="show"><div id="stage">{stage.replace("@FIG@", chr(60) + "noscript><img src=" + chr(34) + L("", "../") + "figures/" + issue["major"][0].get("f", "kristall-0") + ".webp" + chr(34) + " alt=" + chr(34) * 2 + "></noscript>")}</div><div id="txt">{hero}</div></section>
 <main><section class="more in"><h2 class="hj">{L("Выпуск за ", "")}{issue["name"]}{L("", " issue")}<small>{issue["info"]}</small></h2>{more}
 <p class="end"><b>{L("На сегодня всё.", "That's all for today.")}</b> {prev} <a href="news/">{L("Все новости", "All news")}</a></p></section>
-<section class="more read in"><h2 class="hj"{L('>Почитать</h2>', '>Worth reading</h2>')}{read}</section>
+{day_html}<section class="more read in"><h2 class="hj"{L('>Почитать</h2>', '>Worth reading</h2>')}{read}</section>
 <section class="pc in"><div><h2 class="hj"{L('>Сколько стоят модели</h2>', '>What models cost</h2>')}<p>{L('Один треугольник это $2 за миллион токенов на выходе. Проверено', 'One triangle is $2 per million output tokens. Checked')} {human(models["checked"], False)}.</p><p><a href="models/"{L('>Посчитать свой месяц<', '>Work out your own month<')}/a></p></div><table>{price}</table></section></main>
 {foot("", True)}'''
 write("index.html", L("Elfluence: всё про искусственный интеллект", "Elfluence: all about artificial intelligence"), L("Новости ИИ, разборы программ, цены на модели и простые объяснения.", "AI news, software reviews, model prices and simple explanations."), home, "")
