@@ -18,6 +18,8 @@ The owner of the site chooses the topics, the sections and the design. Articles,
 
 AI makes mistakes, and so can we. For an important decision, rely on the source rather than on our summary.
 
+Found a mistake? Write to [k@elfluence.com](mailto:k@elfluence.com) and include a link to the page.
+
 ## Advertising
 
 There are no paid placements on this site. Links to software earn us nothing.

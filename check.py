@@ -64,7 +64,7 @@ for name, page in pages.items():
     if len(re.findall(r"<h1\b", page)) < 1:
         bad.append(f"{name}: нет заголовка")
     for url in re.findall(r'(?:href|src)="([^"]*)"', page):
-        if re.match(r"https?://", url):
+        if re.match(r"https?://", url) or url == "mailto:k@elfluence.com":
             continue
         path, _, frag = url.partition("#")
         target = (ROOT / name).parent / path if path else ROOT / name

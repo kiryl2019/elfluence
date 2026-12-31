@@ -90,7 +90,7 @@ def inline(s, r):
             continue
         t = e(part, quote=False)
         t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-        out.append(re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)",
+        out.append(re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|mailto:[^)\s]+|/[^)\s]*)\)",
                           lambda m: f'<a href="{r + m[2][1:] if m[2][0] == "/" else m[2]}">{m[1]}</a>', t))
     return "".join(out)
 
