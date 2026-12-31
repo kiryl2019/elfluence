@@ -6,8 +6,10 @@ import re
 from datetime import date
 from html import escape as e
 from pathlib import Path
+from xml.sax.saxutils import escape as x
 
 ROOT = Path(__file__).resolve().parent
+SITE = "https://elfluence.com/"
 RU = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 # меню: группа, затем адрес и название
 MENU = [("ЧИТАТЬ", [("news", "Новости"), ("articles", "Статьи"), ("reviews", "Разборы"), ("dark-side", "Обратная сторона")]),
@@ -17,7 +19,7 @@ NAMES = {k: t for _, group in MENU for k, t in group}
 WEEK = "понедельник вторник среда четверг пятница суббота воскресенье".split()
 RU2 = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 ABOUT = {
-    "news": "Свежие сверху. Заголовок ведёт к источнику.",
+    "news": "Каждый день короткий выпуск. Источник указан под каждой новостью.",
     "articles": "Свежие сверху.",
     "reviews": "Программы и дополнения к ИИ-сервисам: что умеют, сколько стоят, чего опасаться.",
     "practice": "Готовые решения по шагам.",
@@ -121,22 +123,26 @@ def today():
 
 
 def foot(r):
-    return f'<div class="foot">{"<br>".join(links(r))}<br><a href="{r}">elfluence.com</a></div>'
+    return f'<div class="foot">{"<br>".join(links(r))}<br><a href="{r}">elfluence.com</a> - <a href="{r}about/">Как мы работаем</a> - <a href="{r}rss.xml">RSS</a></div>'
+
+
+def ai(r, what="Текст написан"):
+    return f'<p class="ai">{what} ИИ. <a href="{r}about/">Как мы работаем</a></p>'
 
 
 def frame(r, here, main):
     side = "".join(f'<li{" class=" + chr(34) + "on" + chr(34) if k == here else ""}>{icon(r, k, 28)}<a href="{r}{k}/">{t}</a> <small>({count[k]})</small></li>'
                    for _, group in MENU for k, t in group)
     return f'''<div class="wrap"><div class="small-head">{logo(r)}
-<div class="where">{icon(r, here, 56)}<b>{NAMES[here]}</b></div><div class="when"><a href="{r}">Главная</a><br>{today()}</div></div>
+<div class="where">{icon(r, here, 56) if here in NAMES else ""}<b>{NAMES.get(here, "Как мы работаем")}</b></div><div class="when"><a href="{r}">Главная</a><br>{today()}</div></div>
 <div class="cols"><div class="main">{main}</div>
 <div class="side"><div class="box"><h2>Разделы</h2><ul class="nav">{side}</ul></div></div></div>
 {foot(r)}</div>'''
 
 
-def write(path, title, desc, body, r):
+def write(path, title, desc, body, r, kind="website"):
     tpl = (ROOT / "layout.html").read_text(encoding="utf-8")
-    for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": body, "R": r}.items():
+    for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": body, "R": r, "KIND": kind, "URL": SITE + path.removesuffix("index.html"), "SITE": SITE}.items():
         tpl = tpl.replace(f"@{k}@", v)
     # ссылка на корень с главной не должна быть пустой
     tpl = tpl.replace('href=""', 'href="./"')
@@ -146,9 +152,9 @@ def write(path, title, desc, body, r):
     pages.append(path)
 
 
-def inner(path, key, title, desc, body, bar=True):
+def inner(path, key, title, desc, body, bar=True, kind="website"):
     top = f'<h1 class="bar">{e(title)}</h1>' if bar else ""
-    write(path, f"{title} - elfluence.com", desc, frame("../", key, top + body), "../")
+    write(path, f"{title} - elfluence.com", desc, frame("../", key, top + body), "../", kind)
 
 
 def section(key, body):
@@ -169,6 +175,14 @@ def item_row(i):
     return row(day(i["d"], i.get("year")), f'{ext(i["u"], i["t"])}<br>{e(i["x"])} <small>{e(i["src"])}</small>', nid(i))
 
 
+def news_row(i, when, anchor=""):
+    return row(when, f'<a href="{i["slug"]}.html">{e(i["t"])}</a><br>{e(i["x"])} <small>{ext(i["u"], i["src"])}, {kinds[i["s"]].lower()}</small>', anchor)
+
+
+def why(i):
+    return f'<p class="why"><b>Почему важно.</b> {e(i["w"])}</p>' if "w" in i else ""
+
+
 def post_row(p):
     more = f'<br><b>Вывод:</b> {e(p["verdict"])}' if "verdict" in p else ""
     return row(day(p["date"]), f'<a href="{p["slug"]}.html">{e(p["title"])}</a><br>{e(p["lead"])}{more}')
@@ -178,8 +192,8 @@ def post_page(folder, key, p, prefix=""):
     path = f'{folder}/{prefix}{p["slug"]}.html'
     verdict = f'<p class="verdict"><b>Вывод.</b> {e(p["verdict"])}</p>' if "verdict" in p else ""
     body = (f'<div class="path"><a href="./">{NAMES[key]}</a> / {plain(p["date"])}</div><div class="text"><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p>'
-            f'{verdict}\n{markdown(p["body"], "../")}</div>')
-    inner(path, key, p["title"], p["lead"], body, False)
+            f'{verdict}\n{markdown(p["body"], "../")}{ai("../")}</div>')
+    inner(path, key, p["title"], p["lead"], body, False, "article")
     search.append({"t": p["title"], "x": p["lead"] + " " + re.sub(r"[`*#\[\]]|\(\S+\)", "", p["body"]), "s": NAMES[key], "u": path})
 
 
@@ -195,20 +209,51 @@ count = {"news": len(items), "tools": len(tools["items"]), "models": len(models[
 # Новости: лента, архив по месяцам, итоги недели
 kinds = dict(news["sections"])
 months = sorted({i["d"][:7] for i in items}, reverse=True)
+# выпуск собирает новости с одинаковым полем n: главные с полем w, остальные идут в «Коротко»
+issues = []
+for n in sorted({i["n"] for i in items}, reverse=True):
+    group = [i for i in items if i["n"] == n]
+    major = sorted((i for i in group if "w" in i), key=lambda i: not i.get("top"))
+    rest = [i for i in group if "w" not in i]
+    words = sum(len((i["x"] + " " + i.get("w", "")).split()) for i in group)
+    d = date.fromisoformat(n)
+    issues.append({"n": n, "major": major, "rest": rest, "min": max(1, round(words / 180)), "name": f"{d.day} {RU2[d.month - 1]}"})
+
+
+def plural(n, one, few, many):
+    return f"{n} " + (one if n % 10 == 1 and n % 100 != 11 else few if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else many)
+
+
+for k, s in enumerate(issues):
+    s["info"] = f'{plural(len(s["major"]) + len(s["rest"]), "новость", "новости", "новостей")}, {plural(s["min"], "минута", "минуты", "минут")} чтения'
+    prev = issues[k + 1] if k + 1 < len(issues) else None
+    body = f'<div class="path"><a href="./">Новости</a> / выпуск</div><div class="text"><h1>Выпуск за {s["name"]}</h1><p class="lead">{s["info"]}</p>'
+    for i in s["major"]:
+        body += f'<h2><a href="{i["slug"]}.html">{e(i["t"])}</a></h2><p>{e(i["x"])} <small>{ext(i["u"], i["src"])}</small></p>{why(i)}'
+    if s["rest"]:
+        body += '<h2>Коротко</h2><ul>' + "".join(f'<li><a href="{i["slug"]}.html">{e(i["t"])}</a>. {e(i["x"])}</li>' for i in s["rest"]) + "</ul>"
+    body += '<p class="end"><b>На сегодня всё.</b> ' + (f'<a href="issue-{prev["n"]}.html">Прошлый выпуск, {prev["name"]}</a>' if prev else "") + f'</p>{ai("../", "Новости отобрал и пересказал")}</div>'
+    inner(f'news/issue-{s["n"]}.html', "news", f'Новости ИИ, выпуск за {s["name"]}', s["major"][0]["t"] + ". " + s["info"] + ".", body, False, "article")
+
+for i in items:
+    near = [j for j in items if j["s"] == i["s"] and j is not i][:4]
+    also = "".join(f'<li>{day(j["d"])} <a href="{j["slug"]}.html">{e(j["t"])}</a></li>' for j in near)
+    inner(f'news/{i["slug"]}.html', "news", i["t"], i["x"],
+          f'<div class="path"><a href="./">Новости</a> / <a href="issue-{i["n"]}.html">выпуск за {day(i["n"])}</a> / {kinds[i["s"]].lower()}</div>'
+          f'<div class="text"><h1>{e(i["t"])}</h1><p>{e(i["x"])}</p>{why(i)}<p><b>Источник:</b> {ext(i["u"], i["src"])}, {plain(i["d"])}</p>{ai("../", "Новость пересказал")}'
+          + (f'<h2>Ещё по теме</h2><ul>{also}</ul>' if also else "") + '</div>', False, "article")
+    i["page"] = f'news/{i["slug"]}.html'
+    search.append({"t": i["t"], "x": i["x"], "s": i["src"], "u": i["page"]})
+
 for m in months:
     group = [i for i in items if i["d"][:7] == m]
-    for i in group:
-        i["page"] = f"news/{m}.html"
     name = f"{RU[int(m[5:]) - 1]} {m[:4]}"
-    inner(f"news/{m}.html", "news", f"Новости ИИ, {name}", f"Новости ИИ за {name}",
-          log(item_row(i) for i in group))
+    inner(f"news/{m}.html", "news", f"Новости ИИ, {name}", f"Новости ИИ за {name}", log(news_row(i, day(i["d"]), nid(i)) for i in group))
 for w in weeks:
     post_page("news", "news", w, "week-")
 fresh = items[:40]
-rows = [row(day(i["d"]) if not n or fresh[n - 1]["d"] != i["d"] else "",
-            f'{ext(i["u"], i["t"])}<br>{e(i["x"])} <small>{e(i["src"])}, {kinds[i["s"]].lower()}</small>')
-        for n, i in enumerate(fresh)]
-section("news", '<p>' + (f'Итоги недели: ' + ", ".join(f'<a href="week-{w["slug"]}.html">{e(w["title"].split(", ", 1)[1])}</a>' for w in weeks[:8]) + ". " if weeks else "")
+rows = [news_row(i, day(i["d"]) if not n or fresh[n - 1]["d"] != i["d"] else "") for n, i in enumerate(fresh)]
+section("news", '<p>Выпуски: ' + ", ".join(f'<a href="issue-{s["n"]}.html">{s["name"]}</a>' for s in issues[:7]) + ". " + (f'Итоги недели: ' + ", ".join(f'<a href="week-{w["slug"]}.html">{e(w["title"].split(", ", 1)[1])}</a>' for w in weeks[:8]) + ". " if weeks else "")
         + "Архив: " + ", ".join(f'<a href="{m}.html">{RU[int(m[5:]) - 1]} {m[:4]}</a>' for m in months) + ".</p>" + log(rows))
 
 # Разделы из отдельных публикаций
@@ -251,8 +296,12 @@ section("dark-side", log(item_row(i) for i in dark))
 section("history", log(row(h["y"], anchor=f'y{h["y"]}', html=f'{e(h["x"])} <small>{ext(h["u"], "источник")}</small>') for h in hist))
 search += [{"t": str(h["y"]), "x": h["x"], "s": "Хроника", "u": "history/"} for h in hist]
 
+# Как мы работаем
+about = (ROOT / "content/about.md").read_text(encoding="utf-8")
+inner("about/index.html", "about", "Как мы работаем", "Кто делает elfluence.com, что пишет ИИ и как проверяются факты.",
+      f'<div class="text"><h1>Как мы работаем</h1>{markdown(about, "../")}</div>', False)
+
 # Главная
-main = next((i for i in items if i.get("top")), items[0])
 
 
 def short(posts_, folder):
@@ -282,7 +331,11 @@ def week_cell():
 
 
 order = ["news", "tools", "articles", "models", "reviews", "basics", "dark-side", "practice", "history"]
-feed = "".join(f'<li><a href="{i["page"]}#{nid(i)}">{e(i["t"])}</a></li>' for i in [i for i in items if i is not main][:7])
+issue = issues[0]
+main, others = issue["major"][0], issue["major"][1:]
+prev = f'<a href="news/issue-{issues[1]["n"]}.html">Прошлый выпуск, {issues[1]["name"]}</a> - ' if len(issues) > 1 else ""
+feed = "".join(f'<li><a href="{i["page"]}">{e(i["t"])}</a></li>' for i in issue["rest"])
+brief = "".join(f'<li><a href="{i["page"]}"><b>{e(i["t"])}</b></a><br>{e(i["w"])}</li>' for i in others)
 cheap = "".join(f"<tr><td>{n}</td><td>${i:g}</td><td>${o:g}</td></tr>" for n, c, i, o, u in
                 [m for m in models["prices"] if m[0] in ("Claude Opus 5.6", "GPT-6.3 Astra", "Gemini Helium", "DeepSeek V4.1 Flash", "Mistral 5 Nano")])
 art, rev, fact = blog["articles"][0], blog["reviews"][0], blog["basics"][upd.toordinal() % len(blog["basics"])]
@@ -296,19 +349,44 @@ home = f'''<div class="wrap">
 <div id="front">
 <div class="rows">{"<br>".join(links(""))}</div>
 <div class="cols"><div class="main">
-<div class="top"><span class="tab">Главное</span><h2><a href="{main["page"]}#{nid(main)}">{e(main["t"])}</a></h2>
-<p>{e(main["x"])} <small>{day(main["d"])}, {e(main["src"])}</small></p></div>
+<div class="top"><span class="tab">Выпуск за {issue["name"]}</span> <small>{issue["info"]}</small>
+<h2><a href="{main["page"]}">{e(main["t"])}</a></h2>
+<p>{e(main["x"])}</p>{why(main)}
+<ul class="brief">{brief}</ul>
+<p class="end"><b>На сегодня всё.</b> {prev}<a href="news/">Все новости</a></p></div>
 <div class="cats">{"".join(cat(k) for k in order)}{week_cell()}</div>
 <div class="box violet"><h2>Свежее на сайте</h2>
 <div class="pick">{icon("", "articles", 48)}<div><a href="articles/{art["slug"]}.html"><b>{e(art["title"])}</b></a><br>{e(art["lead"])}</div></div>
 <div class="pick">{icon("", "reviews", 48)}<div><a href="reviews/{rev["slug"]}.html"><b>{e(rev["title"])}</b></a><br>{e(rev["lead"])}</div></div></div>
 </div>
 <div class="side">
-<div class="box"><h2>В новостях</h2><ul>{feed}</ul><p class="more"><a href="news/">все новости...</a></p></div>
+{feed and f"""<div class="box"><h2>Коротко</h2><ul>{feed}</ul></div>"""}
 <div class="box blue"><h2>Цены моделей</h2><table class="mini"><tr><th>за 1 млн токенов</th><th>вход</th><th>выход</th></tr>{cheap}</table><p class="more"><a href="models/">все цены...</a></p></div>
 <div class="box green"><h2>А вы знали?</h2><p><b>{e(fact["title"])}.</b> {e(fact["lead"])} <a href="basics/{fact["slug"]}.html">Подробнее</a></p></div>
+<div class="box violet"><h2>Читать без сайта</h2><p>Новые выпуски и статьи приходят в <a href="rss.xml">RSS</a>. Адрес ленты вставьте в любую программу для чтения.</p></div>
 </div></div></div>
 {foot("")}</div>'''
 write("index.html", "Elfluence: всё про искусственный интеллект", "Новости ИИ, разборы программ, цены на модели и простые объяснения.", home, "")
+# RSS, карта сайта
+def rfc(iso):
+    d = date.fromisoformat(iso)
+    return f'{"Mon Tue Wed Thu Fri Sat Sun".split()[d.weekday()]}, {d.day:02} {"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[d.month - 1]} {d.year} 00:00:00 +0400'
+
+
+entries = [(i["n"], i["t"], i["x"] + (" Почему важно: " + i["w"] if "w" in i else ""), i["page"]) for i in items]
+entries += [(p["date"], p["title"], p["lead"], f'{k}/{p["slug"]}.html') for k in ("articles", "reviews", "practice") for p in blog[k]]
+entries += [(w["date"], w["title"], w["lead"], f'news/week-{w["slug"]}.html') for w in weeks]
+entries.sort(key=lambda t: t[0], reverse=True)
+feed = "".join(f"<item><title>{x(t)}</title><link>{SITE}{u}</link><guid>{SITE}{u}</guid><pubDate>{rfc(d)}</pubDate><description>{x(text)}</description></item>\n"
+               for d, t, text, u in entries[:40])
+(ROOT / "rss.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Elfluence</title><link>{SITE}</link>
+<atom:link href="{SITE}rss.xml" rel="self" type="application/rss+xml"/>
+<description>Новости и статьи об искусственном интеллекте</description><language>ru</language>
+{feed}</channel></rss>
+''', encoding="utf-8")
+urls = "".join(f"<url><loc>{SITE}{p.removesuffix('index.html')}</loc></url>\n" for p in sorted(pages))
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 (ROOT / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("Страниц:", len(pages), "записей:", sum(count.values()))

@@ -14,6 +14,9 @@ input[type=search]{width:340px;padding:4px 6px;border:2px inset #ccc}button{padd
 .cols{display:flex;gap:20px;align-items:flex-start;margin-top:16px}.main{flex:1;min-width:0}.side{flex:0 0 278px}
 .top{border-top:3px solid #e2230f;margin-bottom:18px}.tab{background:#e2230f;color:#fff;font-size:12px;font-weight:bold;padding:2px 9px 3px;display:inline-block}
 .top h2{font:bold 25px/1.2 Georgia,"Times New Roman","Liberation Serif",serif;margin:7px 0 6px}.top p{margin:0}
+.why{background:#fff3bd;padding:6px 10px;margin:8px 0 12px}.top .why{margin:8px 0 12px}
+.brief{list-style:none;margin:0;padding:0;border-top:1px solid #ddd}.brief li{margin:0;padding:8px 0;border-bottom:1px solid #ddd}.brief b{font-size:16px}
+.top .end{margin-top:9px}.ai{font-size:13px;color:#67637a}
 .cats{display:flex;flex-wrap:wrap}.cat-item{width:50%;display:flex;gap:10px;padding:0 8px 15px 0}.cat-item b{font-size:17px}.cat-item span{font-size:13px}.cat-item img{flex:none}
 .box{border:1px solid #e0b400;margin-bottom:16px;padding:0 10px 9px;background:#fffdf0}
 .box h2{background:#ffd42e;border-bottom:1px solid #e0b400;font-size:15px;margin:0 -10px 8px;padding:4px 10px}

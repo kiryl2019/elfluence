@@ -77,13 +77,20 @@ for s in json.loads((ROOT / "search.json").read_text(encoding="utf-8")):
 news = json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))
 items = news["items"]
 for i in items:
-    if not all(i.get(k) for k in ("s", "d", "t", "x", "src", "u")) or not i["u"].startswith("https://"):
+    if not all(i.get(k) for k in ("s", "d", "t", "x", "src", "u", "n", "slug")) or not i["u"].startswith("https://"):
         bad.append("Новость: не хватает полей: " + str(i.get("t")))
     elif i["d"] > news["updated"]:
         bad.append("Новость: дата из будущего: " + i["t"])
     if len(i["t"]) > 90 or len(i["x"]) > 330:
         bad.append("Новость: слишком длинно: " + i["t"])
 bad += ["Новость: повтор ссылки " + u for u, n in Counter(i["u"] for i in items).items() if n > 1]
+bad += ["Новость: повтор адреса " + u for u, n in Counter(i["slug"] for i in items).items() if n > 1]
+for n in {i["n"] for i in items}:
+    day = [i for i in items if i["n"] == n]
+    if not 1 <= sum("w" in i for i in day) <= 7:
+        bad.append(f"Выпуск {n}: главных новостей с полем w должно быть от 1 до 7")
+    if len({i.get("w") for i in day if "w" in i}) != sum("w" in i for i in day) or any(len(i.get("w", "")) > 200 for i in day):
+        bad.append(f"Выпуск {n}: строка «почему важно» повторяется или длиннее 200 знаков")
 last = sorted(items, key=lambda i: i["d"], reverse=True)[:12]
 word, n = Counter(re.findall(r"выпустил\w*|показал\w*|представил\w*|открыл\w*", " ".join(i["t"] for i in last)) or ["-"]).most_common(1)[0]
 if n > 4:

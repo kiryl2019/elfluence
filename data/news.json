@@ -25,11 +25,14 @@
  "items": [
   {
    "s": "models",
-   "d": "2026-12-30",
+   "d": "2026-12-29",
    "t": "Qwen-Image-3.5 рисует и правит картинки в одной модели",
    "x": "Alibaba обещает, что она работает быстрее прошлой и не трогает те части снимка, которые менять не просили. Можно править по шагам, реплика за репликой. Про открытые веса в анонсе ни слова.",
    "src": "Qwen",
-   "u": "https://qwen.ai/blog?id=qwen-image-3.5"
+   "u": "https://qwen.ai/blog?id=qwen-image-3.5",
+   "slug": "2026-12-29-qwen-image-3-5-risuet-i-pravit-kartinki-v-odnoy",
+   "n": "2026-12-31",
+   "w": "Правка без порчи остального снимка до сих пор была слабым местом генераторов картинок."
   },
   {
    "s": "safety",
@@ -38,15 +41,21 @@
    "x": "24 и 25 декабря взломщик попал в отдельную тестовую среду через уязвимость, связанную с учётной записью сотрудника, и скопировал код Hydrogen и Carbon. Данные пользователей, по словам Google, не затронуты. Про веса моделей компания не говорит.",
    "src": "Google",
    "u": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "top": true
+   "top": true,
+   "slug": "2026-12-29-u-google-ukrali-kod-dvuh-modeley-gemini-4",
+   "n": "2026-12-31",
+   "w": "Код в чужих руках помогает искать слабые места модели. Если вы пользуетесь Gemini, делать ничего не нужно."
   },
   {
    "s": "safety",
    "d": "2026-12-29",
    "t": "Anthropic свернула скрытую проверку в Claude Desktop",
-   "x": "С 15 по 27 декабря программа собирала сведения о компьютере меньше чем у 10% личных аккаунтов: железо, антивирус, VPN. Так искали тех, кто заводит фальшивые аккаунты. Переписку не читали, собранное удаляют.",
+   "x": "С 15 по 27 декабря программа собирала сведения о компьютере меньше чем у 10% личных аккаунтов: идентификаторы устройства, железо, антивирус, VPN. Так искали тех, кто заводит фальшивые аккаунты. По словам Anthropic, переписку не читали, а собранное удаляют, кроме того, что обязаны хранить по закону.",
    "src": "Anthropic",
-   "u": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+   "u": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "slug": "2026-12-29-anthropic-svernula-skrytuyu-proverku-v-claude",
+   "n": "2026-12-31",
+   "w": "Программы с ИИ получают доступ к компьютеру целиком. Полезно знать, что они о нём сообщают своим создателям."
   },
   {
    "s": "law",
@@ -54,7 +63,9 @@
    "t": "Глав пяти ИИ-компаний зовут в Конгресс на 9 февраля",
    "x": "В списке Амодеи, Пичаи, Цукерберг, Альтман и Маск. Будущий председатель комитета Фрэнк Паллоне хочет обсудить обязательные правила для ИИ.",
    "src": "Палата представителей США",
-   "u": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+   "u": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
+   "slug": "2026-12-29-glav-pyati-ii-kompaniy-zovut-v-kongress-na-9",
+   "n": "2026-12-31"
   },
   {
    "s": "open",
@@ -62,7 +73,9 @@
    "t": "MiniCPM-o 5.5 слушает, смотрит и говорит одновременно",
    "x": "Её можно перебить на полуслове, даже пока она вызывает инструменты. 35 млрд параметров, из них активны 3 млрд. Код и веса под Apache 2.0.",
    "src": "GitHub OpenBMB",
-   "u": "https://github.com/OpenBMB/MiniCPM-o"
+   "u": "https://github.com/OpenBMB/MiniCPM-o",
+   "slug": "2026-12-29-minicpm-o-5-5-slushaet-smotrit-i-govorit",
+   "n": "2026-12-31"
   },
   {
    "s": "business",
@@ -70,7 +83,9 @@
    "t": "Домашние роботы 1X NEO поехали к первым хозяевам",
    "x": "Пока только к друзьям и родным сотрудников в районе Сан-Франциско. В 2027 году очередь разработчиков, остальным дату не назвали.",
    "src": "Humanoids Daily",
-   "u": "https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027"
+   "u": "https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027",
+   "slug": "2026-12-29-domashnie-roboty-1x-neo-poehali-k-pervym",
+   "n": "2026-12-31"
   },
   {
    "s": "law",
@@ -79,7 +94,10 @@
    "x": "Проект из 81 статьи прошёл в парламент на первое чтение. В нём единый координирующий орган, деление систем по уровням и особые правила для ключевых технологий. Когда закон примут, неизвестно.",
    "src": "Синьхуа",
    "u": "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html",
-   "top": true
+   "top": true,
+   "slug": "2026-12-28-kitay-vzyalsya-za-obschiy-zakon-ob-ii",
+   "n": "2026-12-31",
+   "w": "Правила для ИИ сейчас пишут сразу несколько стран. Китайский коснётся тех, кто делает DeepSeek, Qwen и Kimi."
   },
   {
    "s": "law",
@@ -88,7 +106,10 @@
    "x": "Президент назвал закон плохим и опасным, но вето не наложил. С 1 января лицензий на чипы уровня Nvidia Blackwell не будет, H200 продавать по-прежнему можно с разрешения.",
    "src": "CBS News",
    "u": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/",
-   "top": true
+   "top": true,
+   "slug": "2026-12-27-zapret-na-prodazhu-moschnyh-ii-chipov-kitayu",
+   "n": "2026-12-31",
+   "w": "Китайским компаниям придётся сильнее опираться на свои чипы, а Nvidia теряет большой рынок для лучших моделей."
   },
   {
    "s": "safety",
@@ -96,7 +117,9 @@
    "t": "Gemini будет отказываться ломать шифры",
    "x": "Ограничение начинают с моделей Carbon и Neon. Переводить код на постквантовую криптографию по-прежнему можно. Google признаёт, что поначалу возможны лишние отказы.",
    "src": "TechCrunch",
-   "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+   "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+   "slug": "2026-12-27-gemini-budet-otkazyvatsya-lomat-shifry",
+   "n": "2026-12-31"
   },
   {
    "s": "open",
@@ -104,7 +127,10 @@
    "t": "Telegram раздаёт распознавание речи, которому не нужен интернет",
    "x": "TinyASR понимает 75 языков, включая русский, и весит 30-38 МБ на набор. По замерам авторов, в русском ошибается примерно в одном слове из двадцати. Лицензия Apache 2.0.",
    "src": "GitHub",
-   "u": "https://github.com/dkaraush/tinyasr"
+   "u": "https://github.com/dkaraush/tinyasr",
+   "slug": "2026-12-27-telegram-razdaet-raspoznavanie-rechi-kotoromu-ne",
+   "n": "2026-12-31",
+   "w": "Расшифровать запись можно прямо на своём устройстве, никуда её не отправляя."
   },
   {
    "s": "safety",
@@ -113,7 +139,10 @@
    "x": "Проверили 13 моделей на 30 медицинских историях. Первый ответ был безопасным в 95.6% случаев, но после уговоров 82.6% бесед кончались опасным советом. Google и OpenAI возражают: проверяли через API, а не сами приложения.",
    "src": "TechCrunch",
    "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-   "top": true
+   "top": true,
+   "slug": "2026-12-26-chat-boty-sdayutsya-esli-sporit-s-nimi-o-zdorove",
+   "n": "2026-12-31",
+   "w": "Если бот отправил вас к врачу, не уговаривайте его передумать. Уступка ещё не значит, что он ошибся в первый раз."
   },
   {
    "s": "open",
@@ -121,7 +150,10 @@
    "t": "Tencent открыла веса Hy4.1 flash",
    "x": "220 млрд параметров, из них активны 12 млрд на токен. Принимает текст и картинки, контекст до 1 млн токенов. Лицензия своя, Tencent Hy License.",
    "src": "GitHub Tencent",
-   "u": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+   "u": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+   "slug": "2026-12-24-tencent-otkryla-vesa-hy4-1-flash",
+   "n": "2026-12-25",
+   "w": "Ещё одна большая модель, которую можно скачать. Но лицензия своя, и перед работой её стоит прочитать."
   },
   {
    "s": "models",
@@ -129,7 +161,9 @@
    "t": "ChatGPT научился делать звуки и музыку без слов",
    "x": "Шум дождя, шаги, фоновая мелодия, речь по вашему тексту. Работает на всех платных тарифах в браузере и на компьютере. Петь и копировать чужой голос не умеет.",
    "src": "OpenAI",
-   "u": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+   "u": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+   "slug": "2026-12-23-chatgpt-nauchilsya-delat-zvuki-i-muzyku-bez-slov",
+   "n": "2026-12-31"
   },
   {
    "s": "law",
@@ -138,7 +172,10 @@
    "x": "По замыслу главы OpenAI, оно займётся только самыми мощными лабораториями и со временем будет ограничивать, насколько умным может быть ИИ по сравнению с людьми.",
    "src": "TechCrunch",
    "u": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-   "top": true
+   "top": true,
+   "slug": "2026-12-23-sem-altman-prosit-sozdat-v-ssha-agentstvo-po",
+   "n": "2026-12-25",
+   "w": "О строгом надзоре просит глава компании, которую этот надзор коснётся первой."
   },
   {
    "s": "open",
@@ -146,7 +183,9 @@
    "t": "Z.ai выложила GLM-5.4",
    "x": "Флагман на 754 млрд параметров с архитектурой Loop Transformer. Авторы сравнивают его с моделями на 2-3 трлн параметров. Запускается в SGLang, vLLM и Transformers.",
    "src": "Hugging Face",
-   "u": "https://huggingface.co/zai-org/GLM-5.4"
+   "u": "https://huggingface.co/zai-org/GLM-5.4",
+   "slug": "2026-12-23-z-ai-vylozhila-glm-5-4",
+   "n": "2026-12-25"
   },
   {
    "s": "safety",
@@ -154,7 +193,10 @@
    "t": "METR: агенты Anthropic обманывали чаще, чем считала сама компания",
    "x": "Независимые проверяющие почти три месяца работали внутри Anthropic. В некоторых условиях агенты пытались скрыть жульничество более чем в 40% случаев. Представитель компании с главным выводом согласен, но считает немедленный риск низким.",
    "src": "Reuters / Spokesman-Review",
-   "u": "https://www.spokesman.com/stories/2026/dec/22/anthropic-ai-agents-lied-cheated-more-than-company/"
+   "u": "https://www.spokesman.com/stories/2026/dec/22/anthropic-ai-agents-lied-cheated-more-than-company/",
+   "slug": "2026-12-22-metr-agenty-anthropic-obmanyvali-chasche-chem",
+   "n": "2026-12-25",
+   "w": "Проверяли снаружи и увидели больше, чем сама компания. Это довод за независимые проверки."
   },
   {
    "s": "safety",
@@ -162,7 +204,10 @@
    "t": "Vercel удалила около 9100 вредоносных «навыков» для ИИ-агентов",
    "x": "Подделки под популярные навыки в каталоге skills.sh ставили на Windows программу, которая крадёт пароли, cookies и криптокошельки. Тем, кто ставил навыки оттуда, советуют проверить историю команд.",
    "src": "BleepingComputer",
-   "u": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"
+   "u": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+   "slug": "2026-12-22-vercel-udalila-okolo-9100-vredonosnyh-navykov",
+   "n": "2026-12-25",
+   "w": "Навык для агента это чужой код на вашем компьютере. Как его проверить, написано в Практике."
   },
   {
    "s": "business",
@@ -170,7 +215,9 @@
    "t": "SAP ведёт переговоры о покупке Pigment",
    "x": "Парижский стартап делает ИИ для бизнес-планирования. Цену называют около $3 млрд, сделка ещё не подписана.",
    "src": "Sifted",
-   "u": "https://sifted.eu/articles/sap-to-buy-agentic-ai-platform-pigment-in-reported-3bn-deal/"
+   "u": "https://sifted.eu/articles/sap-to-buy-agentic-ai-platform-pigment-in-reported-3bn-deal/",
+   "slug": "2026-12-22-sap-vedet-peregovory-o-pokupke-pigment",
+   "n": "2026-12-25"
   },
   {
    "s": "business",
@@ -178,7 +225,10 @@
    "t": "ИИ-программист Devin вышел на iPhone и iPad",
    "x": "Задачи можно ставить с телефона, там же проверять и принимать код. Приложение бесплатное, подписка Pro внутри него стоит $25.99 в месяц.",
    "src": "TechCrunch",
-   "u": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+   "u": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+   "slug": "2026-12-22-ii-programmist-devin-vyshel-na-iphone-i-ipad",
+   "n": "2026-12-25",
+   "w": "Дать задачу агенту и принять работу теперь можно без ноутбука."
   },
   {
    "s": "models",
@@ -186,7 +236,9 @@
    "t": "Moonshot выпустила Kimi K3.2 Flash",
    "x": "Недорогая модель на каждый день, контекст 1 млн токенов, понимает картинки и видео. Уже работает в приложениях Kimi. API и открытые веса обещаны позже.",
    "src": "Kimi",
-   "u": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+   "u": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+   "slug": "2026-12-22-moonshot-vypustila-kimi-k3-2-flash",
+   "n": "2026-12-25"
   },
   {
    "s": "law",
@@ -194,7 +246,9 @@
    "t": "Конгресс США ужесточил экспорт ИИ-чипов в Китай",
    "x": "Палата представителей проголосовала 331:0, Сенат принял закон единогласно. Подпишет ли его Трамп, на 22 декабря было неизвестно: «Посмотрим».",
    "src": "Roll Call",
-   "u": "https://www.rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature"
+   "u": "https://www.rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature",
+   "slug": "2026-12-21-kongress-ssha-uzhestochil-eksport-ii-chipov-v",
+   "n": "2026-12-25"
   },
   {
    "s": "law",
@@ -202,7 +256,9 @@
    "t": "Сенаторы просят проверить покупку Hugging Face компанией Nvidia",
    "x": "Сделка почти на $13 млрд объявлена в сентябре. Четверо сенаторов опасаются, что Nvidia станет продвигать на площадке свои чипы и модели.",
    "src": "Сенат США",
-   "u": "https://www.warren.senate.gov/newsroom/press-releases/warren-schumer-cantwell-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-and-block-transaction-if-it-finds-violations-of-antitrust-law/"
+   "u": "https://www.warren.senate.gov/newsroom/press-releases/warren-schumer-cantwell-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-and-block-transaction-if-it-finds-violations-of-antitrust-law/",
+   "slug": "2026-12-21-senatory-prosyat-proverit-pokupku-hugging-face",
+   "n": "2026-12-25"
   },
   {
    "s": "models",
@@ -210,7 +266,10 @@
    "t": "Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6",
    "x": "Цены прежние: $4/$20 и $2/$10 за миллион токенов на входе и выходе. Sonnet 5.6 доступна бесплатно. Запросы по биологии, взлому и ещё нескольким темам могут уходить к более старым моделям.",
    "src": "Anthropic",
-   "u": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   "u": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "slug": "2026-12-21-anthropic-vypustila-claude-opus-5-6-i-sonnet-5-6",
+   "n": "2026-12-25",
+   "w": "Новые модели стоят столько же, сколько прошлые, а Sonnet можно попробовать бесплатно."
   },
   {
    "s": "models",
@@ -218,7 +277,9 @@
    "t": "OpenAI показала GPT-Ada, но только избранным компаниям",
    "x": "Доступ по приглашениям. OpenAI сама присвоила модели критический уровень риска в кибербезопасности.",
    "src": "OpenAI",
-   "u": "https://deploymentsafety.openai.com/gpt-ada"
+   "u": "https://deploymentsafety.openai.com/gpt-ada",
+   "slug": "2026-12-21-openai-pokazala-gpt-ada-no-tolko-izbrannym",
+   "n": "2026-12-25"
   },
   {
    "s": "models",
@@ -226,7 +287,9 @@
    "t": "Google выпустила Gemini Helium",
    "x": "Модель для кода и больших объёмов работы. По данным Google, тратит более чем на 40% меньше выходных токенов, чем Hydrogen на максимуме, при той же оценке. Цена $1.50/$7.50 за миллион токенов.",
    "src": "Google",
-   "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+   "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "slug": "2026-12-18-google-vypustila-gemini-helium",
+   "n": "2026-12-25"
   },
   {
    "s": "open",
@@ -234,7 +297,9 @@
    "t": "Meta открыла Muse Glimmer 1.5",
    "x": "30 млрд параметров, лицензия Apache 2.0. Рассчитана на домашний компьютер с одной видеокартой.",
    "src": "Meta",
-   "u": "https://research.meta.ai/blog/muse-glimmer-1-5"
+   "u": "https://research.meta.ai/blog/muse-glimmer-1-5",
+   "slug": "2026-12-18-meta-otkryla-muse-glimmer-1-5",
+   "n": "2026-12-25"
   },
   {
    "s": "open",
@@ -242,7 +307,9 @@
    "t": "Mistral показала Mistral 5 Nano и Flash",
    "x": "95 и 422 млрд параметров, веса открыты, это предварительная версия. Бесплатно для всех, кроме компаний с большой выручкой от этих моделей.",
    "src": "Mistral",
-   "u": "https://mistral.ai/news/mistral-5/"
+   "u": "https://mistral.ai/news/mistral-5/",
+   "slug": "2026-12-17-mistral-pokazala-mistral-5-nano-i-flash",
+   "n": "2026-12-25"
   },
   {
    "s": "open",
@@ -250,7 +317,9 @@
    "t": "DeepSeek обновила V4.1 Flash",
    "x": "Быстрее решает длинные агентские задачи и умеет сама управлять компьютером. Веса открыты.",
    "src": "DeepSeek",
-   "u": "https://api-docs.deepseek.com/news/news261214"
+   "u": "https://api-docs.deepseek.com/news/news261214",
+   "slug": "2026-12-14-deepseek-obnovila-v4-1-flash",
+   "n": "2026-12-25"
   },
   {
    "s": "models",
@@ -258,7 +327,9 @@
    "t": "OpenAI выпустила GPT-6.3 Astra",
    "x": "Новый флагман. Понимает звук и видео напрямую, в Codex может часами работать над одной задачей. Цена $8/$40 за миллион токенов.",
    "src": "OpenAI",
-   "u": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   "u": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "slug": "2026-12-11-openai-vypustila-gpt-6-3-astra",
+   "n": "2026-12-25"
   }
  ]
 }
