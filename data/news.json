@@ -35,11 +35,11 @@
    "top": true,
    "slug": "2026-12-29-u-google-ukrali-kod-dvuh-modeley-gemini-4",
    "n": "2026-12-31",
-   "w": "Код утёк через учётную запись одного сотрудника. Google не просит пользователей что-то делать.",
+   "w": "Причастности своих сотрудников Google не нашла: через уязвимость попали снаружи.",
    "en": {
     "t": "Code for two Gemini 4 models was stolen from Google",
     "x": "On December 24 and 25 an intruder got into a separate test environment through a vulnerability linked to an employee account and copied the code of Hydrogen and Carbon. Google says no user data was affected. It says nothing about the model weights.",
-    "w": "The code got out through a single employee's account. Google is not asking users to do anything."
+    "w": "Google found no sign that its own staff were involved: the intruder came in from outside through the vulnerability."
    },
    "lead": true,
    "f": "zamok"
@@ -53,11 +53,11 @@
    "u": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
    "slug": "2026-12-29-anthropic-svernula-skrytuyu-proverku-v-claude",
    "n": "2026-12-31",
-   "w": "Anthropic признаёт, что сбор вызвал путаницу, и обещает впредь говорить о таких проверках прозрачнее.",
+   "w": "Anthropic признаёт, что код был шире, чем требовала проверка, и мог открыть доступ к другим данным.",
    "en": {
     "t": "Anthropic shuts down a hidden check in Claude Desktop",
     "x": "From December 15 to 27 the app collected computer data from fewer than 10% of personal accounts: identifiers, hardware, antivirus, VPN. Similar code was in the iPhone and Android apps and is now off. Anthropic says it was looking for fake accounts. The data is being deleted, except what the law requires it to keep.",
-    "w": "Anthropic admits the data collection caused confusion and promises to be more open about such checks."
+    "w": "Anthropic admits the code was broader than the test required and could have allowed access to other data."
    },
    "f": "lupa"
   },
@@ -111,17 +111,17 @@
    "s": "law",
    "d": "2026-12-28",
    "t": "Китай взялся за общий закон об ИИ",
-   "x": "Проект из 81 статьи прошёл в парламент на первое чтение. В нём общегосударственный механизм координации, деление систем по уровням и особые правила для ключевых технологий. Когда закон примут, неизвестно.",
+   "x": "Проект из 81 статьи внесли в парламент на первое чтение. В нём общегосударственный механизм координации, деление систем по уровням и особые правила для ключевых технологий. Когда закон примут, неизвестно.",
    "src": "Синьхуа",
    "u": "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html",
    "top": true,
    "slug": "2026-12-28-kitay-vzyalsya-za-obschiy-zakon-ob-ii",
    "n": "2026-12-31",
-   "w": "Из Китая вышли DeepSeek, Qwen и Kimi. Кого именно коснутся правила, пока не сказано.",
+   "w": "Из Китая вышли DeepSeek, Qwen и Kimi. Кого именно коснутся правила, Синьхуа не уточняет.",
    "en": {
     "t": "China starts work on a general AI law",
-    "x": "The 81-article draft had its first reading in parliament. It sets up a national coordination mechanism, sorts systems into tiers and adds special rules for key technologies. There is no date for adoption.",
-    "w": "DeepSeek, Qwen and Kimi all come from China. The draft's exact reach has not been spelled out yet.",
+    "x": "The 81-article draft was submitted to parliament for its first reading. It sets up a national coordination mechanism, sorts systems into tiers and adds special rules for key technologies. There is no date for adoption.",
+    "w": "DeepSeek, Qwen and Kimi all come from China. Xinhua does not say exactly whom the rules will cover.",
     "src": "Xinhua"
    },
    "f": "kapitoliy"
@@ -236,11 +236,11 @@
    "top": true,
    "slug": "2026-12-23-sem-altman-prosit-sozdat-v-ssha-agentstvo-po",
    "n": "2026-12-25",
-   "w": "О строгом надзоре просит глава компании, которую этот надзор коснётся первой.",
+   "w": "О строгом надзоре просит глава компании, которую этот надзор коснётся одной из первых.",
    "en": {
     "t": "Sam Altman asks for a US agency to oversee AI",
     "x": "As the OpenAI chief sees it, the agency would deal only with the most powerful labs and would in time limit how smart AI can be compared with people.",
-    "w": "The call for strict oversight comes from the head of a company it would affect first."
+    "w": "The call for strict oversight comes from the head of a company it would be among the first to affect."
    },
    "f": "kapitoliy"
   },
@@ -289,7 +289,7 @@
    "en": {
     "t": "Vercel removes about 9,100 malicious skills for AI agents",
     "x": "Fakes of popular skills in the skills.sh catalog installed a Windows program that steals passwords, cookies and crypto wallets. Anyone who installed skills from there is advised to check their command history.",
-    "w": "A skill for an agent is someone else's code on your computer. The How-to section explains how to check one."
+    "w": "A skill for an agent is someone else's code on your computer. The Guides section explains how to check one."
    },
    "f": "zhuk"
   },
@@ -396,7 +396,7 @@
    "slug": "2026-12-21-openai-pokazala-gpt-ada-no-tolko-izbrannym",
    "n": "2026-12-25",
    "en": {
-    "t": "OpenAI shows GPT-Ada, but only to selected companies",
+    "t": "OpenAI unveils GPT-Ada, but only to selected companies",
     "x": "Access is by invitation. OpenAI itself gave the model a critical risk level in cybersecurity."
    },
    "f": "kristall-6"
@@ -426,7 +426,7 @@
    "slug": "2026-12-18-meta-otkryla-muse-glimmer-1-5",
    "n": "2026-12-25",
    "en": {
-    "t": "Meta opens Muse Glimmer 1.5",
+    "t": "Meta releases Muse Glimmer 1.5 as open weights",
     "x": "It has 30 billion parameters and an Apache 2.0 license, and is meant for a home computer with one graphics card."
    },
    "f": "kristall-4"
@@ -441,7 +441,7 @@
    "slug": "2026-12-17-mistral-pokazala-mistral-5-nano-i-flash",
    "n": "2026-12-25",
    "en": {
-    "t": "Mistral shows Mistral 5 Nano and Flash",
+    "t": "Mistral previews Mistral 5 Nano and Flash",
     "x": "They have 95 and 422 billion parameters. The weights are open and this is a preview. Free for everyone except companies that earn large revenue from these models."
    },
    "f": "kristall-2"

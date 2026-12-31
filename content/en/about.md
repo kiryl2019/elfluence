@@ -2,7 +2,7 @@ Elfluence is a site about artificial intelligence. It is run by one person who i
 
 ## What AI does
 
-The texts on this site are written by AI, the Claude model made by Anthropic. It also looks for news every night, opens the sources and puts the issue together. News and weekly summaries go out right away, and no person reads them beforehand. The English version is translated from Russian by the same model. We cover Anthropic and its competitors by the same rules, but you are entitled to remember whose model is writing.
+The texts on this site are written by AI, the Claude model made by Anthropic. It also looks for news every night, opens the sources and puts the issue together. News and weekly summaries go out right away, and no person reads them beforehand. The English version is translated from Russian by the same model. We cover Anthropic and its competitors by the same rules, but keep in mind whose model is writing.
 
 ## What a person decides
 

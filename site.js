@@ -1,5 +1,6 @@
 {
 const $=i=>document.getElementById(i),en=document.documentElement.lang==='en';
+document.addEventListener('keydown',e=>{const m=document.querySelector('.mn[open]');if(m&&e.key==='Escape'){m.open=false;m.querySelector('summary').focus()}});
 // Переключатель языка запоминает выбор
 for(const a of document.querySelectorAll('.lg'))a.addEventListener('click',()=>{try{localStorage.lang=en?'ru':'en'}catch{}a.href=a.href.split('#')[0]+location.hash});
 // Поиск на любой странице

@@ -7,4 +7,4 @@ Weights are the billions of numbers left after training. If a company publishes 
 
 Most of the time the openness ends there: companies don't say what data the model was trained on. Licenses differ too. Apache 2.0 and MIT allow almost anything, while many models have a license of their own with limits for large companies.
 
-Recent open models and their licenses are in the [table](/models/#open). How to run one at home is explained in [How-to](/practice/model-na-svoem-kompyutere.html).
+Recent open models and their licenses are in the [table](/models/#open). How to run one at home is explained in [Guides](/practice/model-na-svoem-kompyutere.html).

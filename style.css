@@ -10,7 +10,7 @@ body{margin:0;background:#fff;color:var(--k);font:400 18px/1.55 "Golos Text",Ari
 a{color:inherit;text-decoration-color:var(--o);text-decoration-thickness:2px;text-underline-offset:4px}
 a:hover{color:#B34A0D}
 :focus-visible{outline:3px solid var(--o);outline-offset:3px}
-p{margin:0 0 16px}small{font-size:16px;color:var(--g)}small a{text-decoration-thickness:1px}
+.nb{white-space:nowrap}p{margin:0 0 16px}small{font-size:16px;color:var(--g)}small a{text-decoration-thickness:1px}
 .in{padding-inline:max(40px,calc(50vw - 680px))}
 .wm,.hj,.band h1,.n h2,.nine li a,.years td:first-child{font-family:Handjet,"Golos Text",Arial,sans-serif;font-variation-settings:"ELSH" 1}
 .hj{font-weight:600;font-size:60px;line-height:.92;margin:0 0 20px}
@@ -31,7 +31,7 @@ button{font:500 16px/1 "Golos Text",Arial,sans-serif;height:44px;padding:0 16px;
 .text{max-width:720px;font-size:20px;line-height:1.6}.text h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:44px 0 12px}.text h2.hj{font-size:52px;letter-spacing:0}.text h3{font-size:22px;line-height:1.3;margin:28px 0 6px}
 .text h2 a,.text h3 a{text-decoration:none}.text h2 a:hover,.text h3 a:hover{text-decoration:underline}.text>:first-child{margin-top:0}
 .why,.verdict{border-left:0;padding:0 0 0 34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath fill='%23F07A35' d='M10 0l10 18H0z'/%3E%3C/svg%3E") 0 .42em/20px 18px no-repeat}
-.ai{font-size:16px;color:var(--g);margin-top:32px}.end{margin-top:36px}.also small{white-space:nowrap}
+.ai{font-size:16px;color:var(--g);margin-top:32px}.end{margin-top:36px}.end a{margin-right:20px}.also small{white-space:nowrap}
 ul,ol{padding-left:26px;margin:0 0 18px}li{margin-bottom:8px}ul>li::marker{color:var(--o)}
 pre,code{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:.86em}pre{background:var(--k);color:var(--w);padding:18px 20px;overflow-x:auto;line-height:1.5}code{overflow-wrap:anywhere}
 /* списки */
@@ -73,7 +73,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:24px;margi
 dialog{border:0;padding:32px 40px 40px;width:min(820px,calc(100vw - 24px));max-height:86vh;background:#fff;color:var(--k)}dialog::backdrop{background:#15120Fcc}
 #f{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#f label{width:100%;font:600 46px/1 Handjet,"Golos Text",sans-serif;font-variation-settings:"ELSH" 1}#q{flex:1;height:52px;font-size:20px}#f button{height:52px}#n{margin:16px 0 10px;color:var(--g)}#found{padding:0;list-style:none;margin:0}
 @media(max-width:1330px){.hd nav{display:none}.mn{display:block}}
-@media(max-width:800px){.in{padding-inline:16px}.hj{font-size:46px}.hd{height:64px;gap:14px}.wm{font-size:34px}button{padding:0 12px}
+@media(max-width:800px){html:has(.home){scroll-padding-top:calc(54svh + 20px)}.in{padding-inline:16px}.hj{font-size:46px}.hd{height:64px;gap:14px}.wm{font-size:34px}button{padding:0 12px}
 .band{display:block;padding-block:26px 34px}.band h1{font-size:44px}.band .lead{font-size:18px;margin-top:16px}.band>.pyr{display:none}.pg{padding-block:34px 60px}.text{font-size:18px}.text h2{font-size:25px}.text h2.hj{font-size:44px}
 .log,.log tbody,.log tr,.log td{display:block}.log td:first-child{width:auto;padding:0 0 4px}.log td{padding-bottom:26px}.log td:last-child>a{font-size:21px}.years .log td:first-child{padding:0 0 8px}
 .cat,.cat tbody,.cat tr,.cat td{display:block}.cat td:nth-child(n){width:auto;padding:0}.cat tr{padding:0 0 18px}

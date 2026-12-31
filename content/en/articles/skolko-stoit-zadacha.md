@@ -28,3 +28,7 @@ DeepSeek's price depends on the time of day. On weekdays from 01:00 to 04:00 and
 ## What to choose
 
 Start with a cheap model and test it on twenty of your own emails. If you have to rewrite the drafts, take the next one up in price. A $160 flagship makes sense where a mistake costs more than that: in complex code, contracts and long documents.
+
+You can send the emails the cheap model stumbles on to an expensive one and leave the rest as they are. There are usually few of them, and the bill hardly grows.
+
+Prices were taken from the companies' websites on December 25, 2026.

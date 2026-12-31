@@ -216,7 +216,7 @@
    "x": "Быстрая раздача моделей с сервера",
    "p": "открытый код, Apache 2.0",
    "en": {
-    "x": "Fast model serving from a server",
+    "x": "Fast model serving",
     "p": "open source, Apache 2.0"
    }
   },
@@ -334,7 +334,7 @@
    "s": "bench",
    "t": "Arena",
    "u": "https://arena.ai/leaderboard",
-   "x": "Рейтинги моделей по работе живых пользователей",
+   "x": "Рейтинги моделей по голосам пользователей",
    "p": "рейтинг открыт",
    "en": {
     "x": "Model rankings from real people's votes",

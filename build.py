@@ -30,13 +30,13 @@ RU = L("январь февраль март апрель май июнь июл
 RU2 = L("января февраля марта апреля мая июня июля августа сентября октября ноября декабря", " ".join(RU)).split()
 NAMES = {"news": L("Новости", "News"), "articles": L("Статьи", "Articles"), "reviews": L("Разборы", "Reviews"),
          "dark-side": L("Обратная сторона", "The Flip Side"), "tools": L("Инструменты", "Tools"),
-         "models": L("Модели и цены", "Models and Prices"), "basics": L("База", "Basics"),
-         "practice": L("Практика", "How-to"), "history": L("Хроника", "Timeline")}
+         "models": L("Модели и цены", "Models & Pricing"), "basics": L("База", "Basics"),
+         "practice": L("Практика", "Guides"), "history": L("Хроника", "Timeline")}
 ABOUT = {
     "news": L("Каждый день короткий выпуск. Источник указан под каждой новостью.", "A short issue every day. Every item links to its source."),
     "articles": L("Свежие сверху.", "Newest first."),
     "reviews": L("Программы и дополнения к ИИ-сервисам: что умеют, сколько стоят, чего опасаться.", "Programs and add-ons for AI services: what they can do, what they cost, what to watch out for."),
-    "practice": L("Готовые решения по шагам.", "Step-by-step solutions that work."),
+    "practice": L("Готовые решения по шагам.", "Step-by-step guides."),
     "basics": L("Простые ответы на вопросы, которые неловко задавать.", "Simple answers to questions people feel awkward asking."),
     "tools": L("Программы и сервисы. Цены меняются, перед оплатой смотрите сайт.", "Programs and services. Prices change, so check the website before you pay."),
     "models": L("Цены за миллион токенов с сайтов компаний.", "Prices per million tokens from the companies' websites."),
@@ -155,7 +155,7 @@ def foot(r, home=False):
     rows = "".join(f'<li data-k="{k}"><a href="{r}{k}/"><span>{t}</span><span>{count[k]}</span></a></li>' for k, t in NAMES.items())
     return f'''<footer class="nine in{"" if home else " low"}">{pyramid("news") if home else ""}<ul>{rows}</ul>
 <p><a href="{r}">{L("Главная", "Home")}</a> <a href="{r}about/">{L("Как мы работаем", "How we work")}</a> <a href="{r}rss.xml">RSS</a></p></footer>
-<dialog id="sd"><form id="f" method="dialog"><label for="q">{L("Что найти", "What to find")}</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>{L("Закрыть", "Close")}</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>'''
+<dialog id="sd"><form id="f" method="dialog"><label for="q">{L("Что найти", "Search")}</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>{L("Закрыть", "Close")}</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>'''
 
 
 def ai(r, what=L("Текст написан ИИ.", "Written by AI.")):
@@ -169,12 +169,20 @@ def frame(r, here, title, path, lead, main, fig="", cls=""):
 <main class="pg in {cls}">{main}</main>{foot(r)}'''
 
 
+def heads(html):
+    """В заголовках не рвём короткие слова с дефисом и число после названия."""
+    def words(t):
+        t = re.sub(r"(?<=\w) (?=\d+(?:\.\d+)?\b)", "\u00a0", t)
+        return re.sub(r"\w+(?:-[\w.]*\w)+", lambda m: f'<span class="nb">{m[0]}</span>' if len(m[0]) < 17 else m[0], t)
+    return re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", lambda m: m[1] + "".join(p if p.startswith("<") else words(p) for p in re.split(r"(<[^>]+>)", m[2])) + m[3], html, flags=re.S)
+
+
 def write(path, title, desc, body, r, kind="website"):
     tpl = (ROOT / "layout.html").read_text(encoding="utf-8").replace("<body", "<body class=home" if path == "index.html" else "<body")
     clean = path.removesuffix("index.html")
     up = r + ("../" if EN else "")
-    for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": body, "R": r, "A": up, "KIND": kind, "URL": SITE + PRE + clean, "SITE": SITE,
-                 "LANG": L("ru", "en"), "RU": SITE + clean, "EN": SITE + "en/" + clean, "OTHER": (up + clean) if EN else r + "en/" + clean}.items():
+    for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": heads(body), "R": r, "A": up, "KIND": kind, "URL": SITE + PRE + clean, "SITE": SITE,
+                 "LANG": L("ru", "en"), "SUB": L("cyrillic", "latin"), "RU": SITE + clean, "EN": SITE + "en/" + clean, "OTHER": (up + clean) if EN else r + "en/" + clean}.items():
         tpl = tpl.replace(f"@{k}@", v)
     if "<canvas" in body:
         tpl = tpl.replace("</body>", f'<script src="{up}proyavka.js"></script>\n</body>')
@@ -247,7 +255,7 @@ def figure(i, r):
     return f'<canvas class="fig" data-f="{i.get("f", "kristall-0")}" aria-hidden="true"></canvas>'
 
 
-stage = f'''<canvas class="cv" aria-hidden="true"></canvas><div class="ctl in"><label>{L("Шум", "Noise")} <input type="range" min="0" max="100" value="0"></label></div>'''
+stage = f'''<canvas class="cv" aria-hidden="true"></canvas>@FIG@<div class="ctl in"><label>{L("Шум", "Noise")} <input type="range" min="0" max="100" value="0"></label></div>'''
 
 
 # Новости: лента, архив по месяцам, итоги недели
@@ -271,7 +279,7 @@ def plural(n, one, few, many):
 
 
 for k, s in enumerate(issues):
-    s["info"] = f'{plural(len(s["major"]) + len(s["rest"]), L("новость", "story"), "новости", L("новостей", "stories"))}, {plural(s["min"], L("минута", "minute"), "минуты", L("минут", "minutes"))} {L("чтения", "to read")}'
+    s["info"] = f'{plural(len(s["major"]) + len(s["rest"]), L("новость", "story"), "новости", L("новостей", "stories"))}, {plural(s["min"], L("минута", "min"), "минуты", L("минут", "min"))} {L("чтения", "read")}'
     prev = issues[k + 1] if k + 1 < len(issues) else None
     body = ""
     for i in s["major"]:
@@ -280,7 +288,7 @@ for k, s in enumerate(issues):
         body += '<h2 class="hj">'+L("Коротко", "In brief")+'</h2>' + "".join(f'<h3><a href="{i["slug"]}.html">{e(i["t"])}</a></h3><p>{e(i["x"])} <small>{ext(i["u"], i["src"])}</small></p>' for i in s["rest"])
     body += '<p class="end"><b>' + L("На сегодня всё.", "That's all for today.") + '</b> ' + (f'<a href="issue-{prev["n"]}.html">{L("Прошлый выпуск,", "Previous issue,")} {prev["name"]}</a>' if prev else "") + f'</p>{ai("../", L("Новости отобрал и пересказал ИИ.", "News selected and summarized by AI."))}'
     inner(f'news/issue-{s["n"]}.html', "news", L("Новости ИИ, выпуск за ", "AI news, ") + s["name"], s["major"][0]["t"] + ". " + s["info"] + ".", f'<div class="text">{body}</div>',
-          L("Выпуск за ", "Issue of ") + s["name"], f'<a href="./">{NAMES["news"]}</a>', s["info"], "article", figure(s["major"][0], "../"))
+          L("Выпуск за ", "") + s["name"] + L("", " issue"), f'<a href="./">{NAMES["news"]}</a>', s["info"], "article", figure(s["major"][0], "../"))
 
 for i in items:
     near = [j for j in items if j["s"] == i["s"] and j is not i][:4]
@@ -288,7 +296,7 @@ for i in items:
     inner(f'news/{i["slug"]}.html', "news", i["t"], i["x"],
           f'<div class="text"><p>{e(i["x"])}</p>{why(i)}<p><b>{L("Источник:", "Source:")}</b> {ext(i["u"], i["src"])}, {human(i["d"])}</p>{ai("../", L("Новость пересказал ИИ.", "Summarized by AI."))}'
           + (f'<h2>{L("Ещё по теме", "More on this topic")}</h2><ul class="also">{also}</ul>' if also else "") + '</div>',
-          crumb=f'<a href="./">{NAMES["news"]}</a>, <a href="issue-{i["n"]}.html">{L("выпуск за", "issue of")} {human(i["n"], False)}</a>, {kinds[i["s"]].lower()}', kind="article", fig=figure(i, "../"))
+          crumb=f'<a href="./">{NAMES["news"]}</a>, <a href="issue-{i["n"]}.html">{L("выпуск за ", "")}{human(i["n"], False)}{L("", " issue")}</a>, {kinds[i["s"]].lower()}', kind="article", fig=figure(i, "../"))
     i["page"] = f'news/{i["slug"]}.html'
     search.append({"t": i["t"], "x": i["x"], "s": i["src"], "u": i["page"]})
 
@@ -362,8 +370,8 @@ picks = [("articles", blog["articles"][0]), ("reviews", blog["reviews"][0]), ("p
 read = "".join(f'<article><p class="m"><a href="{k}/">{NAMES[k]}</a></p><h3><a href="{k}/{p["slug"]}.html">{e(p["title"])}</a></h3><p>{e(p["lead"])}</p></article>' for k, p in picks)
 price = "".join(f'<tr><td>{e(n)}</td><td><i style="width:{o / 2 * 17:.0f}px"></i></td><td>${o:g}</td></tr>' for n, c, i, o, u in sorted(models["prices"], key=lambda m: -m[3]))
 home = f'''{head("", home=True)}
-<section id="show"><div id="stage">{stage}</div><div id="txt">{hero}</div></section>
-<main><section class="more in"><h2 class="hj">{L("Выпуск за", "Issue of")} {issue["name"]}<small>{issue["info"]}</small></h2>{more}
+<section id="show"><div id="stage">{stage.replace("@FIG@", chr(60) + "noscript><img src=" + chr(34) + L("", "../") + "figures/" + issue["major"][0].get("f", "kristall-0") + ".webp" + chr(34) + " alt=" + chr(34) * 2 + "></noscript>")}</div><div id="txt">{hero}</div></section>
+<main><section class="more in"><h2 class="hj">{L("Выпуск за ", "")}{issue["name"]}{L("", " issue")}<small>{issue["info"]}</small></h2>{more}
 <p class="end"><b>{L("На сегодня всё.", "That's all for today.")}</b> {prev} <a href="news/">{L("Все новости", "All news")}</a></p></section>
 <section class="more read in"><h2 class="hj"{L('>Почитать</h2>', '>Worth reading</h2>')}{read}</section>
 <section class="pc in"><div><h2 class="hj"{L('>Сколько стоят модели</h2>', '>What models cost</h2>')}<p>{L('Один треугольник это $2 за миллион токенов на выходе. Проверено', 'One triangle is $2 per million output tokens. Checked')} {human(models["checked"], False)}.</p><p><a href="models/"{L('>Посчитать свой месяц<', '>Work out your own month<')}/a></p></div><table>{price}</table></section></main>

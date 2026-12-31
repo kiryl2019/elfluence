@@ -1,7 +1,7 @@
 title: Check an AI agent skill before you install it
 short: Checking skills
 date: 2026-12-25
-lead: In December about 9,100 malicious skills were removed from the skills.sh catalog. Five minutes of checking protects you from the likes of these.
+lead: In December about 9,100 malicious skills were removed from the skills.sh catalog. Five minutes of checking can protect you from skills like these.
 
 A skill is a folder with a `SKILL.md` instruction file that your agent reads. The fakes asked the agent to run a “diagnostic script,” which downloaded a program that steals passwords.
 
