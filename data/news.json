@@ -1,13 +1,133 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "sections": [
-  ["models", "НОВЫЕ МОДЕЛИ"],
-  ["open", "ОТКРЫТЫЕ ВЕСА"],
-  ["business", "ДЕНЬГИ И СДЕЛКИ"],
-  ["law", "ЗАКОНЫ И ПОЛИТИКА"],
-  ["safety", "БЕЗОПАСНОСТЬ"]
+  [
+   "models",
+   "НОВЫЕ МОДЕЛИ"
+  ],
+  [
+   "open",
+   "ОТКРЫТЫЕ ВЕСА"
+  ],
+  [
+   "business",
+   "ДЕНЬГИ И СДЕЛКИ"
+  ],
+  [
+   "law",
+   "ЗАКОНЫ И ПОЛИТИКА"
+  ],
+  [
+   "safety",
+   "БЕЗОПАСНОСТЬ"
+  ]
  ],
  "items": [
+  {
+   "s": "law",
+   "d": "2027-01-01",
+   "t": "В Калифорнии у чат-бота поддержки можно потребовать человека",
+   "x": "С 1 января крупные компании обязаны постараться соединить клиента с сотрудником за 15 минут, если он об этом просит, или назначить разговор в течение одного рабочего дня. Касается тех, чья выручка больше $500 млн в год, и только в рабочие часы. Выдавать бота за человека запрещено.",
+   "src": "Закон AB 1609",
+   "u": "https://legiscan.com/CA/text/AB1609/id/3460800",
+   "slug": "2027-01-01-u-chat-bota-podderzhki-mozhno-potrebovat-cheloveka",
+   "n": "2027-01-01",
+   "w": "Штраф до $5000, за повторные нарушения до $10 000. Подать в суд может прокурор, но не сам клиент.",
+   "en": {
+    "t": "In California, you can now ask a support chatbot for a human",
+    "x": "From January 1, large companies must try to connect a customer who asks for a person within 15 minutes, or offer an appointment within one business day. The rule covers companies with more than $500 million in yearly revenue, during business hours. Passing a bot off as a human is banned.",
+    "w": "Fines run up to $5,000, and up to $10,000 for repeat violations. Only a public prosecutor can sue, not the customer.",
+    "src": "AB 1609"
+   },
+   "f": "telefon"
+  },
+  {
+   "s": "safety",
+   "d": "2026-12-31",
+   "t": "Пятый штат США за месяц ввёл чрезвычайное положение из-за кибератак",
+   "x": "Вирджиния сделала это 31 декабря, до неё были Мэриленд, Миссури, Канзас и Вайоминг. На Рождество в Вирджинии атаковали социальную службу и ведомство охоты и рыбалки. Губернатор говорит, что ИИ сделал атаки быстрее и масштабнее. Канзас свою атаку прямо приписывает ИИ.",
+   "src": "CBS News",
+   "u": "https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/",
+   "slug": "2026-12-31-pyatyy-shtat-ssha-vvel-chrezvychaynoe-polozhenie",
+   "n": "2027-01-01",
+   "top": true,
+   "lead": true,
+   "w": "По данным AP, в декабре атаковали системы пособий по безработице минимум в 17 штатах. Тысячи людей остались без выплат.",
+   "en": {
+    "t": "Fifth US state in a month declares an emergency over cyberattacks",
+    "x": "Virginia did it on December 31, after Maryland, Missouri, Kansas and Wyoming. Over Christmas, attackers hit its social services department and its wildlife agency. The governor says AI has made attacks faster and larger in scale. Kansas blames AI directly for the attack on its labor department.",
+    "w": "The AP counted at least 17 states whose unemployment systems were hit in December. Thousands of people could not collect benefits."
+   },
+   "f": "server"
+  },
+  {
+   "s": "safety",
+   "d": "2026-12-31",
+   "t": "Codex полгода отправлял правки кода в OpenAI вопреки настройкам",
+   "x": "Приложение пересылало изменения в файлах, даже если сбор аналитики был выключен. OpenAI говорит, что виновата июньская ошибка, данными никто не пользовался, а запрет на обучение соблюдался. Отправку отключили, а всё полученное компания обещала удалить до конца 31 декабря.",
+   "src": "Gridinsoft",
+   "u": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+   "slug": "2026-12-31-codex-otpravlyal-pravki-koda-v-openai",
+   "n": "2027-01-01",
+   "w": "В опыте одного пользователя ушли и строки, похожие на пароли. Он подставил их нарочно, настоящих утечек не нашёл.",
+   "en": {
+    "t": "Codex sent code changes to OpenAI for six months despite the settings",
+    "x": "The app uploaded changes in local files even when analytics was turned off. OpenAI blames a bug introduced in June and says nobody used the data and that training opt-outs were respected. The uploads are now disabled, and the company promised to delete everything it had received by the end of December 31.",
+    "w": "In one user's test, strings that looked like passwords were sent too. They were planted on purpose, and no real leak was found."
+   },
+   "f": "zhuk"
+  },
+  {
+   "s": "safety",
+   "d": "2026-12-31",
+   "t": "Исследователь: Claude для Mac отправил название личного чата другой фирме",
+   "x": "Дэвид Беллами выложил запрос от 11 сентября к Sift, которая ищет мошенников. В нём название чата о здоровье и номер аккаунта, самой переписки нет. Подлинность файла никто не подтвердил. О таком же случае сообщил пользователь корпоративной версии. На двух других Mac запросы к Sift нашлись, но без названий личных чатов.",
+   "src": "Implicator",
+   "u": "https://www.implicator.ai/claude-chat-titles-sift-fraud-firm/",
+   "slug": "2026-12-31-claude-dlya-mac-i-sift",
+   "n": "2027-01-01",
+   "w": "Sift есть в списке поставщиков Anthropic, но какие данные она получает, там не сказано. На обвинение компания пока не ответила.",
+   "en": {
+    "t": "Researcher says Claude for Mac sent a private chat title to an outside firm",
+    "x": "David Bellamy published a September 11 request to Sift, a fraud detection company. It holds the title of a chat about health and an account ID, but none of the messages. Nobody has confirmed that the file is genuine. A Claude Enterprise user reported the same. Two other Macs also sent requests to Sift, but with no private chat titles.",
+    "w": "Anthropic lists Sift as a supplier but does not say what data it gets. The company has not yet responded to the claim."
+   },
+   "f": "oblachko"
+  },
+  {
+   "s": "models",
+   "d": "2026-12-31",
+   "t": "Grok 5 вышел в бета-версии",
+   "x": "Заявку может подать любой, подписчикам Ultra за $200 в месяц доступ уже открыт. В сводном индексе Artificial Analysis у Grok 5 60 баллов, у Claude Opus 5.6 65. Цена: $2 за миллион токенов на входе и $6 на выходе, на время бета-теста скидка 50%.",
+   "src": "SiliconANGLE",
+   "u": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests",
+   "slug": "2026-12-31-grok-5-vyshel-v-beta-versii",
+   "n": "2027-01-01",
+   "w": "По замеру самих разработчиков, задача из теста CodeBench обходится в $4.27, у Opus 5.6 в $15.62.",
+   "en": {
+    "t": "Grok 5 is out in beta",
+    "x": "Anyone can apply, and Ultra subscribers paying $200 a month already have access. Grok 5 scores 60 on the Artificial Analysis index, against 65 for Claude Opus 5.6. It costs $2 per million input tokens and $6 per million output tokens, with 50% off during the beta.",
+    "w": "By the developers' own count, a CodeBench task costs $4.27, against $15.62 with Opus 5.6."
+   },
+   "f": "kristall-12"
+  },
+  {
+   "s": "open",
+   "d": "2026-12-31",
+   "t": "River AI выложила веса модели на 2,66 трлн параметров",
+   "x": "River-1-Base держит в памяти до миллиона токенов. Это заготовка: она продолжает текст, но вести беседу её не учили. Файлы занимают больше 5 ТБ, так что домашнему компьютеру она не по силам. Коммерческое использование разрешено.",
+   "src": "River AI",
+   "u": "https://river.ai/river-1-base",
+   "slug": "2026-12-31-river-ai-vylozhila-river-1-base",
+   "n": "2027-01-01",
+   "en": {
+    "t": "River AI releases the weights of a 2.66-trillion-parameter model",
+    "x": "River-1-Base can hold up to a million tokens in context. It is a raw base model: it continues text but was never trained to chat. The files take up more than 5 TB, far beyond a home computer. Commercial use is allowed.",
+    "w": "The announcement says any model built on it and distributed must carry “River” in its name. The license itself is stricter still, Implicator reports."
+   },
+   "f": "korobka",
+   "w": "По условиям из анонса, модель на её основе можно распространять только со словом River в названии. Сама лицензия, пишет Implicator, ещё строже."
+  },
   {
    "s": "models",
    "d": "2026-12-29",
@@ -41,7 +161,6 @@
     "x": "On December 24 and 25 an intruder got into a separate test environment through a vulnerability linked to an employee account and copied the code of Hydrogen and Carbon. Google says no user data was affected. It says nothing about the model weights.",
     "w": "Google found no sign that its own staff were involved: the intruder came in from outside through the vulnerability."
    },
-   "lead": true,
    "f": "zamok"
   },
   {
@@ -478,10 +597,25 @@
   }
  ],
  "sections_en": [
-  ["models", "New models"],
-  ["open", "Open weights"],
-  ["business", "Money and deals"],
-  ["law", "Law and politics"],
-  ["safety", "Security"]
+  [
+   "models",
+   "New models"
+  ],
+  [
+   "open",
+   "Open weights"
+  ],
+  [
+   "business",
+   "Money and deals"
+  ],
+  [
+   "law",
+   "Law and politics"
+  ],
+  [
+   "safety",
+   "Security"
+  ]
  ]
 }
