@@ -98,7 +98,7 @@
    "s": "models",
    "d": "2026-12-31",
    "t": "Grok 5 вышел в бета-версии",
-   "x": "Заявку может подать любой, подписчикам Ultra за $200 в месяц доступ уже открыт. В сводном индексе Artificial Analysis у Grok 5 60 баллов, у Claude Opus 5.6 65. Цена: $2 за миллион токенов на входе и $6 на выходе, на время бета-теста скидка 50%.",
+   "x": "Заявку может подать любой, подписчикам Ultra за $200 в месяц доступ уже открыт. Через API пока пускают только отобранные компании: $2 за миллион токенов на входе и $6 на выходе, в бете вдвое дешевле. В сводном индексе Artificial Analysis у Grok 5 60 баллов, у Claude Opus 5.6 65.",
    "src": "SiliconANGLE",
    "u": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests",
    "slug": "2026-12-31-grok-5-vyshel-v-beta-versii",
@@ -106,7 +106,7 @@
    "w": "По замеру самих разработчиков, задача из теста CodeBench обходится в $4.27, у Opus 5.6 в $15.62.",
    "en": {
     "t": "Grok 5 is out in beta",
-    "x": "Anyone can apply, and Ultra subscribers paying $200 a month already have access. Grok 5 scores 60 on the Artificial Analysis index, against 65 for Claude Opus 5.6. It costs $2 per million input tokens and $6 per million output tokens, with 50% off during the beta.",
+    "x": "Anyone can apply, and Ultra subscribers paying $200 a month already have access. The API is open only to selected companies for now, at $2 per million input tokens and $6 per million output tokens, half that during the beta. Grok 5 scores 60 on the Artificial Analysis index, against 65 for Claude Opus 5.6.",
     "w": "By the developers' own count, a CodeBench task costs $4.27, against $15.62 with Opus 5.6."
    },
    "f": "kristall-12"
