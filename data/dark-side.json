@@ -70,5 +70,17 @@
    "t": "Lawyers were fined for court cases ChatGPT invented",
    "x": "New York attorneys filed a document citing rulings that don't exist. The judge set a $5,000 fine and noted that they had consciously ignored the warning signs."
   }
+ },
+ {
+  "d": "2026-03-23",
+  "t": "Пятнадцать выдуманных ИИ дел обошлись адвокатам в $110 тысяч",
+  "x": "Семья судилась в Орегоне из-за винодельни. В трёх документах истцов нашлись 15 несуществующих дел и восемь поддельных цитат. Когда их заметила другая сторона, адвокат подал исправленные версии, но ошибку не признал, и одна подделка там осталась. Штраф $15,5 тысячи, ещё почти $95 тысяч за расходы ответчиков суд обязал выплатить двух адвокатов. Иск отклонён без права подать его снова. С ИИ, считает судья, скорее всего работала сама истица.",
+  "src": "ABA Journal",
+  "u": "https://www.abajournal.com/news/article/oregon-federal-judge-hands-down-110000-penalty-for-ai-errors",
+  "short": "Дела, которых не было",
+  "en": {
+   "t": "Fifteen court cases invented by AI cost lawyers $110,000",
+   "x": "A family was in court in Oregon over a winery. Three of the plaintiffs' filings cited 15 cases that don't exist and eight fabricated quotations. When the other side noticed, the lawyer filed corrected versions without admitting the error, and one of the fakes was still in them. The fine was $15,500, and two lawyers were ordered to pay almost $95,000 more toward the defendants' legal costs. The claims were dismissed and can't be filed again. The judge thought it was most likely the plaintiff herself who had used AI."
+  }
  }
 ]

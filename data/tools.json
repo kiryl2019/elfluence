@@ -19,7 +19,8 @@
    "en": {
     "x": "OpenAI's chatbot",
     "p": "free plan available"
-   }
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "chat",
@@ -30,7 +31,8 @@
    "en": {
     "x": "Anthropic's chatbot",
     "p": "free, Pro $20/month"
-   }
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "chat",
@@ -41,7 +43,8 @@
    "en": {
     "x": "Google's chatbot",
     "p": "free, Plus $4.99/month"
-   }
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "chat",
@@ -52,7 +55,8 @@
    "en": {
     "x": "Chatbot from China's Moonshot AI",
     "p": "website and apps"
-   }
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "chat",
@@ -63,7 +67,8 @@
    "en": {
     "x": "Search that answers with links",
     "p": "free plan available"
-   }
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "notes",
@@ -141,6 +146,18 @@
     "x": "OpenAI's agent for the terminal",
     "p": "open source, Apache 2.0"
    }
+  },
+  {
+   "s": "code",
+   "t": "Grok Build",
+   "u": "https://cursor.com/",
+   "x": "Бывший Cursor: редактор кода с ИИ-агентом",
+   "p": "бесплатно, Plus $8/мес",
+   "en": {
+    "x": "Formerly Cursor: a code editor with an AI agent",
+    "p": "free, Plus $8/month"
+   },
+   "checked": "2027-01-01"
   },
   {
    "s": "code",
