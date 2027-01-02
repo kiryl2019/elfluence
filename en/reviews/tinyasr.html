@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Язык: сначала выбор читателя, потом настройки браузера. Поисковых роботов не переводим.
+  try{var c=localStorage.lang}catch(e){}
+  c=c||(/^ru/i.test((navigator.languages||[])[0]||navigator.language)?'ru':'en');
+  if(c!=='en'&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('../../reviews/tinyasr.html'.replace(/^$/,'./')+location.search+location.hash);
+</script>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<title>TinyASR: speech to text that keeps your recording off the internet - elfluence.com</title>
+<meta name="description" content="A small open program turns speech into text right in the browser. We gave it 55 minutes of recordings in Russian and English and counted the mistakes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://elfluence.com/en/reviews/tinyasr.html">
+<link rel="alternate" hreflang="ru" href="https://elfluence.com/reviews/tinyasr.html">
+<link rel="alternate" hreflang="en" href="https://elfluence.com/en/reviews/tinyasr.html">
+<link rel="alternate" hreflang="x-default" href="https://elfluence.com/en/reviews/tinyasr.html">
+<meta property="og:title" content="TinyASR: speech to text that keeps your recording off the internet - elfluence.com">
+<meta property="og:description" content="A small open program turns speech into text right in the browser. We gave it 55 minutes of recordings in Russian and English and counted the mistakes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://elfluence.com/en/reviews/tinyasr.html">
+<meta property="og:image" content="https://elfluence.com/og.png">
+<link rel="alternate" type="application/rss+xml" title="Elfluence" href="../rss.xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body data-r="../">
+<header class="hd in"><b class="wm"><a href="../">Elfluence</a></b>
+<nav aria-label="Sections"><a href="../news/">News</a><a href="../articles/">Articles</a><a aria-current=page href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models & Pricing</a><a href="../basics/">Basics</a><a href="../practice/">Guides</a><a href="../history/">Timeline</a></nav><button id="so" type="button">Search</button><a class="lg" href="../../reviews/tinyasr.html" hreflang="ru" lang="ru">Русский</a>
+<details class="mn"><summary>Sections</summary><div><a href="../news/">News</a><a href="../articles/">Articles</a><a aria-current=page href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models & Pricing</a><a href="../basics/">Basics</a><a href="../practice/">Guides</a><a href="../history/">Timeline</a></div></details></header><div class="band in "><div><p class="path"><a href="./">Reviews</a>, January 2, 2027</p><h1>TinyASR: speech to text that keeps your recording off the internet</h1><p class="lead">A small open program turns speech into text right in the browser. We gave it 55 minutes of recordings in Russian and English and counted the mistakes.</p></div><svg class="pyr" viewBox="0 0 600 520" aria-hidden="true"><path data-k="news" d="M300 10L392 168L208 168Z"/><path data-k="articles" d="M200 183L292 342L108 342Z"/><path data-k="reviews" class=on d="M300 337L392 178L208 178Z"/><path data-k="dark-side" d="M400 183L492 342L308 342Z"/><path data-k="tools" d="M100 356L192 515L8 515Z"/><path data-k="models" d="M200 510L292 351L108 351Z"/><path data-k="basics" d="M300 356L392 515L208 515Z"/><path data-k="practice" d="M400 510L492 351L308 351Z"/><path data-k="history" d="M500 356L592 515L408 515Z"/></svg></div>
+<main class="pg in "><div class="text"><p class="verdict"><b>Verdict.</b> Worth using for clean recordings of one person. It won't help in a noisy place.</p><h2>What it is</h2>
+<p>The program recognizes speech on your own device. It covers 75 languages, and English comes in one set with Russian and Ukrainian. The models are published under Telegram's name. The code and models are open, under the Apache 2.0 license.</p>
+<p>The easiest way to try it is <a href="https://dkaraush.github.io/tinyasr/web/">the authors' page</a>. It downloads about 40 MB once, then you can pick a file or speak into the microphone. Developers get a library; there is no ready-made terminal command.</p>
+<h2>Who it suits</h2>
+<p>Anyone with a lecture or a voice note they would rather not hand to someone else's service. It is a weaker fit for group conversations: it does not mark who said what.</p>
+<h2>What we checked</h2>
+<p>The recordings come from the open FLEURS set, where people read prepared sentences aloud. We ran it on four cores of a cloud server, without a graphics card.</p>
+<ul><li>English, 100 sentences: about one word in 14 wrong; the authors got one in 13.</li><li>Russian, 190 sentences: one in 18. The authors got one in 20 on the same set.</li></ul>
+<p>Then we took 60 of the Russian sentences and spoiled the sound. In the clean versions one word in 13 was wrong.</p>
+<ul><li>Sound like a bad phone line: one in 11.</li><li>A quiet hum of six voices: one in 8.</li><li>The same hum, as loud as the speaker: two thirds of the words wrong.</li></ul>
+<p>A 20-minute recording took 32 seconds. We also ran a copy of the page from the repository in our own browser: it got through a five-minute file almost 25 times faster than it plays and sent it nowhere. We did not run it on the authors' own site.</p>
+<p>We did not test live conversation, the microphone or a phone. There may be more mistakes there.</p>
+<h2>What it costs</h2>
+<p>Nothing.</p>
+<h2>The main complaint</h2>
+<p>Mistakes look like normal text. “The presence of the waters of Victoria Harbour” came out as “the presence of the warriors of Victoria Harbor”. In heavy noise the program does not flag what it could not hear: it skips some words and replaces others with things nobody said. Check names, numbers and quotes against the recording: on the page you can click a word and listen to that spot.</p>
+<h2>For and against</h2>
+<ul><li>For: the recording stays with you.</li><li>For: it adds punctuation and splits the text into paragraphs.</li><li>For: fast without a graphics card.</li><li>Against: it does not tell speakers apart.</li><li>Against: there is no ready-made terminal command.</li></ul>
+<p>Sources: <a href="https://github.com/dkaraush/tinyasr">the repository and the authors' own measurements</a>, <a href="https://arxiv.org/abs/2205.12446">the FLEURS paper</a>. Checked on January 2, 2027, version 82df8aa.</p><p class="ai">Written by AI.</p></div></main><footer class="nine in low"><ul><li data-k="news"><a href="../news/"><span>News</span><span>41</span></a></li><li data-k="articles"><a href="../articles/"><span>Articles</span><span>1</span></a></li><li data-k="reviews"><a href="../reviews/"><span>Reviews</span><span>2</span></a></li><li data-k="dark-side"><a href="../dark-side/"><span>The Flip Side</span><span>7</span></a></li><li data-k="tools"><a href="../tools/"><span>Tools</span><span>33</span></a></li><li data-k="models"><a href="../models/"><span>Models & Pricing</span><span>16</span></a></li><li data-k="basics"><a href="../basics/"><span>Basics</span><span>6</span></a></li><li data-k="practice"><a href="../practice/"><span>Guides</span><span>2</span></a></li><li data-k="history"><a href="../history/"><span>Timeline</span><span>14</span></a></li></ul>
+<p><a href="../">Home</a> <a href="../about/">How we work</a> <a href="../rss.xml">RSS</a></p></footer>
+<dialog id="sd"><form id="f" method="dialog"><label for="q">Search</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>Close</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>
+<script src="../../site.js"></script>
+</body>
+</html>

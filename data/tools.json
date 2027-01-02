@@ -320,6 +320,19 @@
    }
   },
   {
+   "s": "media",
+   "t": "TinyASR",
+   "u": "https://github.com/dkaraush/tinyasr",
+   "x": "Речь в текст на своём устройстве, 75 языков",
+   "p": "открытый код, Apache 2.0",
+   "r": "reviews/tinyasr.html",
+   "en": {
+    "x": "Speech to text on your own device, 75 languages",
+    "p": "open source, Apache 2.0"
+   },
+   "checked": "2027-01-02"
+  },
+  {
    "s": "auto",
    "t": "n8n",
    "u": "https://github.com/n8n-io/n8n",
