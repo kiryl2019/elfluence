@@ -242,12 +242,26 @@ export async function scena(box, {spokoino = false, hod = () => {}, nazhal = () 
     const gorit = moy && x.kto === p.k; p.lampa && p.lampa.material.color.set(gorit ? '#F07A35' : '#4b4640');
     odet(p, p.poza);
   }
-  const v3 = new T.Vector3();
+  const v3 = new T.Vector3(), SKLON = .52; // синус наклона камеры: во столько раз пол сжат по вертикали
+  let svob = null; // куда смотрит камера, когда комнату сдвинули или приблизили руками
+  const uzko = () => box.clientWidth < 700, vseVys = () => max(14.6 / (box.clientWidth / box.clientHeight), 10.9);
+  const otcepit = () => { if (!svob) { svob = cel.clone(); pribl = vseVys() / vid.h; } };
+  // сдвиг на столько-то пикселей экрана: точка пола остаётся под пальцем
+  const sdvig = (dx, dy, m) => {
+    const c = Math.cos(ugolSceny), q = sin(ugolSceny), fx = -(c + q) / Math.SQRT2, fz = -(c - q) / Math.SQRT2;
+    svob.x = max(-.5, min(11.5, svob.x + (fz * dx + fx * dy / SKLON) * m)); svob.z = max(-8.9, min(.5, svob.z + (-fx * dx + fz * dy / SKLON) * m));
+  };
+  const masshtab = (k, x, y) => { // приближение к точке под курсором
+    otcepit(); const b = box.getBoundingClientRect(), v = vseVys() / b.height, bylo = v / pribl; pribl = max(.9, min(5, pribl * k));
+    const m = bylo - v / pribl; sdvig(-(x - b.left - b.width / 2), -(y - b.top - b.height / 2), m);
+    if (pribl < 1.04 && !uzko()) { svob = null; pribl = 1; }
+    zovi();
+  };
   function kamera(dt) {
-    const w = box.clientWidth, h = box.clientHeight, a = w / h, uzko = w < 700, x = plan[n], kogo = izbran || (uzko && x ? x.kto : null);
-    const vse = max(14.6 / a, 10.9); let nado = vse, kuda = centr;
-    if (kogo) { nado = izbran && !uzko ? 6.4 : max(5.6 / a, 5.2); kuda = v3.set(P[kogo].x, .95, -P[kogo].y); }
-    const k = spokoino && !idet ? 1 : 1 - Math.exp(-dt * 2.6); cel.lerp(kuda, k); vid.h = vid.h ? vid.h + (nado / pribl - vid.h) * k : nado / pribl;
+    const a = box.clientWidth / box.clientHeight, x = plan[n], kogo = svob ? null : izbran || (uzko() && x ? x.kto : null);
+    let nado = vseVys(), kuda = svob || centr;
+    if (kogo) { nado = izbran && !uzko() ? 6.4 : max(5.6 / a, 5.2); kuda = v3.set(P[kogo].x, .95, -P[kogo].y); }
+    const k = spokoino && !idet ? 1 : 1 - Math.exp(-dt * (svob ? 14 : 2.6)); cel.lerp(kuda, k); vid.h = vid.h ? vid.h + (nado / pribl - vid.h) * k : nado / pribl;
     cam.top = vid.h / 2; cam.bottom = -vid.h / 2; cam.right = vid.h * a / 2; cam.left = -cam.right; cam.updateProjectionMatrix();
     const c = Math.cos(ugolSceny), q = sin(ugolSceny), vx = c + q, vz = c - q; cam.position.set(cel.x + vx * 20, cel.y + .86 * 20, cel.z + vz * 20); cam.lookAt(cel);
   }
@@ -269,21 +283,40 @@ export async function scena(box, {spokoino = false, hod = () => {}, nazhal = () 
   const naPauze = () => { if (!idet) { srazu = true; ts = plan.length && plan[n].chto === 'proverka' ? plan[n].s - 1.2 : 1.5; } zovi(); };
   const razmer = () => { r.setSize(box.clientWidth, box.clientHeight, false); vid.h = 0; zovi(); }; new ResizeObserver(razmer).observe(box); razmer();
 
-  /* Мышь и пальцы: поворот, приближение, выбор человека */
-  const pal = new Map(); let nach = null;
-  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {x: ev.clientX, y: ev.clientY, u: ugolSceny, p: pribl, r: pal.size > 1 ? rasst() : 0}; });
-  const rasst = () => { const [a, b] = [...pal.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
-  addEventListener('pointermove', ev => { if (!pal.has(ev.pointerId) || !nach) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); if (pal.size > 1 && nach.r) pribl = max(.8, min(3, nach.p * rasst() / nach.r)); else ugolSceny = max(-.4, min(.4, nach.u - (ev.clientX - nach.x) * .003)); zovi(); });
-  const vse = ev => { if (pal.delete(ev.pointerId) && nach && !pal.size && ev.type === 'pointerup' && Math.hypot(ev.clientX - nach.x, ev.clientY - nach.y) < 6) { const b = box.getBoundingClientRect(); let luch = null, l = 46; for (const k in P) { const [x, y] = tochka(k, -.3), q = Math.hypot(x - ev.clientX + b.left, y - ev.clientY + b.top); if (q < l) { l = q; luch = k; } } nazhal(luch); } };
-  addEventListener('pointerup', vse); addEventListener('pointercancel', vse);
-  box.addEventListener('wheel', ev => { ev.preventDefault(); pribl = max(.8, min(3, pribl * Math.exp(-ev.deltaY * .0012))); zovi(); }, {passive: false});
+  /* Мышь и пальцы. Комната целиком: тянуть значит поворачивать. Приближена или на телефоне: таскать.
+     Правая кнопка или Shift поворачивают всегда, два пальца приближают и сдвигают. */
+  const pal = new Map(); let nach = null, put = 0;
+  const centrPal = () => { const a = [...pal.values()], m = a.reduce((s, p) => [s[0] + p[0] / a.length, s[1] + p[1] / a.length], [0, 0]); return [...m, a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0]; };
+  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {t: centrPal(), krutit: ev.button === 2 || ev.shiftKey || (!svob && !izbran && !uzko())}; if (pal.size === 1) put = 0; });
+  addEventListener('pointermove', ev => {
+    if (!pal.has(ev.pointerId) || !nach) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    const t = centrPal(), [x, y, r] = nach.t, dx = t[0] - x, dy = t[1] - y; put += Math.hypot(dx, dy); nach.t = t; if (put < 5 && pal.size < 2) return;
+    if (pal.size < 2 && nach.krutit) ugolSceny = max(-.4, min(.4, ugolSceny - dx * .003));
+    else { otcepit(); sdvig(dx, dy, vid.h / box.clientHeight); cel.copy(svob); if (r && t[2]) masshtab(t[2] / r, t[0], t[1]); }
+    zovi();
+  });
+  const vse = ev => {
+    if (!pal.delete(ev.pointerId)) return;
+    if (pal.size) { nach.t = centrPal(); return; }
+    if (ev.type !== 'pointerup' || ev.button === 2 || put > 6) return;
+    const b = box.getBoundingClientRect(); let luch = null, l = 46;
+    for (const k in P) { const [x, y] = tochka(k, -.3), q = Math.hypot(x - ev.clientX + b.left, y - ev.clientY + b.top); if (q < l) { l = q; luch = k; } }
+    nazhal(luch);
+  };
+  addEventListener('pointerup', vse); addEventListener('pointercancel', vse); box.addEventListener('contextmenu', ev => ev.preventDefault());
+  box.addEventListener('wheel', ev => { ev.preventDefault(); masshtab(Math.exp(-ev.deltaY * .0012), ev.clientX, ev.clientY); }, {passive: false});
   requestAnimationFrame(cikl);
 
   return {
     den(zapisi) { plan = shagi(zapisi); n = 0; ts = 0; if (plan.length) shagNachat(0, plan[0]); naPauze(); return plan; },
     naZapis(i) { const k = plan.findIndex(x => x.z === i && (x.chto === 'proverka' || x.chto === 'rabota')); if (k >= 0) { n = k; ts = 0; shagNachat(n, plan[n]); naPauze(); } },
     idet(v) { if (v !== undefined) { idet = v; zovi(); } return idet; },
-    vybrat(k) { izbran = k; if (!k) pribl = 1; zovi(); },
+    vybrat(k) { izbran = k; svob = null; pribl = 1; zovi(); },
+    sbros() { izbran = svob = null; pribl = 1; ugolSceny = 0; zovi(); },
+    svobodno: () => !!svob,
+    sdvinuto: () => !!svob || !!izbran || abs(ugolSceny) > .02,
+    dvinut(dx, dy) { otcepit(); sdvig(dx, dy, vid.h / box.clientHeight); zovi(); },
+    blizhe(k) { const b = box.getBoundingClientRect(); masshtab(k, b.left + b.width / 2, b.top + b.height / 2); },
     povernut(x) { ugolSceny = max(-.4, min(.4, ugolSceny + x)); zovi(); },
     risuet(f) { narisoval = f; }, info: r.info,
     dlyaProverki(t, shagi = 60) { idet = true; for (let i = 0; i < shagi; i++) kadr(t / shagi); idet = false; },

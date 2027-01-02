@@ -43,7 +43,6 @@ ABOUT = {
     "dark-side": L("Ошибки, провалы и побеги. Все случаи настоящие, у каждого есть источник.", "Mistakes, failures and escapes. Every case is real, with its source."),
     "history": L("От Тьюринга до наших дней.", "From Turing to today."),
 }
-VHOD = False  # ссылка «Вход» в подвале: включить, когда K проверит вход на сайте
 search, pages = [], []
 
 
@@ -145,17 +144,21 @@ def menu(r, here=""):
     return "".join(f'<a{" aria-current=page" if k == here else ""} href="{r}{k}/">{t}</a>' for k, t in NAMES.items())
 
 
+# незаметный треугольник вверху главной, ведёт на страницу входа (просьба владельца 02.01.2027)
+VHOD = f'<a class="vh" href="newsroom/" rel="nofollow" aria-label="{L("Вход", "Log in")}"><svg viewBox="0 0 20 18" width="15" aria-hidden="true"><path d="M10 0l10 18H0z"/></svg></a>'
+
+
 def head(r, here="", home=False):
     word = "Elfluence" if home else f'<a href="{r}">Elfluence</a>'
     return f'''<header class="hd in"><{"h1" if home else "b"} class="wm">{word}</{"h1" if home else "b"}>
-<nav aria-label="{L("Разделы", "Sections")}">{menu(r, here)}</nav><button id="so" type="button">{L("Найти", "Search")}</button><a class="lg" href="@OTHER@" hreflang="{L("en", "ru")}" lang="{L("en", "ru")}">{L("English", "Русский")}</a>
+<nav aria-label="{L("Разделы", "Sections")}">{menu(r, here)}</nav><button id="so" type="button">{L("Найти", "Search")}</button><a class="lg" href="@OTHER@" hreflang="{L("en", "ru")}" lang="{L("en", "ru")}">{L("English", "Русский")}</a>{VHOD if home else ""}
 <details class="mn"><summary>{L("Разделы", "Sections")}</summary><div>{menu(r, here)}</div></details></header>'''
 
 
 def foot(r, home=False):
     rows = "".join(f'<li data-k="{k}"><a href="{r}{k}/"><span>{t}</span><span>{count[k]}</span></a></li>' for k, t in NAMES.items())
     return f'''<footer class="nine in{"" if home else " low"}">{pyramid("news") if home else ""}<ul>{rows}</ul>
-<p><a href="{r}">{L("Главная", "Home")}</a> <a href="{r}about/">{L("Как мы работаем", "How we work")}</a> <a href="{r}rss.xml">RSS</a>{VHOD and f' <a href="{r}newsroom/">{L("Вход", "Sign in")}</a>' or ""}</p></footer>
+<p><a href="{r}">{L("Главная", "Home")}</a> <a href="{r}about/">{L("Как мы работаем", "How we work")}</a> <a href="{r}rss.xml">RSS</a></p></footer>
 <dialog id="sd"><form id="f" method="dialog"><label for="q">{L("Что найти", "Search")}</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>{L("Закрыть", "Close")}</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>'''
 
 
@@ -365,11 +368,9 @@ inner("about/index.html", "about", L("Как мы работаем", "How we wor
       f'<div class="text">{markdown(about, "../")}</div>')
 
 # Редакция: закрытая страница, внутри 3D-комната и журналы команды (newsroom/redakciya.js)
-write("newsroom/index.html", L("Редакция - elfluence.com", "Newsroom - elfluence.com"), L("Закрытая страница редакции Elfluence.", "The private newsroom page of Elfluence."), f'''{head("../", "newsroom")}
-<main><section class="band in" id="vhod"><div><h1>{L("Редакция", "Newsroom")}</h1><p class="lead">{L("Закрытая страница. Здесь владелец сайта смотрит, чем занята команда Elfluence.", "A private page where the site owner watches the Elfluence team at work.")}</p>
-<button id="voyti" type="button" hidden>{L("Войти через Google", "Sign in with Google")}</button><p id="sost" role="status"></p><noscript><p>{L("Для входа нужен включённый JavaScript.", "Sign-in needs JavaScript.")}</p></noscript>
-<p class="m">{L("Другой аккаунт страница не откроет. Если им войти, Google передаст сервису Firebase имя, почту и фото. Страница сразу попросит удалить эту запись.", "Other accounts will not open the page. If you sign in with one, Google passes the name, email and photo to Firebase. The page asks to delete that record right away.")}</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
-<section class="nr" id="nr" hidden><div class="sc" id="sc" tabindex="0" role="group" aria-label="{L("Комната редакции. Стрелки влево и вправо поворачивают её", "The newsroom. Left and right arrows turn it")}"><div id="tegi"></div><p id="gr" class="hj" hidden>{L("Собираю редакцию…", "Building the newsroom…")}</p><div class="upr"><button id="pauza" type="button">{L("Пауза", "Pause")}</button></div></div>
+write("newsroom/index.html", L("Вход - elfluence.com", "Log in - elfluence.com"), L("Вход для владельца сайта.", "Login for the site owner."), f'''{head("../", "newsroom")}
+<main><section id="vhod"><h1>{L("Вход", "Log in")}</h1><button id="voyti" type="button" hidden>{L("Логин", "Log in")}</button><p id="sost" role="status"></p><noscript><p>{L("Для входа нужен включённый JavaScript.", "Logging in needs JavaScript.")}</p></noscript></section>
+<section class="nr" id="nr" hidden><div class="sc" id="sc" tabindex="0" role="group" aria-label="{L("Комната редакции. Плюс и минус приближают, стрелки двигают и поворачивают", "The newsroom. Plus and minus zoom, arrows move and turn it")}"><div id="tegi"></div><p id="gr" class="hj" hidden>{L("Собираю редакцию…", "Building the newsroom…")}</p><button id="zhk" type="button" aria-controls="zh"></button><div class="upr"><button id="pauza" type="button">{L("Пауза", "Pause")}</button><button id="vid" type="button" hidden>{L("Вся комната", "Whole room")}</button><span id="chas"></span></div></div>
 <div class="zh" id="zh"><div id="dni"><div class="dn"><h2 class="hj" id="den"></h2><button id="ran" type="button">{L("Раньше", "Earlier")}</button><button id="poz" type="button">{L("Позже", "Later")}</button></div>
 <p id="soob"></p><ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m">{L("Задачи, время и результаты взяты из журналов команды, движения условные. Контролёр не записывает, чью работу смотрел: кто стоит рядом с ним, выбрано по соседним записям и может не совпадать.", "Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was: who stands nearby is a guess from the neighbouring entries.")}</p><button id="vyiti" type="button">{L("Выйти", "Sign out")}</button></div></section></main>
 {foot("../")}''', "../", closed="newsroom/redakciya")

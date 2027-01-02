@@ -9,6 +9,8 @@ const IMYA = {
   avtor: L('Автор', 'Author'), kontroler: L('Контролёр', 'Reviewer'), issledovatel: L('Исследователь', 'Researcher'),
   testirovshchik: L('Тестировщик', 'Tool tester'), hudozhnik: L('Художник', 'Artist'), konsultant: L('Консультант по праву', 'Legal adviser'), koordinator: L('Координатор', 'Coordinator'),
 };
+// имена персонажей придуманы для этой страницы, на открытых страницах их нет
+const ZOVUT = {redaktor: L('Марк', 'Mark'), dizainer: L('Тимур', 'Timur'), analitik: L('Нина', 'Nina'), avtor: L('Лев', 'Lev'), kontroler: L('Вера', 'Vera'), issledovatel: L('Ян', 'Yan'), testirovshchik: L('Гоша', 'Gosha'), hudozhnik: L('Соня', 'Sonya'), konsultant: L('Аркадий', 'Arkady'), koordinator: L('Ася', 'Asya')};
 const KRATKO = {redaktor: L('Редактор', 'Editor'), dizainer: L('Дизайнер', 'Designer'), testirovshchik: L('Тестировщик', 'Tester'), konsultant: L('Консультант', 'Adviser')};
 const DELO = {
   redaktor: L('Каждую ночь отбирает новости и пересказывает их.', 'Picks and sums up the news every night.'),
@@ -32,7 +34,7 @@ const vyvod = z => {
   if (/вернуть/.test(t)) return da ? L('Вернуть часть', 'Send some back') : L('Вернуть', 'Send back');
   return da ? L('Можно', 'Approved') : L('Проверено', 'Checked');
 };
-const samo = z => z.role === 'kontroler' && /самопровер/i.test(z.i), imya = z => samo(z) ? L('Самопроверка', 'Self-check') : IMYA[z.role];
+const samo = z => z.role === 'kontroler' && /самопровер/i.test(z.i), imya = z => samo(z) ? L('Самопроверка', 'Self-check') : `${ZOVUT[z.role]}, ${IMYA[z.role].toLowerCase()}`;
 
 /* Ключ и расшифровка */
 const KR = {name: 'ECDH', namedCurve: 'P-256'}, b64 = a => btoa(String.fromCharCode(...new Uint8Array(a)));
@@ -68,11 +70,11 @@ async function zhurnaly(jwk) {
 const PORYADOK = Object.keys(IMYA), ves = (k, x) => (x && x.kto === k ? 100 : x && x.gost === k ? 50 : 0) - PORYADOK.indexOf(k);
 async function pokazat(zh) {
   const zapisi = (zh ? zh.zapisi : []).filter(z => IMYA[z.role]), dni = [...new Set(zapisi.map(z => z.d))].sort();
-  document.body.classList.add('vnutri'); $('#nr').hidden = false; $('#vhod').hidden = true; $('#gr').hidden = false;
+  document.body.classList.add('vnutri'); document.title = L('Редакция', 'Newsroom') + ' - elfluence.com'; $('#nr').hidden = false; $('#vhod').hidden = true; $('#gr').hidden = false;
   const spokoino = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let S, nomer = dni.length - 1, den = [], kto = null, chital = 0;
   const tegi = {}; $('#tegi').replaceChildren();
-  for (const k in IMYA) { const b = el('button', 'tg'); b.type = 'button'; b.hidden = true; b.append(el('b', '', KRATKO[k] || IMYA[k]), el('span')); b.onclick = () => vybor(k); $('#tegi').append(tegi[k] = b); }
+  for (const k in IMYA) { const b = el('button', 'tg'); b.type = 'button'; b.hidden = true; const f = el('b', '', ZOVUT[k]); f.append(el('i', '', (KRATKO[k] || IMYA[k]).toLowerCase())); b.append(f, el('span')); b.onclick = () => vybor(k); $('#tegi').append(tegi[k] = b); }
 
   const podrobno = z => {
     const o = el('div', 'zp');
@@ -91,7 +93,7 @@ async function pokazat(zh) {
     const m = $('#kto'); m.replaceChildren(); m.hidden = !kto; $('#dni').hidden = !!kto;
     if (!kto) return;
     const moi = zapisi.filter(z => z.role === kto).reverse(), b = el('button', '', L('Вся комната', 'Whole room')), sp = el('ol', 'sp');
-    b.type = 'button'; b.onclick = () => vybor(null); m.append(el('h2', 'hj', IMYA[kto]), el('p', '', DELO[kto]), b);
+    b.type = 'button'; b.onclick = () => vybor(null); m.append(el('h2', 'hj', ZOVUT[kto]), el('p', '', IMYA[kto] + '. ' + DELO[kto]), b);
     if (moi.length) { sp.append(...moi.map(z => stroka(z, data(z.d) + ', ' + z.h))); m.append(sp); } else if (kto !== 'koordinator' && zh) m.append(el('p', 'm', L('За последние две недели записей в журнале нет.', 'No journal entries in the last two weeks.')));
   };
   const vybor = k => { kto = k === kto ? null : k; S?.vybrat(kto); kartochka(); $('#kto').scrollTop = 0; if (innerWidth <= 900 && kto) $('#nr').scrollIntoView({block: 'start'}); for (const n in tegi) tegi[n].classList.toggle('vb', n === kto); };
@@ -103,27 +105,31 @@ async function pokazat(zh) {
     if (S) S.den(den);
   };
   const nachat = (n, x) => {
+    $('#chas').textContent = `${data(dni[nomer])}, ${den[x.z].h}`;
     const sp = $('#sp'), li = sp.children[x.z]; [...sp.children].forEach((o, i) => o.firstChild.toggleAttribute('aria-current', i === x.z));
     if (!kto && Date.now() - chital > 15000 && sp.scrollHeight > sp.clientHeight) sp.scrollTo({top: li.offsetTop - (sp.clientHeight - li.offsetHeight) / 2, behavior: spokoino ? 'auto' : 'smooth'});
   };
   $('#sp').addEventListener('wheel', () => { chital = Date.now(); }, {passive: true});
   spisok();
   $('#ran').onclick = () => { nomer--; spisok(); }; $('#poz').onclick = () => { nomer++; spisok(); };
-  const pz = $('#pauza'); pz.hidden = true;
+  const pz = $('#pauza'), zk = $('#zhk'), pm = {get: () => { try { return localStorage.zhurnal; } catch { return ''; } }, set: v => { try { localStorage.zhurnal = v; } catch { /* нет хранилища */ } }};
+  const panel = v => { $('#nr').classList.toggle('szh', !v); $('#zh').hidden = !v; zk.textContent = v ? L('Свернуть', 'Collapse') : L('Журнал', 'Journal'); zk.setAttribute('aria-expanded', v); };
+  zk.onclick = () => { const v = $('#zh').hidden; panel(v); pm.set(v ? 'da' : 'net'); }; panel(!zh || pm.get() === 'da'); pz.hidden = true;
   try { S = await (await import('./scena.js')).scena($('#sc'), {spokoino, nazhal: k => (k || kto) && vybor(k), shagNachat: nachat}); } catch (e) {
-    console.error(e); $('#gr').textContent = /webgl/i.test(e.message) ? L('Браузер не смог показать 3D. Журнал работает.', 'The browser could not show 3D. The journal still works.') : L('Комната не загрузилась. Обновите страницу.', 'The room did not load. Refresh the page.'); return;
+    console.error(e); panel(true); $('#gr').textContent = /webgl/i.test(e.message) ? L('Браузер не смог показать 3D. Журнал работает.', 'The browser could not show 3D. The journal still works.') : L('Комната не загрузилась. Обновите страницу.', 'The room did not load. Refresh the page.'); return;
   }
   $('#gr').hidden = true;
   S.risuet((tochka, x, ts, gotovo) => {
-    const w = $('#sc').clientWidth, uzko = w < 700;
+    const w = $('#sc').clientWidth, vys = $('#sc').clientHeight, uzko = w < 700; $('#vid').hidden = !S.sdvinuto();
     const mesto = [], ryad = Object.keys(tegi).sort((a, b) => ves(b, x) - ves(a, x));
     for (const k of ryad) {
       const o = tegi[k], on = x && (x.kto === k || (x.chto === 'proverka' && x.gost === k)), glav = x && x.kto === k, pech = glav && x.chto === 'proverka' && ts > x.s - 1.6;
-      o.hidden = !gotovo || (uzko && !glav && k !== kto) || (kto && !uzko && k !== kto && !on); if (o.hidden) continue;
+      const [a, b] = tochka(k), vne = a < 0 || a > w || b < 0 || b > vys;
+      o.hidden = !gotovo || (uzko && !S.svobodno() && !glav && k !== kto) || (kto && !uzko && k !== kto && !on) || (vne && !glav); if (o.hidden) continue;
       const t = !glav ? '' : pech ? vyvod(den[x.z]) : x.chto === 'proverka' ? L('Проверяет', 'Reviewing') : x.chto === 'neset' ? L('Несёт на проверку', 'Taking it for review') : x.chto === 'nazad' ? L('Идёт к себе', 'Walking back') : samo(den[x.z]) ? L('Проверяет себя', 'Checking own work') : den[x.z].t;
       if (o.lastChild.textContent !== t) o.lastChild.textContent = t;
       o.classList.toggle('on', !!on); o.classList.toggle('pch', !!pech);
-      const [a, b] = tochka(k), s = o.offsetWidth, h = o.offsetHeight, l = Math.max(8, Math.min(w - s - 8, a - s / 2)), v = Math.max(8, b - h);
+      const s = o.offsetWidth, h = o.offsetHeight, l = Math.max(8, Math.min(w - s - 8, a - s / 2)), v = Math.max(8, Math.min(vys - h - 8, b - h));
       // подписи не ложатся друг на друга: уступает та, что дальше от дела
       const tesno = mesto.some(([q, e, r, g]) => l < q + r && l + s > q && v < e + g && v + h > e); o.style.visibility = tesno ? 'hidden' : ''; if (!tesno) mesto.push([l, v, s, h]);
       o.style.transform = `translate(${l.toFixed(1)}px,${v.toFixed(1)}px)`;
@@ -131,13 +137,17 @@ async function pokazat(zh) {
   });
   S.den(den);
   const nadpis = () => { pz.textContent = S.idet() ? L('Пауза', 'Pause') : L('Продолжить', 'Play'); }; pz.onclick = () => { S.idet(!S.idet()); nadpis(); }; nadpis(); pz.hidden = !dni.length && !spokoino;
-  $('#sc').onkeydown = e => { const x = {ArrowLeft: -.08, ArrowRight: .08}[e.key]; if (x) { S.povernut(x); e.preventDefault(); } if (e.key === 'Escape' && kto) vybor(null); };
+  const vid = () => { if (kto) vybor(null); S.sbros(); }; $('#vid').onclick = vid;
+  $('#sc').onkeydown = e => {
+    const x = {ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key];
+    if (x && S.svobodno()) S.dvinut(x[0] * 60, x[1] * 60); else if (x && x[0]) S.povernut(-x[0] * .08); else if (e.key === '+' || e.key === '=') S.blizhe(1.25); else if (e.key === '-') S.blizhe(.8); else if (e.key === 'Escape') return vid(); else return;
+    e.preventDefault();
+  };
 }
 
 /* Вход */
 const CHUZHOY = L('Этот аккаунт не подходит. Редакция открывается только владельцу сайта.', 'This account has no access. The newsroom opens only for the site owner.');
 async function nachalo() {
-  sost(L('Проверяю вход…', 'Checking sign-in…'));
   if (!cfg.projectId) return sost(L('Вход ещё не подключён.', 'Sign-in is not connected yet.'));
   const F = await import('../lib/firebase-auth.js');
   const auth = F.initializeAuth(F.initializeApp(cfg), {persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence], popupRedirectResolver: F.browserPopupRedirectResolver});
@@ -158,7 +168,7 @@ async function nachalo() {
   };
   vy.onclick = async () => {
     if (auth.currentUser) return otkryt(auth.currentUser);
-    sost(L('Жду ответа Google…', 'Waiting for Google…'));
+    sost('');
     const p = new F.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
     try { otkryt((await F.signInWithPopup(auth, p)).user); } catch (e) {
       sost({'auth/popup-blocked': L('Браузер не открыл окно входа. Разрешите всплывающие окна для этого сайта.', 'The browser blocked the sign-in window. Allow pop-ups for this site.'),

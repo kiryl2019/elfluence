@@ -27,3 +27,7 @@ There are no paid placements on this site. Links to software earn us nothing.
 ## Visitor counter
 
 Visits are counted by Google Analytics.
+
+## Private page
+
+The site owner has a private page with a Google login. Other accounts cannot open it. If you do log in with one, Google passes your name, email and photo to Firebase, and the page asks to delete that record right away.
