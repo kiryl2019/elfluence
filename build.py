@@ -43,6 +43,7 @@ ABOUT = {
     "dark-side": L("Ошибки, провалы и побеги. Все случаи настоящие, у каждого есть источник.", "Mistakes, failures and escapes. Every case is real, with its source."),
     "history": L("От Тьюринга до наших дней.", "From Turing to today."),
 }
+VHOD = False  # ссылка «Вход» в подвале: включить, когда K проверит вход на сайте
 search, pages = [], []
 
 
@@ -154,7 +155,7 @@ def head(r, here="", home=False):
 def foot(r, home=False):
     rows = "".join(f'<li data-k="{k}"><a href="{r}{k}/"><span>{t}</span><span>{count[k]}</span></a></li>' for k, t in NAMES.items())
     return f'''<footer class="nine in{"" if home else " low"}">{pyramid("news") if home else ""}<ul>{rows}</ul>
-<p><a href="{r}">{L("Главная", "Home")}</a> <a href="{r}about/">{L("Как мы работаем", "How we work")}</a> <a href="{r}rss.xml">RSS</a></p></footer>
+<p><a href="{r}">{L("Главная", "Home")}</a> <a href="{r}about/">{L("Как мы работаем", "How we work")}</a> <a href="{r}rss.xml">RSS</a>{VHOD and f' <a href="{r}newsroom/">{L("Вход", "Sign in")}</a>' or ""}</p></footer>
 <dialog id="sd"><form id="f" method="dialog"><label for="q">{L("Что найти", "Search")}</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>{L("Закрыть", "Close")}</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>'''
 
 
@@ -177,13 +178,16 @@ def heads(html):
     return re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", lambda m: m[1] + "".join(p if p.startswith("<") else words(p) for p in re.split(r"(<[^>]+>)", m[2])) + m[3], html, flags=re.S)
 
 
-def write(path, title, desc, body, r, kind="website"):
+def write(path, title, desc, body, r, kind="website", closed=""):
     tpl = (ROOT / "layout.html").read_text(encoding="utf-8").replace("<body", "<body class=home" if path == "index.html" else "<body")
     clean = path.removesuffix("index.html")
     up = r + ("../" if EN else "")
     for k, v in {"TITLE": e(title), "DESC": e(desc), "BODY": heads(body), "R": r, "A": up, "KIND": kind, "URL": SITE + PRE + clean, "SITE": SITE,
                  "LANG": L("ru", "en"), "SUB": L("cyrillic", "latin"), "RU": SITE + clean, "EN": SITE + "en/" + clean, "OTHER": (up + clean) if EN else r + "en/" + clean}.items():
         tpl = tpl.replace(f"@{k}@", v)
+    if closed:  # закрытая страница: не для поиска, свои стили и скрипт
+        tpl = tpl.replace("</head>", f'<meta name="robots" content="noindex">\n<link rel="stylesheet" href="{up}{closed}.css">\n</head>')
+        tpl = tpl.replace("</body>", f'<script type="module" src="{up}{closed}.js"></script>\n</body>')
     if "<canvas" in body:
         tpl = tpl.replace("</body>", f'<script src="{up}proyavka.js"></script>\n</body>')
     # ссылка на корень с главной не должна быть пустой
@@ -191,7 +195,8 @@ def write(path, title, desc, body, r, kind="website"):
     out = ROOT / PRE / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(tpl, encoding="utf-8")
-    pages.append(path)
+    if not closed:
+        pages.append(path)
 
 
 def inner(path, key, title, desc, body, h1=None, crumb="", lead="", kind="website", fig="", cls=""):
@@ -357,6 +362,15 @@ search += [{"t": str(h["y"]), "x": h["x"], "s": NAMES["history"], "u": "history/
 about = (ROOT / "content" / PRE / "about.md").read_text(encoding="utf-8")
 inner("about/index.html", "about", L("Как мы работаем", "How we work"), L("Кто делает elfluence.com, что пишет ИИ и как проверяются факты.", "Who runs elfluence.com, what AI writes and how facts are checked."),
       f'<div class="text">{markdown(about, "../")}</div>')
+
+# Редакция: закрытая страница, внутри 3D-комната и журналы команды (newsroom/redakciya.js)
+write("newsroom/index.html", L("Редакция - elfluence.com", "Newsroom - elfluence.com"), L("Закрытая страница редакции Elfluence.", "The private newsroom page of Elfluence."), f'''{head("../", "newsroom")}
+<main><section class="band in" id="vhod"><div><h1>{L("Редакция", "Newsroom")}</h1><p class="lead">{L("Закрытая страница. Здесь владелец сайта смотрит, чем занята команда Elfluence.", "A private page where the site owner watches the Elfluence team at work.")}</p>
+<button id="voyti" type="button" hidden>{L("Войти через Google", "Sign in with Google")}</button><p id="sost" role="status">{L("Проверяю вход…", "Checking sign-in…")}</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
+<section class="nr" id="nr" hidden><div class="sc" id="sc" tabindex="0" role="group" aria-label="{L("Комната редакции. Стрелки влево и вправо поворачивают её", "The newsroom. Left and right arrows turn it")}"><div id="tegi"></div><p id="gr" class="hj" hidden>{L("Собираю редакцию…", "Building the newsroom…")}</p><div class="upr"><button id="pauza" type="button">{L("Пауза", "Pause")}</button></div></div>
+<div class="zh" id="zh"><div id="dni"><div class="dn"><h2 class="hj" id="den"></h2><button id="ran" type="button">{L("Раньше", "Earlier")}</button><button id="poz" type="button">{L("Позже", "Later")}</button></div>
+<ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m" id="soob"></p><p class="m">{L("Задачи, время и результаты взяты из журналов команды, движения условные. Контролёр не записывает, чью работу смотрел, поэтому рядом с ним стоит автор следующей записи.", "Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was, so the author of the next entry stands nearby.")}</p><button id="vyiti" type="button">{L("Выйти", "Sign out")}</button></div></section></main>
+{foot("../")}''', "../", closed="newsroom/redakciya")
 
 # Главная
 
