@@ -79,18 +79,20 @@
    "en": {
     "x": "Formerly NotebookLM, answers from your documents",
     "p": "free up to 50 sources per notebook"
-   }
+   },
+   "checked": "2027-01-02"
   },
   {
    "s": "notes",
    "t": "Notion",
    "u": "https://www.notion.com/pricing",
    "x": "Заметки и базы с ИИ-агентом",
-   "p": "бесплатно, Business с ИИ $24/мес",
+   "p": "бесплатно, Business с ИИ от $20/мес",
    "en": {
     "x": "Notes and databases with an AI agent",
-    "p": "free, Business with AI $24/month"
-   }
+    "p": "free, Business with AI from $20/month"
+   },
+   "checked": "2027-01-02"
   },
   {
    "s": "notes",
@@ -101,7 +103,8 @@
    "en": {
     "x": "Meeting notes without a bot on the call",
     "p": "free, Business $14/month"
-   }
+   },
+   "checked": "2027-01-02"
   },
   {
    "s": "notes",
@@ -112,7 +115,8 @@
    "en": {
     "x": "Records and transcribes calls",
     "p": "free, Premium $20/month"
-   }
+   },
+   "checked": "2027-01-02"
   },
   {
    "s": "notes",
@@ -123,7 +127,8 @@
    "en": {
     "x": "Memory for your own AI agents, for developers",
     "p": "open source, Apache 2.0"
-   }
+   },
+   "checked": "2027-01-02"
   },
   {
    "s": "code",

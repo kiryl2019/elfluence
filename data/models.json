@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "prices": [
   ["Claude Opus 5.6", "Anthropic", 4, 20, "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
   ["Claude Sonnet 5.6", "Anthropic", 2, 10, "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
@@ -14,6 +14,7 @@
   ["Grok 4.7", "SpaceXSI", 2, 6, "https://docs.grok.com/developers/pricing"],
   ["DeepSeek V4 Pro", "DeepSeek", 1.32, 3.96, "https://api-docs.deepseek.com/quick_start/pricing"],
   ["DeepSeek V4.1 Flash", "DeepSeek", 0.3, 1.2, "https://api-docs.deepseek.com/quick_start/pricing"],
+  ["GLM-5.4", "Z.ai", 1.4, 4.4, "https://docs.z.ai/guides/overview/pricing"],
   ["Mistral 5 Flash", "Mistral", 0.21, 0.6, "https://mistral.ai/news/mistral-5/"],
   ["Mistral 5 Nano", "Mistral", 0.105, 0.3, "https://mistral.ai/news/mistral-5/"]
  ],
