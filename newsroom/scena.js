@@ -84,13 +84,13 @@ const V_RUKE = {kontroler: ['lupa', 'R'], hudozhnik: ['kist', 'R'], koordinator:
 /* Показ дня: записи журнала превращаются в шаги. Кто нёс работу контролёру, журнал не пишет,
    поэтому проверка относится к ближайшей следующей записи другой роли. */
 export const samo = z => z.role === 'kontroler' && /самопровер/i.test(z.i || '');
-export function shagi(zapisi) {
+export function shagi(vse) {
   const out = [], zhdut = [], glavnye = ['avtor', 'redaktor', 'dizainer'];
   // самопроверку контролёр не делал, хотя она лежит в его журнале: её показывает тот, чья запись рядом, за своим столом
-  const svoy = i => (zapisi.slice(i).find(z => z.role !== 'kontroler' && z.min - zapisi[i].min <= 10) || zapisi.slice(0, i).reverse().find(z => z.role !== 'kontroler') || {role: 'koordinator'}).role;
+  const svoy = i => (vse.slice(i).find(z => z.role !== 'kontroler' && z.min - vse[i].min <= 10) || vse.slice(0, i).reverse().find(z => z.role !== 'kontroler') || {role: 'koordinator'}).role;
+  const zapisi = vse.map((z, i) => samo(z) ? {...z, role: svoy(i)} : z);
   for (let i = 0; i < zapisi.length; i++) {
     const z = zapisi[i];
-    if (samo(z)) { out.push({kto: svoy(i), chto: 'rabota', z: i, s: 6}); continue; }
     if (z.role === 'kontroler') { zhdut.push(i); continue; }
     // записи той же минуты и двух следующих: выбираем, кому принадлежат проверки
     const ryadom = [i];

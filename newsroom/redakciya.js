@@ -94,7 +94,7 @@ async function pokazat(zh) {
     b.type = 'button'; b.onclick = () => vybor(null); m.append(el('h2', 'hj', IMYA[kto]), el('p', '', DELO[kto]), b);
     if (moi.length) { sp.append(...moi.map(z => stroka(z, data(z.d) + ', ' + z.h))); m.append(sp); } else if (kto !== 'koordinator' && zh) m.append(el('p', 'm', L('За последние две недели записей в журнале нет.', 'No journal entries in the last two weeks.')));
   };
-  const vybor = k => { kto = k === kto ? null : k; S?.vybrat(kto); kartochka(); $('#kto').scrollTop = 0; if (innerWidth <= 900 && kto) $('#sc').scrollIntoView({block: 'start'}); for (const n in tegi) tegi[n].classList.toggle('vb', n === kto); };
+  const vybor = k => { kto = k === kto ? null : k; S?.vybrat(kto); kartochka(); $('#kto').scrollTop = 0; if (innerWidth <= 900 && kto) $('#nr').scrollIntoView({block: 'start'}); for (const n in tegi) tegi[n].classList.toggle('vb', n === kto); };
   const spisok = () => {
     $('#den').textContent = dni.length ? data(dni[nomer]) : L('Журнала пока нет', 'No journal yet');
     $('#ran').hidden = $('#poz').hidden = !dni.length; $('#ran').disabled = nomer <= 0; $('#poz').disabled = nomer >= dni.length - 1;
@@ -137,6 +137,7 @@ async function pokazat(zh) {
 /* Вход */
 const CHUZHOY = L('Этот аккаунт не подходит. Редакция открывается только владельцу сайта.', 'This account has no access. The newsroom opens only for the site owner.');
 async function nachalo() {
+  sost(L('Проверяю вход…', 'Checking sign-in…'));
   if (!cfg.projectId) return sost(L('Вход ещё не подключён.', 'Sign-in is not connected yet.'));
   const F = await import('../lib/firebase-auth.js');
   const auth = F.initializeAuth(F.initializeApp(cfg), {persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence], popupRedirectResolver: F.browserPopupRedirectResolver});
