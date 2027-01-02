@@ -287,7 +287,7 @@ export async function scena(box, {spokoino = false, hod = () => {}, nazhal = () 
      Правая кнопка или Shift поворачивают всегда, два пальца приближают и сдвигают. */
   const pal = new Map(); let nach = null, put = 0;
   const centrPal = () => { const a = [...pal.values()], m = a.reduce((s, p) => [s[0] + p[0] / a.length, s[1] + p[1] / a.length], [0, 0]); return [...m, a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0]; };
-  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button:not(.tg)')) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {t: centrPal(), krutit: ev.button === 2 || ev.shiftKey || (!svob && !izbran && !uzko())}; if (pal.size === 1) put = 0; });
+  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button:not(.tg)')) { put = 0; return; } pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {t: centrPal(), krutit: ev.button === 2 || ev.shiftKey || (!svob && !izbran && !uzko())}; if (pal.size === 1) put = 0; });
   addEventListener('pointermove', ev => {
     if (!pal.has(ev.pointerId) || !nach) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]);
     const t = centrPal(), [x, y, r] = nach.t, dx = t[0] - x, dy = t[1] - y; put += Math.hypot(dx, dy); nach.t = t; if (put < 5 && pal.size < 2) return;
