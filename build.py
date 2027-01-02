@@ -186,6 +186,7 @@ def write(path, title, desc, body, r, kind="website", closed=""):
                  "LANG": L("ru", "en"), "SUB": L("cyrillic", "latin"), "RU": SITE + clean, "EN": SITE + "en/" + clean, "OTHER": (up + clean) if EN else r + "en/" + clean}.items():
         tpl = tpl.replace(f"@{k}@", v)
     if closed:  # закрытая страница: не для поиска, свои стили и скрипт
+        tpl = re.sub(r"<!-- Google tag -->.*?</script>\n<script>.*?</script>\n", "", tpl, flags=re.S)  # рядом с журналами счётчику не место
         tpl = tpl.replace("</head>", f'<meta name="robots" content="noindex">\n<link rel="stylesheet" href="{up}{closed}.css">\n</head>')
         tpl = tpl.replace("</body>", f'<script type="module" src="{up}{closed}.js"></script>\n</body>')
     if "<canvas" in body:
@@ -366,10 +367,11 @@ inner("about/index.html", "about", L("Как мы работаем", "How we wor
 # Редакция: закрытая страница, внутри 3D-комната и журналы команды (newsroom/redakciya.js)
 write("newsroom/index.html", L("Редакция - elfluence.com", "Newsroom - elfluence.com"), L("Закрытая страница редакции Elfluence.", "The private newsroom page of Elfluence."), f'''{head("../", "newsroom")}
 <main><section class="band in" id="vhod"><div><h1>{L("Редакция", "Newsroom")}</h1><p class="lead">{L("Закрытая страница. Здесь владелец сайта смотрит, чем занята команда Elfluence.", "A private page where the site owner watches the Elfluence team at work.")}</p>
-<button id="voyti" type="button" hidden>{L("Войти через Google", "Sign in with Google")}</button><p id="sost" role="status">{L("Проверяю вход…", "Checking sign-in…")}</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
+<button id="voyti" type="button" hidden>{L("Войти через Google", "Sign in with Google")}</button><p id="sost" role="status">{L("Проверяю вход…", "Checking sign-in…")}</p><noscript><p>{L("Для входа нужен включённый JavaScript.", "Sign-in needs JavaScript.")}</p></noscript>
+<p class="m">{L("Другой аккаунт страница не откроет. Если им войти, Google передаст сервису Firebase имя, почту и фото, и запись о них страница сразу удалит.", "Other accounts will not open the page. If you sign in with one, Google passes the name, email and photo to Firebase, and the page deletes that record right away.")}</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
 <section class="nr" id="nr" hidden><div class="sc" id="sc" tabindex="0" role="group" aria-label="{L("Комната редакции. Стрелки влево и вправо поворачивают её", "The newsroom. Left and right arrows turn it")}"><div id="tegi"></div><p id="gr" class="hj" hidden>{L("Собираю редакцию…", "Building the newsroom…")}</p><div class="upr"><button id="pauza" type="button">{L("Пауза", "Pause")}</button></div></div>
 <div class="zh" id="zh"><div id="dni"><div class="dn"><h2 class="hj" id="den"></h2><button id="ran" type="button">{L("Раньше", "Earlier")}</button><button id="poz" type="button">{L("Позже", "Later")}</button></div>
-<ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m" id="soob"></p><p class="m">{L("Задачи, время и результаты взяты из журналов команды, движения условные. Контролёр не записывает, чью работу смотрел, поэтому рядом с ним стоит автор следующей записи.", "Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was, so the author of the next entry stands nearby.")}</p><button id="vyiti" type="button">{L("Выйти", "Sign out")}</button></div></section></main>
+<p id="soob"></p><ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m">{L("Задачи, время и результаты взяты из журналов команды, движения условные. Контролёр не записывает, чью работу смотрел: кто стоит рядом с ним, выбрано по соседним записям и может не совпадать.", "Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was: who stands nearby is a guess from the neighbouring entries.")}</p><button id="vyiti" type="button">{L("Выйти", "Sign out")}</button></div></section></main>
 {foot("../")}''', "../", closed="newsroom/redakciya")
 
 # Главная

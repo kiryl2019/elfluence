@@ -7,13 +7,6 @@
   c=c||(/^ru/i.test((navigator.languages||[])[0]||navigator.language)?'ru':'en');
   if(c!=='en'&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('../../newsroom/'.replace(/^$/,'./')+location.search+location.hash);
 </script>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-NT5B2L8DL7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <title>Newsroom - elfluence.com</title>
 <meta name="description" content="The private newsroom page of Elfluence.">
@@ -41,10 +34,11 @@
 <nav aria-label="Sections"><a href="../news/">News</a><a href="../articles/">Articles</a><a href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models & Pricing</a><a href="../basics/">Basics</a><a href="../practice/">Guides</a><a href="../history/">Timeline</a></nav><button id="so" type="button">Search</button><a class="lg" href="../../newsroom/" hreflang="ru" lang="ru">Русский</a>
 <details class="mn"><summary>Sections</summary><div><a href="../news/">News</a><a href="../articles/">Articles</a><a href="../reviews/">Reviews</a><a href="../dark-side/">The Flip Side</a><a href="../tools/">Tools</a><a href="../models/">Models & Pricing</a><a href="../basics/">Basics</a><a href="../practice/">Guides</a><a href="../history/">Timeline</a></div></details></header>
 <main><section class="band in" id="vhod"><div><h1>Newsroom</h1><p class="lead">A private page where the site owner watches the Elfluence team at work.</p>
-<button id="voyti" type="button" hidden>Sign in with Google</button><p id="sost" role="status">Checking sign-in…</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
+<button id="voyti" type="button" hidden>Sign in with Google</button><p id="sost" role="status">Checking sign-in…</p><noscript><p>Sign-in needs JavaScript.</p></noscript>
+<p class="m">Other accounts will not open the page. If you sign in with one, Google passes the name, email and photo to Firebase, and the page deletes that record right away.</p></div><canvas class="fig" data-f="zamok" aria-hidden="true"></canvas></section>
 <section class="nr" id="nr" hidden><div class="sc" id="sc" tabindex="0" role="group" aria-label="The newsroom. Left and right arrows turn it"><div id="tegi"></div><p id="gr" class="hj" hidden>Building the newsroom…</p><div class="upr"><button id="pauza" type="button">Pause</button></div></div>
 <div class="zh" id="zh"><div id="dni"><div class="dn"><h2 class="hj" id="den"></h2><button id="ran" type="button">Earlier</button><button id="poz" type="button">Later</button></div>
-<ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m" id="soob"></p><p class="m">Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was, so the author of the next entry stands nearby.</p><button id="vyiti" type="button">Sign out</button></div></section></main>
+<p id="soob"></p><ol id="sp" class="sp"></ol></div><div id="kto" hidden></div><p class="m">Tasks, times and results come from the team journals (in Russian), the moves are made up. The reviewer does not note whose work it was: who stands nearby is a guess from the neighbouring entries.</p><button id="vyiti" type="button">Sign out</button></div></section></main>
 <footer class="nine in low"><ul><li data-k="news"><a href="../news/"><span>News</span><span>41</span></a></li><li data-k="articles"><a href="../articles/"><span>Articles</span><span>1</span></a></li><li data-k="reviews"><a href="../reviews/"><span>Reviews</span><span>2</span></a></li><li data-k="dark-side"><a href="../dark-side/"><span>The Flip Side</span><span>7</span></a></li><li data-k="tools"><a href="../tools/"><span>Tools</span><span>33</span></a></li><li data-k="models"><a href="../models/"><span>Models & Pricing</span><span>16</span></a></li><li data-k="basics"><a href="../basics/"><span>Basics</span><span>6</span></a></li><li data-k="practice"><a href="../practice/"><span>Guides</span><span>2</span></a></li><li data-k="history"><a href="../history/"><span>Timeline</span><span>14</span></a></li></ul>
 <p><a href="../">Home</a> <a href="../about/">How we work</a> <a href="../rss.xml">RSS</a></p></footer>
 <dialog id="sd"><form id="f" method="dialog"><label for="q">Search</label><input id="q" type="search" autocomplete="off"><button value="x" formnovalidate>Close</button></form><p id="n" role="status"></p><ul id="found"></ul></dialog>

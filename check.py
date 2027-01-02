@@ -57,7 +57,10 @@ for name, page in pages.items():
     if "\u2014" in text:
         bad.append(f"{name}: длинное тире")
     bad += [f"{name}: штамп «{w}»" for w in CLICHES if w in text.lower()]
-    if page.count("G-NT5B2L8DL7") != 1:
+    if 'content="noindex"' in page:  # закрытая страница редакции: журналы видит только владелец, счётчика там быть не должно
+        if name.removeprefix("en/") != "newsroom/index.html" or "googletagmanager" in page or "G-NT5B2L8DL7" in page:
+            bad.append(f"{name}: закрытая страница может быть только одна и без тега Google")
+    elif page.count("G-NT5B2L8DL7") != 1:
         bad.append(f"{name}: тег Google должен стоять один раз")
     if re.search(r"@[A-Z]+@", page):
         bad.append(f"{name}: шаблон собран не полностью")
