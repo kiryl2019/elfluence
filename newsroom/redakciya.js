@@ -74,7 +74,7 @@ async function pokazat(zh) {
   const spokoino = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let S, nomer = dni.length - 1, den = [], kto = null, chital = 0;
   const tegi = {}; $('#tegi').replaceChildren();
-  for (const k in IMYA) { const b = el('button', 'tg'); b.type = 'button'; b.hidden = true; const f = el('b', '', ZOVUT[k]); f.append(el('i', '', (KRATKO[k] || IMYA[k]).toLowerCase())); b.append(f, el('span')); b.onclick = () => vybor(k); $('#tegi').append(tegi[k] = b); }
+  for (const k in IMYA) { const b = el('button', 'tg'); b.type = 'button'; b.hidden = true; const f = el('b', '', ZOVUT[k]); f.append(' ', el('i', '', (KRATKO[k] || IMYA[k]).toLowerCase())); b.append(f, el('span')); b.onclick = () => vybor(k); $('#tegi').append(tegi[k] = b); }
 
   const podrobno = z => {
     const o = el('div', 'zp');
@@ -126,7 +126,7 @@ async function pokazat(zh) {
       const o = tegi[k], on = x && (x.kto === k || (x.chto === 'proverka' && x.gost === k)), glav = x && x.kto === k, pech = glav && x.chto === 'proverka' && ts > x.s - 1.6;
       const [a, b] = tochka(k), vne = a < 0 || a > w || b < 0 || b > vys;
       o.hidden = !gotovo || (uzko && !S.svobodno() && !glav && k !== kto) || (kto && !uzko && k !== kto && !on) || (vne && !glav); if (o.hidden) continue;
-      const t = !glav ? '' : pech ? vyvod(den[x.z]) : x.chto === 'proverka' ? L('Проверяет', 'Reviewing') : x.chto === 'neset' ? L('Несёт на проверку', 'Taking it for review') : x.chto === 'nazad' ? L('Идёт к себе', 'Walking back') : samo(den[x.z]) ? L('Проверяет себя', 'Checking own work') : den[x.z].t;
+      const t = !glav ? (k === kto && $('#zh').hidden ? DELO[k] : '') : pech ? vyvod(den[x.z]) : x.chto === 'proverka' ? L('Проверяет', 'Reviewing') : x.chto === 'neset' ? L('Несёт на проверку', 'Taking it for review') : x.chto === 'nazad' ? L('Идёт к себе', 'Walking back') : samo(den[x.z]) ? L('Проверяет себя', 'Checking own work') : den[x.z].t;
       if (o.lastChild.textContent !== t) o.lastChild.textContent = t;
       o.classList.toggle('on', !!on); o.classList.toggle('pch', !!pech);
       const s = o.offsetWidth, h = o.offsetHeight, l = Math.max(8, Math.min(w - s - 8, a - s / 2)), v = Math.max(8, Math.min(vys - h - 8, b - h));

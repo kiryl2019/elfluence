@@ -287,7 +287,7 @@ export async function scena(box, {spokoino = false, hod = () => {}, nazhal = () 
      Правая кнопка или Shift поворачивают всегда, два пальца приближают и сдвигают. */
   const pal = new Map(); let nach = null, put = 0;
   const centrPal = () => { const a = [...pal.values()], m = a.reduce((s, p) => [s[0] + p[0] / a.length, s[1] + p[1] / a.length], [0, 0]); return [...m, a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0]; };
-  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {t: centrPal(), krutit: ev.button === 2 || ev.shiftKey || (!svob && !izbran && !uzko())}; if (pal.size === 1) put = 0; });
+  box.addEventListener('pointerdown', ev => { if (ev.target.closest('button:not(.tg)')) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]); nach = {t: centrPal(), krutit: ev.button === 2 || ev.shiftKey || (!svob && !izbran && !uzko())}; if (pal.size === 1) put = 0; });
   addEventListener('pointermove', ev => {
     if (!pal.has(ev.pointerId) || !nach) return; pal.set(ev.pointerId, [ev.clientX, ev.clientY]);
     const t = centrPal(), [x, y, r] = nach.t, dx = t[0] - x, dy = t[1] - y; put += Math.hypot(dx, dy); nach.t = t; if (put < 5 && pal.size < 2) return;
@@ -298,11 +298,12 @@ export async function scena(box, {spokoino = false, hod = () => {}, nazhal = () 
   const vse = ev => {
     if (!pal.delete(ev.pointerId)) return;
     if (pal.size) { nach.t = centrPal(); return; }
-    if (ev.type !== 'pointerup' || ev.button === 2 || put > 6) return;
+    if (ev.type !== 'pointerup' || ev.button === 2 || put > 6 || ev.target.closest?.('.tg')) return;
     const b = box.getBoundingClientRect(); let luch = null, l = 46;
     for (const k in P) { const [x, y] = tochka(k, -.3), q = Math.hypot(x - ev.clientX + b.left, y - ev.clientY + b.top); if (q < l) { l = q; luch = k; } }
     nazhal(luch);
   };
+  box.addEventListener('click', ev => { if (put > 6 && ev.detail) { ev.stopPropagation(); ev.preventDefault(); } put = 0; }, true); // сдвиг начали с ярлыка: это не нажатие
   addEventListener('pointerup', vse); addEventListener('pointercancel', vse); box.addEventListener('contextmenu', ev => ev.preventDefault());
   box.addEventListener('wheel', ev => { ev.preventDefault(); masshtab(Math.exp(-ev.deltaY * .0012), ev.clientX, ev.clientY); }, {passive: false});
   requestAnimationFrame(cikl);

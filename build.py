@@ -191,7 +191,8 @@ def write(path, title, desc, body, r, kind="website", closed=""):
     if closed:  # закрытая страница: не для поиска, свои стили и скрипт
         tpl = re.sub(r"<!-- Google tag -->.*?</script>\n<script>.*?</script>\n", "", tpl, flags=re.S)  # рядом с журналами счётчику не место
         tpl = tpl.replace("</head>", f'<meta name="robots" content="noindex">\n<link rel="stylesheet" href="{up}{closed}.css">\n</head>')
-        tpl = tpl.replace("</body>", f'<script type="module" src="{up}{closed}.js"></script>\n</body>')
+        net = L("Страница не загрузилась. Обновите её.", "The page did not load. Refresh it.")
+        tpl = tpl.replace("</body>", f"""<script type="module" src="{up}{closed}.js" onerror="document.getElementById('sost').textContent='{net}'"></script>\n</body>""")
     if "<canvas" in body:
         tpl = tpl.replace("</body>", f'<script src="{up}proyavka.js"></script>\n</body>')
     # ссылка на корень с главной не должна быть пустой
